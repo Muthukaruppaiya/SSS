@@ -1,0 +1,495 @@
+﻿<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>Shanthi Social Services</title>
+<link rel="shortcut icon" href="images/favicon.png" type="image/x-icon">
+<!-- PNG Code begins -->
+<script language="JavaScript">
+function correctPNG() // correctly handle PNG transparency in Win IE 5.5 & 6.
+{
+   var arVersion = navigator.appVersion.split("MSIE")
+   var version = parseFloat(arVersion[1])
+   if ((version >= 5.5) && (document.body.filters)) 
+   {
+      for(var i=0; i<document.images.length; i++)
+      {
+         var img = document.images[i]
+         var imgName = img.src.toUpperCase()
+         if (imgName.substring(imgName.length-3, imgName.length) == "PNG")
+         {
+            var imgID = (img.id) ? "id='" + img.id + "' " : ""
+            var imgClass = (img.className) ? "class='" + img.className + "' " : ""
+            var imgTitle = (img.title) ? "title='" + img.title + "' " : "title='" + img.alt + "' "
+            var imgStyle = "display:inline-block;" + img.style.cssText 
+            if (img.align == "left") imgStyle = "float:left;" + imgStyle
+            if (img.align == "right") imgStyle = "float:right;" + imgStyle
+            if (img.parentElement.href) imgStyle = "cursor:hand;" + imgStyle
+            var strNewHTML = "<span " + imgID + imgClass + imgTitle
+            + " style=\"" + "width:" + img.width + "px; height:" + img.height + "px;" + imgStyle + ";"
+            + "filter:progid:DXImageTransform.Microsoft.AlphaImageLoader"
+            + "(src=\'" + img.src + "\', sizingMethod='scale');\"></span>" 
+            img.outerHTML = strNewHTML
+            i = i-1
+         }
+      }
+   }    
+}
+window.attachEvent("onload", correctPNG);
+</script>
+<!-- PNG Code ends -->
+<script type="text/javascript" src="js/chrome.js"></script>
+
+</script>
+<script language="javascript" type="text/javascript">
+function OnLoad() {
+   new CSEOverlay("004493423383838345466:djqsfuryqfm",
+                 document.getElementById("searchbox_004493423383838345466:djqsfuryqfm"),
+                 document.getElementById("results_004493423383838345466:djqsfuryqfm"));
+}
+function fnremove(arg,val)	{
+	if (arg.value == '') {arg.value = val}
+}	
+function fnshow(arg,val)	{
+	if (arg.value == val) {arg.value = ''}
+}
+function fnhidcombo()	{
+	if(!(window.XMLHttpRequest))	{
+		document.getElementById("div_hid_combo1").style.display="none";	
+		document.getElementById("div_hid_combo2").style.display="none";	
+		document.getElementById("drop_tech").style.display="none";	
+	}
+}
+function fnshowcombo()	{
+	if(!(window.XMLHttpRequest))	{
+		document.getElementById("drop_tech").style.display="block";	
+		document.getElementById("div_hid_combo1").style.display="block";	
+		document.getElementById("div_hid_combo2").style.display="block";	
+	}
+}
+
+jQuery.fn.topLink = function(settings) {
+ settings = jQuery.extend({
+ min: 1,
+ fadeSpeed: 100,
+ ieOffset: 95
+ }, settings);
+ return this.each(function() {
+ //listen for scroll
+ var el = $(this);
+ el.css('display','none'); //in case the user forgot
+ $(window).scroll(function() {
+ if(!jQuery.support.hrefNormalized) {
+ el.css({
+ 'position': 'absolute',
+ 'top': $(window).scrollTop() + $(window).height() - settings.ieOffset
+ });
+ }
+ if($(window).scrollTop() >= settings.min)
+ {
+ el.fadeIn(settings.fadeSpeed);
+ }
+ else
+ {
+ el.fadeOut(settings.fadeSpeed);
+ }
+ });
+ });
+ };
+
+ $(document).ready(function() {
+ $('#top-link').topLink({
+ min: 100,
+ fadeSpeed: 500
+ });
+ //smoothscroll
+ $('#top-link').click(function(e) {
+ e.preventDefault();
+ $.scrollTo(0,1500);
+ });
+ });
+</script>
+<link href="css/reset.css" rel="stylesheet" type="text/css" />
+<link rel="stylesheet" type="text/css" href="css/chromestyle.css" />
+<link href="css/shantistyle.css" rel="stylesheet" type="text/css" />
+  <link rel="stylesheet" type="text/css" href="css/lightwindow.css" />
+    
+	<!-- JavaScript -->
+	<script type="text/javascript" src="js/prototype.js"></script>
+	<script type="text/javascript" src="js/effects.js"></script>
+	<script type="text/javascript" src="js/lightwindow.js"></script></head>
+
+<body>
+<div class="top">
+  <div class="logo"><img src="images/logo.jpg" alt="Shanti Social Services" width="439" height="71" border="0" usemap="#Map" />
+    <map name="Map" id="Map8">
+      <area shape="rect" coords="0,1,438,71" href="http://shanthisocialservices.org/" />
+    </map>
+    <br />
+  </div>
+  <div class="slogan">Service to Humanity is Service to God</div>
+  <div class="search">
+    <link rel="stylesheet" href="css/overlay.css" type="text/css" media="screen" />
+    <script type="text/javascript" src="http://www.google.com/coop/cse/brand?form=searchbox_004493423383838345466:djqsfuryqfm;lang=en"></script>
+    <div id="results_004493423383838345466:djqsfuryqfm" style="display:none; z-index:1000;">
+      <div class="cse-closeResults"><a>&times; close</a></div>
+      <div class="cse-resultsContainer"></div>
+    </div>
+    <script src="http://www.google.com/uds/api?file=uds.js&amp;v=1.0&amp;key=ABQIAAAASOsLFbaJ67fUCoWKy6hcgxT208i_l8WMNSaEuOmkMUuyETpKaxQRpn0TzfkDZmeYMeN5DjPqLFboxg&amp;hl=en" type="text/javascript"></script>
+    <script src="js/overlay.js" type="text/javascript"></script>
+    <script type="text/javascript">GSearch.setOnLoadCallback(OnLoad);</script>
+    <div id="cse" style="width: 100%;">
+      <form id="searchbox_004493423383838345466:djqsfuryqfm" onsubmit="return false;" action="#">
+        <input type="text" name="q" value="Search here ..." id="search" onblur="fnremove(this,'Search here ...');" onfocus="fnshow(this,'Search here ...');"  />
+        <input name="input" value="" type="submit" class="searchicon" />
+      </form>
+    </div>
+  </div>
+</div>
+</div>
+</div>
+<div class="banner">
+  <div class="bannerin">
+    <div class="bannerleft">
+
+
+<img style="margin:120px 0 0 0;" src="images/opticare.png" width="365" height="214" />
+</div>
+    <div class="bannerright">
+      <div class="navigation">
+      <div class="chromestyle" id="chromemenu">
+<ul>
+<li><a href="index.html">Home</a></li>
+<li><a href="#" rel="aboutus">About us</a></li>
+<li id="navihighlight"><a style="background-image:none;" href="#" rel="dropmenu1">Services</a>
+</li>
+
+<li><a href="career.aspx">Career</a></li>
+<li><a href="Contact.aspx">Contact</a></li>
+</ul>
+</div>
+<div id="dropmenu1" class="dropmenudiv">
+<a style="border-bottom:dotted 1px #c60;" href="projectdivision.html">Project Division</a>
+<a style="border-bottom:dotted 1px #c60;" href="ssscdpschool.html">CDP School</a>
+<a style="border-bottom:dotted 1px #c60;" href="medicalcentre.html">Medical Centre</a>
+<a style="border-bottom:dotted 1px #c60;" href="pharmacy.html">Pharmacy</a>
+<a style="border-bottom:dotted 1px #c60;" href="diagnosticcentre.html">Diagnostic Centre</a>
+<a style="border-bottom:dotted 1px #c60;" href="radiology.html">Radiology Services</a>
+<a style="border-bottom:dotted 1px #c60;" href="dialysis.html">Dialysis Services</a>
+<a style="border-bottom:dotted 1px #c60;" href="bloodbank.html">Blood Bank</a>
+<a style="border-bottom:dotted 1px #c60;" href="opticare.html">Opticare Division</a>
+<a style="border-bottom:dotted 1px #c60;" href="canteen.html">Canteen</a>
+<a style="border-bottom:dotted 1px #c60;" href="crematorium.html">LPG Crematorium</a>
+<a style="border-bottom:dotted 1px #c60;" href="petrolbunk.html">Petrol Bunk</a></div>
+
+<div id="aboutus" class="dropmenudiv">
+<a style="border-bottom:dotted 1px #c60;" href="about.html">Founder</a>
+</div>
+
+
+<script type="text/javascript">
+cssdropdown.startchrome("chromemenu")
+</script> 
+      </div>
+      <div class="gallery"><img src="images/Opticare.jpg" width="464" height="296" alt="Opticare Services" /></div>
+    </div>
+  </div>
+</div>
+<div class="content">
+  <div class="contentin">
+  <div class="healthtips" >
+    <h1 ><strong>Opticare Division</strong><br />
+    </h1>
+    
+   <ul type="disc">
+     <br /> 
+</p>
+</p>
+  <p> <font color="#CC6600" face="Georgia, Times New Roman, Times, serif" > &#x203A; </font></font> &nbsp;As a part of our Social Services, in our Medical Centre, we have started OPTICARE DIVISION.</p>
+<p>
+</p>
+   <p> <font color="#CC6600" face="Georgia, Times New Roman, Times, serif" > &#x203A; </font> &nbsp;Functions to provide affordable and high-quality spectacles to the marginalized Sections of the society.</p>
+<p>
+</p>
+<p> <font color="#CC6600" face="Georgia, Times New Roman, Times, serif" > &#x203A; </font></font> &nbsp;<strong>Optical showroom available in the following Location's : - </strong></p>
+
+</ul>
+   <ul type="disc">
+     <h3><strong>OPTICAL SHOWROOM WORKING HOURS </strong></h3>
+     <ul>
+
+</p>
+<table border="0" height="110px"   width="100%">
+<tr>
+<td width="10px">
+</td>
+<td >
+
+
+<table class="testtab" border="1" height="200px" width="100%"  >
+
+
+
+<tbody>
+
+<tr ><strong><td Align="center"><strong>LOCATION</strong>    </td><td Align="center"><strong>ADDRESS</strong> </td><td Align="center"><strong>ORDER BOOKING  </strong>         </td><td Align="center"><strong>DELIVERY OF COMPLETED ORDERS</strong> </td><td Align="center"><strong>CONTACT NUMBER </strong>          </td></tr>
+
+<tr ><td Align="center">SINGANALLUR</td><td Align="center">SF NO: 128/2(2249), Trichy Road. Coimbatore-641005 </td><td Align="center">9.30 AM TO 8.00 PM  </td><td Align="center"> 9.00 AM TO 8.15 PM </td><td Align="center">8489933136   8489933137
+</td></tr>
+
+<tr ><td Align="center">SAIBABA COLONY</td><td Align="center">NO: 115, NSR Road, Saibaba Colony. Coimbatore-641011 </td><td Align="center">09.30 AM TO 8.00 PM  </td><td Align="center"> 09.30 AM TO 8.15 PM   </td><td Align="center">8489911400    8489911401
+</td></tr>
+
+
+</tbody>
+</table>
+</td>
+</tr>
+</table>
+
+
+</ul>
+   <ul type="disc">
+     <h3><strong>DOCTOR CONSULTANCY</strong></h3>
+     <ul>
+
+</p>
+<table border="0" height="110px"   width="100%">
+<tr>
+<td width="10px"></td>
+<td >
+<table class="testtab" border="1" height="200px" width="100%"  >
+
+<tbody>
+
+<tr ><td Align="center" width="14%" ><strong>LOCATION</strong>   </td><td Align="center" width="34%"> <strong>LOCATION IN THE BUILDING </strong></td><td Align="center"><strong>MONDAY TO SATURDAY  </strong>         </td><td Align="center"><strong>SUNDAY </strong> </td><td Align="center" width="12%"><strong>CONTACT NUMBER</strong>           </td></tr>
+
+<tr ><td Align="center"  >SINGANALLUR</td><td Align="center">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;MEDICAL CENTRE "B" BLOCK &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; FIRST FLOOR</td><td Align="center">8.00 AM TO 7.30 PM  </td><td Align="center"> 8.00 AM TO 12.30 PM </td><td Align="center">8489933118    8489933183
+</td></tr>
+
+<tr ><td Align="center">SAIBABA COLONY</td><td Align="center">FIRST FLOOR</td><td Align="center">09.00 AM TO 7.00 PM  </td><td Align="center"> NO CONSULTANCY </td><td Align="center">8489911400    8489911401
+</td></tr>
+
+
+</tbody>
+
+  </tbody>
+</table></td>
+</tr>
+</table>
+</ul>
+</tbody>
+
+
+<p>
+&nbsp;&nbsp;&nbsp;&nbsp;Above mentioned timings are subject to change without prior notice.
+Customers are requsted to call the respective numbers and get confirmation to avoid inconvenience.
+</p>
+
+   <ul type="disc">
+     <h3><strong>1. Latest Eye Checking Equipment</strong></h3>
+     <ul>
+       <p>&nbsp;&nbsp; Qualified eye Doctors (Ophthalmologists) and  Optometrists with the latest eye checking equipments like Auto Refractometer/Keratometer,Slit Lamp,OCT,NCT,etc.... are available.</p>
+	   
+       <p><strong>a.	Computerized Eye Check-Up (At a nominal cost of Rs.30)</strong></p>
+	   
+       <p>&nbsp;&nbsp;&nbsp;Computerized eye check-up includes measurements of the  spherical refractive power, cylindrical refractive power and direction of  astigmatic axis, as well as the radius of curvature of the corneal surface,  direction of the corneal astigmatic axis are done using latest equipment like <strong>Auto Refractometer /Keratometer AR  with KR 800, RM 800</strong>, etc with high accuracy &amp; perfect measurements within a  minute using digital technology.</p>
+	   <p> <strong>Note:</strong> &nbsp;We would like to emphasize that it is only optional and not compulsory to buy optical frames (or) lens in order to do this eye check-up</p>
+	   
+	   <img src="images/optihome/1.jpg"  align="right" width="135" height="170" alt="The most versatile Perimeter" longdesc="Opticare.html" />
+	   
+	   <p><strong>b.	Testing glaucoma fields and neurological fields</strong></p>
+	   
+	   <p>Haag-Streit Octopus 900 is used for testing and diagnosing glaucoma and neurological field defects.</p>
+	   
+	   <ul><ol>
+	     <p><font color="#CC6600" face="Georgia, Times New Roman, Times, serif" > &#x203A; </font> <strong>All-in-One Perimeter:</strong></p>
+		 		<p> &nbsp;&nbsp;&nbsp;&nbsp; Standard Automated Perimetry, SWAP, TOP</p>
+	     <p><font color="#CC6600" face="Georgia, Times New Roman, Times, serif" > &#x203A; </font> <strong>Fast Test Strategy:</strong> </p>
+		 <p>&nbsp;&nbsp;&nbsp;&nbsp;Full threshold test within 2 &#x00BD; minutes</p>
+	    <p><font color="#CC6600" face="Georgia, Times New Roman, Times, serif" > &#x203A; </font></font> <strong>Reliability:</strong></p>
+		<p> &nbsp;&nbsp;&nbsp;&nbsp;True fixation control and automated Eye Tracking</p></ol></ul>
+     </ul>
+	 	 <img src="images/optihome/2.jpg" align="left" height="150" width="200" longdesc="Opticare.html"  vspace="4"/>
+		 <p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<strong>c.	Retinal imaging</strong></p>
+		 <p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Scanning your eyes in 3D and analyzing your retinal structure, analyzing the macula,
+		 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;optic nerve head, and anterior segment pathology are seen in detail using the <strong>Zeiss</strong>
+		 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<strong>Cirrus HD-OCT 3D retinal imaging.</strong> This instrument can visualize your eyes in 3D and
+		 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;show the simple clear pictures, can help to detect, monitor for follow up of any condition
+		 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;and visual disability.</p>
+		 <br />
+		 <br />
+		 <br />
+		 <p><strong>d.	To measure the intra ocular pressure (IOP)-NCT</strong></p>
+		 <p>&nbsp;&nbsp;&nbsp;&nbsp;Traditional tonometer makes contact to eye, but <strong>Topcon NCT (Non-Contact Tonometer)</strong> emits gentle puff of air into the eye which measures the time taken for the air to flatten the small area of the cornea and return to instrument.  Can be done by any technicians and does not touch the eye so there is no contamination.</p>
+		 
+		 <img src="images/optihome/e.png" align="right" height="200" width="180" longdesc="Opticare.html" hspace="10" />
+		 <br/>
+		 <p><strong>e. Treating Angle closure glaucoma’s and PCO (Posterior Capsular opacification)</strong></p>
+		 <p><strong>&nbsp;&nbsp;&nbsp;&nbsp;Zeiss YAG III laser </strong>is used for treating angle closure glaucoma’s and PCO (Posterior Capsular Opacification). It is used in angle closure glaucoma by creating an opening in the Iris- Peripheral Iridotomy (P.I).PCO- which in formed in the posterior capsule after IOL implantation after cataract surgery.</p>
+		<br/>
+		<br/>
+		<h3><strong>2. INFRASTRUCTURE</strong></h3>
+		 <p><strong>1.	Spacious Retail Showroom:</strong></p>
+		 <p>&nbsp;&nbsp;&nbsp;&nbsp;A large optical retail showroom (5000 Sq.ft fully Air Conditioned) to service the customers with different types of frames in various price ranges. All types of Optical Lens & Frames, sunglass & Contact Lens are all available at <strong>ECONOMICAL PRICES</strong>.</p>
+		 <table width="200" border="1">
+  <tr>
+ <td><img src="images/optihome/web2_.jpg" longdesc="Opticare.html"  height="300" width="650"/></td>   
+      </tr>
+  <tr>
+   
+<td><img src="images/optihome/web_.JPG" longdesc="Opticare.html" height="300" width="650" /></td>
+      </tr>
+</table>
+<br/>
+<br/>
+<p><strong>2.	Latest Instrument for obtaining PD Measurement: (First of its kind in Coimbatore)</strong><img src="images/optihome/4.png" align="right" height="95" width="275" longdesc="Opticare.html"  hspace="7"/></p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;The <strong>ZEISS</strong> i.<strong>Terminal® 2</strong> is an electronic instrument used to obtain centration data for corrective eye glasses, and for frame fitting. Fast photo acquisition, measurement and evaluation of all fitting parameters in 60 seconds. It provides reliable and accurate results, regardless of prescription, frame or fit, including </p>
+<br/>
+
+<img src="images/optihome/5.jpg" align="right" width="200" height="356" longdesc="Opticare.html"  vspace="10" hspace="7" />
+<br/>
+<ol><font color="#CC6600" face="Georgia, Times New Roman, Times, serif" > &#x203A; </font> Accurate Eye measurements for top class spectacle dispensing</ol>
+</br>
+<ol><font color="#CC6600" face="Georgia, Times New Roman, Times, serif" > &#x203A; </font> Measure all the details of eye required for fitting a spectacle lens into a frame</ol>
+</br>
+<ol><font color="#CC6600" face="Georgia, Times New Roman, Times, serif" > &#x203A; </font> Uses a high end industrial camera for clear crisp image which gives accurate value</ol>
+</br>
+<ol><font color="#CC6600" face="Georgia, Times New Roman, Times, serif" > &#x203A; </font> Laser Speckle used as target for accurate distance PD measurement</ol>
+</br>
+<ol><font color="#CC6600" face="Georgia, Times New Roman, Times, serif" > &#x203A; </font> Head movement compensation available</ol>
+</br>
+<ol><font color="#CC6600" face="Georgia, Times New Roman, Times, serif" > &#x203A; </font> One stop solution for all type of lens design Single Vision, Bifocals and Progressives.</ol>
+</br>
+
+<p><strong>3.	 Sophisticated Lens Manufacturing Unit - Free Form Digital Optical Rx Lens Manufacturing Lab (First of its kind in Coimbatore) </strong></p>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;For Manufacturing Ophthalmic Lenses based on Prescriptions, an imported, Digital Freeform Lens Manufacturing Unit (7000 sq.ft) with the latest equipment from Germany at a Cost of Rs.7 crore to manufacture different types of lenses include single vision, bifocal, progressive-photo chromatic and polaroid lenses is available.</p>
+<br/>
+<p>&nbsp;&nbsp;&nbsp;&nbsp;Supporting this are full-fledged Checking & fitting equipment imported from Belgium at a cost of &#x20B9; 1.5 crore rupees.</p>
+<br/>
+<img src="images/optihome/7.jpg" align="texttop"  width="710" height="320" longdesc="Opticare.html"/  ><br/>
+<p>Some Highlights of the smart LAB superstore: <br/>Revolutionary Fast Technology - High-End RX prescription lenses</p>
+<p>Green Production concept - All processing machines use a revolutionary clamping technology that has no negative impact on the environment.</p>
+<p>Groundbreaking Design Concept - Full integration of Lens Design Software Eye Wizard for easiest and intuitively operation via I Pad</p>
+<p>Highest process stability due to the use of tested components and technologies for premium lens quality</p>
+<p>Digital AR-coatings in premium quality (Super coating) for maximum individualization of the lenses</p>
+<p><strong>4.	Quality Inspection</strong></p>
+<img src="images/optihome/10.jpg" align="right" width="150" height="150" longdesc="Opticare.html"  vspace="10" hspace="10" />
+<p>&nbsp;&nbsp;&nbsp;&nbsp;High-tech quality inspection machines like <strong>SG-2, SPV-2, SPF-2</strong> &amp; Spectrophotometer are available for checking the lens quality for ensuring the best quality product is supplied to the customer.</p>
+<p> <strong>Focovision SG-2, SPV-2</strong><strong>:-</strong>&nbsp;&nbsp;This instrument measures the lens optical power by using a light beam at a certain wavelength and by measuring in all directions (360 degrees), and </p>
+<p> <strong>SPF-2: -</strong> The Focovision by Transmission SPF-2 is used in optical laboratories to measure the lens optical power where the lenses are mounted into frames.</p>
+<br/>
+<img src="images/optihome/11.jpg" align="left" height="90" width="150" longdesc="Opticare.html"  hspace="10"/>
+<p><strong>Spectrophotometer: -</strong> The OptoTech Spectrophotometer ETA-ARC AT is a fast, precise and easy-to-use non-destructive measuring system for thin film coatings on curved substrates, e.g. for anti-reflection coatings, hard coatings, and interference filters.</p>
+<br/>
+<p> <strong>5. Fitting Technology</strong></p>
+<p><b>High-performance, latest & sophisticated Edging machines like NEKSIA, KAPPA CTD, etc., are available for quality fitting of lens in frames.</b></p>
+<p> &nbsp;&nbsp;&nbsp;&nbsp;It is ensured that all the lens are fitted using the automatic fitting machine where the grooving, chamfering, drilling & slotting is done accurately. These equipment help in:</p>
+<p><strong>FAST, EASY AND EXTENDED FRAME TRACING:</strong>  Helps you trace any type of frame effortlessly, including children frames, small B-size and large A-size frames.</p>
+<p><strong>AUTOMATIC DRILLING-HOLE RECOGNITION:</strong>  Achieves even greater productivity due to automatic detection of drilling holes and flat bevel shapes.</p>
+<p><strong>CONVENIENT CENTERING AND BLOCKING:</strong> Make centering and blocking straightforward and precise.</p>
+<p><strong>CONSISTENTLY INTELLIGENT CHAMFERING:</strong>  With the flexible chamfering wheel, the pressure applied to the wheel adapts seamlessly to the lens edge depending on the shape and curve of the lens.</p>
+<p><strong>IMPROVED AXIS ACCURACY:</strong>  By combining new edging-cycle algorithms and cutting-force regulation, optimal results are guaranteed whatever the edging situation.</p>
+<p><strong>BEST AUTOMATIC CYCLES:</strong>  For 90% of the jobs, all it takes are a few clicks to achieve a perfectly calculated bevel, groove or drilling cycle.</p>
+ <h3><strong>For your Information</strong></h3>
+ 
+ <p><strong>Spectacle Cleaning - DO’s & Dont’s</strong></p>
+<p><font color="#CC6600" face="Georgia, Times New Roman, Times, serif" > &#x203A; </font>&nbsp;&nbsp;Rinse the Lenses under warm running water. Wash the entire frame, including the nose pads.</p>
+<dl><font color="#CC6600" face="Georgia, Times New Roman, Times, serif" > &#x203A; </font>&nbsp;&nbsp;Don't use too much water pressure or you may ruin your glasses.</dl>
+<p><font color="#CC6600" face="Georgia, Times New Roman, Times, serif" > &#x203A; </font>&nbsp;&nbsp;Do not use citric-based detergent or dish soap. This can damage the glasses.</p>
+<p><font color="#CC6600" face="Georgia, Times New Roman, Times, serif" > &#x203A; </font>&nbsp;&nbsp;Try to avoid using rough material to dry your glasses because this could cause scratches.</p>
+<p><font color="#CC6600" face="Georgia, Times New Roman, Times, serif" > &#x203A; </font>&nbsp;&nbsp;Use a good quality cloth designed for lens cleaning. It is good to dry glasses with microfiber cloth.</p>
+<p><font color="#CC6600" face="Georgia, Times New Roman, Times, serif" > &#x203A; </font>&nbsp;&nbsp;Always remember to clean your glasses at night before bed.</p>
+<p><font color="#CC6600" face="Georgia, Times New Roman, Times, serif" > &#x203A; </font>&nbsp;&nbsp;Buy a case for your glasses to keep them clean, and ready for use.</p>
+<p><font color="#CC6600" face="Georgia, Times New Roman, Times, serif" > &#x203A; </font>&nbsp;&nbsp;Use caution and use both hands to take your glasses off and put them on.</p>
+ <h3><strong>Good Eye Care Tips</strong></h3>
+<p><font color="#CC6600" face="Georgia, Times New Roman, Times, serif" > &#x203A; </font>&nbsp;&nbsp;Clean your eyes with pure cold water regularly. This is one of the best ways to keep the eyes healthy &amp; disease free.</p>
+<p><font color="#CC6600" face="Georgia, Times New Roman, Times, serif" > &#x203A; </font>&nbsp;&nbsp;Avoid looking at the sun directly, artificial lights or shining objects. Direct rays of bright light can damage the retina. Avoid excessive UV exposure.</p>
+<p><font color="#CC6600" face="Georgia, Times New Roman, Times, serif" > &#x203A; </font>&nbsp;&nbsp;Rolls your eyes up & down, then side to side& move your eyes in a circular motion. Repeat this exercise 5 to 10 times a day to relax your eyes.</p>
+<p><font color="#CC6600" face="Georgia, Times New Roman, Times, serif" > &#x203A; </font>&nbsp;&nbsp;Maintain a good distance from the computer screen – sit approx. 22-28 inches away from it. Sitting too close or too far may increase strain on your eyes.</p>
+<p><font color="#CC6600" face="Georgia, Times New Roman, Times, serif" > &#x203A; </font>&nbsp;&nbsp;Change all hand-held games to outdoor games.</p>
+<p><font color="#CC6600" face="Georgia, Times New Roman, Times, serif" > &#x203A; </font>&nbsp;&nbsp;Quit smoking.</p>
+<p><font color="#CC6600" face="Georgia, Times New Roman, Times, serif" > &#x203A; </font>&nbsp;&nbsp;Eat a Healthy & balanced diet..</p>
+</ul>
+   </ul>
+
+     <p >-------------------------------------------------------------------------------------------------------------------------------------------------------------</p>
+
+    <h3><strong>Contact</strong>:</h3>
+    <p>S.F.No.128/2,    (2249), <br />
+      Trichy Road, Singanallur,<br />
+      Coimbatore – 641 005.<br />
+      TamilNadu, INDIA. </p>
+    <table cellspacing="0" cellpadding="0">
+      <tr>
+        <td width="57" height="24"><strong>Landline</strong></td>
+        <td width="12"><strong>:</strong></td>
+        <td width="367"><strong>+91 422 / 2205500</strong></td>
+      </tr>
+	  <tr>
+        <td width="57" height="24"><strong>Mobile</strong></td>
+        <td width="12"><strong>:</strong></td>
+        <td width="367"><strong>+91 8489933136</strong></td>
+      </tr>
+      <tr>
+        <td width="57" height="24"><strong>E-mail</strong></td>
+        <td width="12"><strong>:</strong></td>
+        <td width="367"><strong>opticare@shanthisocialservices.org</strong></td>
+      </tr>
+    </table>
+    <br />
+  </div>
+  <div class="ad" style=" border-left:solid 1px #CCC;">
+  <h3>  Photo Gallery</h3>
+    <div class="sgallery"><a href="images/Optigallery.JPG" class="lightwindow page-options" rel="Random[Sample Images]" >
+<img src="images/optigallery.JPG" width="236" height="150" />
+</a>
+     <a href="images/optigallery/01.jpg" class="lightwindow hidden" rel="Random[Sample Images]" ></a>     
+     <a href="images/optigallery/02.jpg" class="lightwindow hidden" rel="Random[Sample Images]" ></a>
+     <a href="images/optigallery/03.jpg" class="lightwindow hidden" rel="Random[Sample Images]" ></a>
+     <a href="images/optigallery/04.jpg" class="lightwindow hidden" rel="Random[Sample Images]" ></a>
+     <a href="images/optigallery/05.jpg" class="lightwindow hidden" rel="Random[Sample Images]" ></a>
+     <a href="images/optigallery/06.jpg" class="lightwindow hidden" rel="Random[Sample Images]" ></a>
+     <a href="images/optigallery/07.jpg" class="lightwindow hidden" rel="Random[Sample Images]" ></a>
+     <a href="images/optigallery/08.jpg" class="lightwindow hidden" rel="Random[Sample Images]" ></a>
+     <a href="images/optigallery/09.jpg" class="lightwindow hidden" rel="Random[Sample Images]" ></a>  
+     <a href="images/optigallery/10.jpg" class="lightwindow hidden" rel="Random[Sample Images]" ></a>
+     <a href="images/optigallery/11.jpg" class="lightwindow hidden" rel="Random[Sample Images]" ></a>
+     <a href="images/optigallery/12.jpg" class="lightwindow hidden" rel="Random[Sample Images]" ></a>
+     <a href="images/optigallery/13.jpg" class="lightwindow hidden" rel="Random[Sample Images]" ></a>
+     <a href="images/optigallery/14.jpg" class="lightwindow hidden" rel="Random[Sample Images]" ></a>  
+     <a href="images/optigallery/15.jpg" class="lightwindow hidden" rel="Random[Sample Images]" ></a>
+     <a href="images/optigallery/16.jpg" class="lightwindow hidden" rel="Random[Sample Images]" ></a>
+     <a href="images/optigallery/17.jpg" class="lightwindow hidden" rel="Random[Sample Images]" ></a>
+     <a href="images/optigallery/18.jpg" class="lightwindow hidden" rel="Random[Sample Images]" ></a>
+     <a href="images/optigallery/19.jpg" class="lightwindow hidden" rel="Random[Sample Images]" ></a>
+     
+     
+    </div>
+    
+        
+<!--    <img src="images/generaltest.jpg" width="238" height="89" border="0" usemap="#Map8" style="margin:0 0 10px 0;" />
+    <map name="Map8" id="Map8">
+      <area shape="rect" coords="7,5,232,83" href="Consultaion_Timings.pdf" target="_blank" />
+    </map> -->
+    <img src="images/donateblood.jpg" alt="%name" width="238" height="133" border="0" usemap="#Map6" style="margin:0 0 10px 0;"/>
+    <map name="Map6" id="Map6">
+      <area shape="rect" coords="24,86,119,113" href="BloodRegistration.aspx" />
+    </map>
+
+    <img src="images/hfeedback.jpg" width="238" height="89" border="0" usemap="#Map4" />
+ <map name="Map4" id="Map4" title="Click to enter your views">
+   <area shape="rect" coords="100,65,126,82" href="contact.aspx" />
+ </map><br />
+<br />
+ </div>
+ 
+
+  </div>
+</div></div>
+<div class="footerout">
+  <div class="footer"><a href="index.html">Home</a>|<a href="project.html">Project</a>|<a href="ssscdpschool.html">CDP School </a>|<a href="medicalcentre.html">Medical Centre</a>|<a href="pharmacy.html">Pharmacy </a>|<a href="diagnosticcentre.html">Diagnostic Centre</a>|<a href="radiology.html">Radiology Services</a>|<a href="dialysis.html">Dialysis Services</a>|<a href="bloodbank.html"> Blood Bank</a>|<a href="canteen.html">Canteen</a> | <a href="opticare.html">Opticare</a>|<a href="crematorium.html">Crematorium</a>|<a href="petrolbunk.html">Petrol Bunk </a>|<a href="career.aspx">Career</a>|<a href="Contact.aspx">Contact</a><br />
+ <div style="margin:10px 0 0 0;" align="center">All Rights Reserved. Shanthi Social Services © 2011.<span style="color:#000; font-size:11px;"> Website Development &amp; Maintenance :</span> <a href="https://www.abtinfocloud.com" target="_blank"><u>ABT infoCloud</u></a></div> </div>
+</div>
+</body>
+</html>

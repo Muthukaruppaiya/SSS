@@ -1,0 +1,376 @@
+﻿<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>Shanthi Social Services</title>
+<link rel="shortcut icon" href="images/favicon.png" type="image/x-icon">
+<!-- PNG Code begins -->
+<script language="JavaScript">
+function correctPNG() // correctly handle PNG transparency in Win IE 5.5 & 6.
+{
+   var arVersion = navigator.appVersion.split("MSIE")
+   var version = parseFloat(arVersion[1])
+   if ((version >= 5.5) && (document.body.filters)) 
+   {
+      for(var i=0; i<document.images.length; i++)
+      {
+         var img = document.images[i]
+         var imgName = img.src.toUpperCase()
+         if (imgName.substring(imgName.length-3, imgName.length) == "PNG")
+         {
+            var imgID = (img.id) ? "id='" + img.id + "' " : ""
+            var imgClass = (img.className) ? "class='" + img.className + "' " : ""
+            var imgTitle = (img.title) ? "title='" + img.title + "' " : "title='" + img.alt + "' "
+            var imgStyle = "display:inline-block;" + img.style.cssText 
+            if (img.align == "left") imgStyle = "float:left;" + imgStyle
+            if (img.align == "right") imgStyle = "float:right;" + imgStyle
+            if (img.parentElement.href) imgStyle = "cursor:hand;" + imgStyle
+            var strNewHTML = "<span " + imgID + imgClass + imgTitle
+            + " style=\"" + "width:" + img.width + "px; height:" + img.height + "px;" + imgStyle + ";"
+            + "filter:progid:DXImageTransform.Microsoft.AlphaImageLoader"
+            + "(src=\'" + img.src + "\', sizingMethod='scale');\"></span>" 
+            img.outerHTML = strNewHTML
+            i = i-1
+         }
+      }
+   }    
+}
+window.attachEvent("onload", correctPNG);
+</script>
+<!-- PNG Code ends -->
+<script type="text/javascript" src="js/chrome.js"></script>
+
+</script>
+<script language="javascript" type="text/javascript">
+function OnLoad() {
+   new CSEOverlay("004493423383838345466:djqsfuryqfm",
+                 document.getElementById("searchbox_004493423383838345466:djqsfuryqfm"),
+                 document.getElementById("results_004493423383838345466:djqsfuryqfm"));
+}
+function fnremove(arg,val)	{
+	if (arg.value == '') {arg.value = val}
+}	
+function fnshow(arg,val)	{
+	if (arg.value == val) {arg.value = ''}
+}
+function fnhidcombo()	{
+	if(!(window.XMLHttpRequest))	{
+		document.getElementById("div_hid_combo1").style.display="none";	
+		document.getElementById("div_hid_combo2").style.display="none";	
+		document.getElementById("drop_tech").style.display="none";	
+	}
+}
+function fnshowcombo()	{
+	if(!(window.XMLHttpRequest))	{
+		document.getElementById("drop_tech").style.display="block";	
+		document.getElementById("div_hid_combo1").style.display="block";	
+		document.getElementById("div_hid_combo2").style.display="block";	
+	}
+}
+
+jQuery.fn.topLink = function(settings) {
+ settings = jQuery.extend({
+ min: 1,
+ fadeSpeed: 100,
+ ieOffset: 95
+ }, settings);
+ return this.each(function() {
+ //listen for scroll
+ var el = $(this);
+ el.css('display','none'); //in case the user forgot
+ $(window).scroll(function() {
+ if(!jQuery.support.hrefNormalized) {
+ el.css({
+ 'position': 'absolute',
+ 'top': $(window).scrollTop() + $(window).height() - settings.ieOffset
+ });
+ }
+ if($(window).scrollTop() >= settings.min)
+ {
+ el.fadeIn(settings.fadeSpeed);
+ }
+ else
+ {
+ el.fadeOut(settings.fadeSpeed);
+ }
+ });
+ });
+ };
+
+ $(document).ready(function() {
+ $('#top-link').topLink({
+ min: 100,
+ fadeSpeed: 500
+ });
+ //smoothscroll
+ $('#top-link').click(function(e) {
+ e.preventDefault();
+ $.scrollTo(0,1500);
+ });
+ });
+</script>
+<link href="css/reset.css" rel="stylesheet" type="text/css" />
+<link rel="stylesheet" type="text/css" href="css/chromestyle.css" />
+<link href="css/shantistyle.css" rel="stylesheet" type="text/css" />
+  <link rel="stylesheet" type="text/css" href="css/lightwindow.css" />
+    
+	<!-- JavaScript -->
+	<script type="text/javascript" src="js/prototype.js"></script>
+	<script type="text/javascript" src="js/effects.js"></script>
+	<script type="text/javascript" src="js/lightwindow.js"></script>
+</head>
+
+<body>
+<div class="top">
+  <div class="logo"><img src="images/logo.jpg" alt="Shanti Social Services" width="439" height="71" border="0" usemap="#Map" />
+    <map name="Map" id="Map3">
+      <area shape="rect" coords="0,1,438,71" href="http://shanthisocialservices.org/" />
+    </map>
+    <br />
+  </div>
+  <div class="slogan">Service to Humanity is Service to God</div>
+  <div class="search">
+    <link rel="stylesheet" href="css/overlay.css" type="text/css" media="screen" />
+    <script type="text/javascript" src="http://www.google.com/coop/cse/brand?form=searchbox_004493423383838345466:djqsfuryqfm;lang=en"></script>
+    <div id="results_004493423383838345466:djqsfuryqfm" style="display:none; z-index:1000;">
+      <div class="cse-closeResults"><a>&times; close</a></div>
+      <div class="cse-resultsContainer"></div>
+    </div>
+    <script src="http://www.google.com/uds/api?file=uds.js&amp;v=1.0&amp;key=ABQIAAAASOsLFbaJ67fUCoWKy6hcgxT208i_l8WMNSaEuOmkMUuyETpKaxQRpn0TzfkDZmeYMeN5DjPqLFboxg&amp;hl=en" type="text/javascript"></script>
+    <script src="js/overlay.js" type="text/javascript"></script>
+    <script type="text/javascript">GSearch.setOnLoadCallback(OnLoad);</script>
+    <div id="cse" style="width: 100%;">
+      <form id="searchbox_004493423383838345466:djqsfuryqfm" onsubmit="return false;" action="#">
+        <input type="text" name="q" value="Search here ..." id="search" onblur="fnremove(this,'Search here ...');" onfocus="fnshow(this,'Search here ...');"  />
+        <input name="input" value="" type="submit" class="searchicon" />
+      </form>
+    </div>
+  </div>
+</div>
+</div>
+</div>
+<div class="banner">
+  <div class="bannerin">
+    <div class="bannerleft" >
+ <!--   <div id="example_1_container" class="easy_slides_container"><img src="images/2.png" width="264" height="338" /></div> --><br />
+<br />
+<br /><br />
+
+<img src="images/petrolbunkleft.png" width="295" height="225" /></div>
+    <div class="bannerright">
+      <div class="navigation">
+      <div class="chromestyle" id="chromemenu">
+<ul>
+<li><a href="index.html">Home</a></li>
+<li><a href="#" rel="aboutus">About us</a></li>
+<li id="navihighlight"><a style="background-image:none;" href="#" rel="dropmenu1">Services</a>
+</li>
+<li><a href="career.aspx">Career</a></li>
+<li><a href="Contact.aspx">Contact</a></li>
+</ul>
+</div>
+<div id="dropmenu1" class="dropmenudiv">
+<a style="border-bottom:dotted 1px #c60;" href="projectdivision.html">Project Division</a>
+<a style="border-bottom:dotted 1px #c60;" href="ssscdpschool.html">CDP School</a>
+<a style="border-bottom:dotted 1px #c60;" href="medicalcentre.html">Medical Centre</a>
+<a style="border-bottom:dotted 1px #c60;" href="pharmacy.html">Pharmacy</a>
+<a style="border-bottom:dotted 1px #c60;" href="diagnosticcentre.html">Diagnostic Centre</a>
+<a style="border-bottom:dotted 1px #c60;" href="radiology.html">Radiology Services</a>
+<a style="border-bottom:dotted 1px #c60;" href="dialysis.html">Dialysis Services</a>
+<a style="border-bottom:dotted 1px #c60;" href="bloodbank.html">Blood Bank</a>
+<a style="border-bottom:dotted 1px #c60;" href="opticare.html">Opticare Division</a>
+<a style="border-bottom:dotted 1px #c60;" href="canteen.html">Canteen</a>
+<a href="crematorium.html">LPG Crematorium</a>
+<a style="border-bottom:dotted 1px #c60;" href="petrolbunk.html">Petrol Bunk</a>
+
+
+</div>
+<div id="aboutus" class="dropmenudiv">
+<a style="border-bottom:dotted 1px #c60;" href="about.html">Founder</a>
+</div>
+<script type="text/javascript">
+cssdropdown.startchrome("chromemenu")
+</script> 
+      </div>
+      <div class="gallery"><img src="images/petrolbunk.jpg" width="584" height="296" alt="petrol bunk" /></div>
+    </div>
+  </div>
+</div>
+<div class="content">
+  <div class="contentin">
+  <div class="healthtips" >
+    <h1 ><strong>Petrol Bunk</strong><br />
+    </h1>
+    <span class="quoteword">Right Quality & Right Quantity fuel with Extra care</span>
+<ul type="disc">
+  <br />
+<li class="lib">This IOCL Petrol Bunk was started on April 14th, 2005.</li>
+      <li class="lib">Rated No.1 in Coimbatore district for Maximum sales       and Best service.</li>
+      <li class="lib">24x7-operating Petrol Bunk with       round-the-clock-operation.</li>
+      <li class="lib">All billings are computerized; hence it is a       NANF (No Automation No Fuel) outlet.</li>
+      <li class="lib">Cashiers are there at every dispensing unit in the  outlet.</li>
+      <li class="lib">Ours was perhaps the first and only Retail outlet that  placed computers on the pump island to facilitate transparency in bill  generation.  </li>
+      <li class="lib">Above 10000 customers are fueling daily.</li>
+	  <li class="lib">Card swiping (GPRS) machine available at each counter.</li>
+	  <li class="lib">Xtra rewards, xtra power (Fleet) card & paytm also available.</li>
+    
+      <li>
+        <h3>Products offered</h3>
+      </li>
+      <li class="lib">Petrol (Motor Spirit) Xtra Premium</li>
+      <li class="lib">Diesel </li>
+      <li class="lib">Auto Gas (LPG) @ Singanallur</li>
+      <li class="lib">Servo Lubricants</li>
+      <li class="lib">Servo xpress</li>       
+</ul>
+    <ul type="disc">
+      <li>
+      <h3>Other facilities/services available: -</h3>
+      </li>
+  </ul>
+    <ul>
+      <ul>
+        <li class="lib">Free air  checking available – Ordinary and Nitrogen</li>
+        <li class="lib">24 hours oil changing for two wheelers.</li>   
+        <li class="lib">No Service  charge is levied for oil change for two wheelers.</li>
+        <li class="lib">Air, Dust caps,  Headlight stickers and Petrol / diesel identification stickers are freely  provided.</li>
+        <li class="lib">Car Windshield  cleaning is freely done.</li>
+        <li class="lib">ATM facility is  also available.</li>
+        <li class="lib">Water  dispensers, SBI-ATM also  available.</li>
+        <li class="lib">Clean Wash area and Rest rooms are available</li>
+      </ul>
+    </ul>
+<p>
+</p>
+  <p> <font color="#CC6600" face="Georgia, Times New Roman, Times, serif" > &#x203A; </font></font> &nbsp;<strong>Our Petrol Bunks : - </strong></p>
+
+</ul>
+   <ul type="disc">
+     <h3><strong>1.Petrol Bunk - Singanallur</strong></h3>
+     <ul>
+
+
+<table border="0" height="110px"   width="100%" style="margin-top: 10px;>
+<tr>
+<td width="10px">
+</td>
+<td >
+<table class="testtab" border="1" height="110px" width="100%"  >
+<tbody>
+
+<tr ><td Align="center">Location</td><td Align="center"> S.F.No.128/2, (2249),Trichy Road,Singanallur,Coimbatore - 641005 </td></tr>
+
+<tr ><td Align="center">Working Hours</td><td Align="center"> 24 hours </td></tr>
+
+<tr ><td Align="center">Mobile Number</td><td Align="center">+91 84899 33141, +91 84899 33142</td></tr>
+
+<tr ><td Align="center">Landline Number</td><td Align="center">+91 422 2205500</td></tr>
+
+<tr ><td Align="center">E-Mail</td><td Align="center">petrolbunk@shanthisocialservices.org</td></tr>
+
+</tbody>
+</table>
+
+</td>
+</tr>
+</table>
+
+</ul>
+   <ul type="disc">
+     <h3><img src="new.gif" width="54" height="30" vspace="0" <strong>2.Petrol Bunk - Kangayampalayam</strong></h3>
+     <ul>
+
+<table border="0" height="110px"   width="100%">
+<tr>
+<td >
+<table class="testtab" border="1" height="90px" width="100%"  >
+<tbody>
+
+<tr ><td Align="center">Location</td><td Align="center">  S.F.No.323/513,Kadambadi Village,Kangayampalayam,Sulur,Coimbatore - 641401 </td></tr>
+
+<tr ><td Align="center">Working Hours</td><td Align="center"> 24 hours  </td></tr>
+
+<tr ><td Align="center">Contact Number</td><td Align="center">+91 84899 33161</td></tr>
+
+<tr ><td Align="center">E-Mail</td><td Align="center">petrolbunk@shanthisocialservices.org</td></tr>
+</tbody>
+</table></td>
+</tr>
+</table>
+</ul>
+     <p >------------------------------------------------------------------------------------------------------------------------------------------------------------------</p>
+    <h3 ><strong>Contact</strong>:</h3>
+    <p>S.F.No.128/2,    (2249), <br />
+      Trichy Road, Singanallur,<br />
+      Coimbatore – 641 005.<br />
+      TamilNadu, INDIA. </p>
+    <table cellspacing="0" cellpadding="0">
+      <tr>
+        <td width="57" height="24"><strong>Landline</strong></td>
+        <td width="12"><strong>:</strong></td>
+        <td width="193"><strong>+91 422 2592425 / 2205500</strong></td>
+      </tr>
+      <tr>
+        <td height="20"><strong>Mobile</strong></td>
+        <td><strong>:</strong></td>
+        <td><strong>+91 8489933141 / 8489933142</strong></td>
+     </tr>
+      <tr>
+        <td width="170" height="20"><strong>E-Mail</strong></td>
+        <td><strong>:</strong></td>
+        <td><strong>petrolbunk@shanthisocialservices.org   </strong></td>
+      </tr>
+
+    </table>
+    <br />
+  </div>
+  
+  <div class="ad" style=" border-left:solid 1px #CCC;">
+  <h3>  Photo Gallery</h3>
+    <div class="sgallery"><a href="images/petrogallery/0.jpg" class="lightwindow page-options" rel="Random[Sample Images]" ><img src="images/petro0.jpg" width="236" height="150" /></a>
+    <a href="images/petrogallery/1.jpg" class="lightwindow hidden" rel="Random[Sample Images]" >
+    <a href="images/petrogallery/2.jpg" class="lightwindow hidden" rel="Random[Sample Images]" >
+    <a href="images/petrogallery/3.jpg" class="lightwindow hidden" rel="Random[Sample Images]" >
+    <a href="images/petrogallery/4.jpg" class="lightwindow hidden" rel="Random[Sample Images]" >
+    <a href="images/petrogallery/5.jpg" class="lightwindow hidden" rel="Random[Sample Images]" ></a>
+    <a href="images/petrogallery/6.jpg" class="lightwindow hidden" rel="Random[Sample Images]" ></a>
+    <a href="images/petrogallery/7.jpg" class="lightwindow hidden" rel="Random[Sample Images]" ></a>
+    <a href="images/petrogallery/8.jpg" class="lightwindow hidden" rel="Random[Sample Images]" ></a>
+    <a href="images/petrogallery/9.jpg" class="lightwindow hidden" rel="Random[Sample Images]" ></a>
+    <a href="images/petrogallery/10.jpg" class="lightwindow hidden" rel="Random[Sample Images]" ></a>
+    <a href="images/petrogallery/11.jpg" class="lightwindow hidden" rel="Random[Sample Images]" ></a>
+    <a href="images/petrogallery/12.jpg" class="lightwindow hidden" rel="Random[Sample Images]" ></a>
+    <a href="images/petrogallery/13.jpg" class="lightwindow hidden" rel="Random[Sample Images]" ></a>
+    <a href="images/petrogallery/14.jpg" class="lightwindow hidden" rel="Random[Sample Images]" ></a>
+    <a href="images/petrogallery/15.jpg" class="lightwindow hidden" rel="Random[Sample Images]" ></a>
+    <a href="images/petrogallery/16.jpg" class="lightwindow hidden" rel="Random[Sample Images]" ></a>
+    <a href="images/petrogallery/17.jpg" class="lightwindow hidden" rel="Random[Sample Images]" ></a>
+    <a href="images/petrogallery/18.jpg" class="lightwindow hidden" rel="Random[Sample Images]" ></a>
+    <a href="images/petrogallery/19.jpg" class="lightwindow hidden" rel="Random[Sample Images]" ></a>
+    <a href="images/petrogallery/20.jpg" class="lightwindow hidden" rel="Random[Sample Images]" ></a>
+    <a href="images/petrogallery/21.jpg" class="lightwindow hidden" rel="Random[Sample Images]" ></a> 
+    </div>
+  <!--  <img src="images/petrolbunkpdf.jpg" width="238" height="89" border="0" usemap="#Map3" style="margin:0 0 10px 0;" />
+    <map name="Map3" id="Map3">
+      <area shape="rect" coords="8,5,234,87" href="Bunk_ISO_Certificate.pdf" target="_blank" />
+    </map> -->
+    
+    
+     <img style="margin:0 0 10px 0;" src="images/donateblood.jpg" alt="%name" width="238" height="133" border="0" usemap="#Map2" />
+<map name="Map2" id="Map2" title="One drop may save one life">
+  <area shape="rect" coords="24,87,120,113" href="BloodRegistration.aspx" />
+</map>
+  <img style="margin:0 0 10px 0;" src="images/hfeedback.jpg" width="238" height="89" border="0" usemap="#Map4" />
+ <map name="Map4" id="Map4" title="Click to enter your views">
+   <area shape="rect" coords="100,65,126,82" href="contact.aspx" />
+ </map>
+ 
+  </div>
+  
+</div></div>
+<div class="footerout">
+<div class="footer"><a href="index.html">Home</a>|<a href="projectdivision.html">Project</a>|<a href="ssscdpschool.html">CDP School </a>|<a href="medicalcentre.html">Medical Centre</a>|<a href="pharmacy.html">Pharmacy </a>|<a href="diagnosticcentre.html">Diagnostic Centre</a>|<a href="radiology.html">Radiology Services</a>|<a href="dialysis.html">Dialysis Services</a> | <a href="bloodbank.html"> Blood Bank</a>|<a href="Opticare.html"> Opticare</a>|<a href="canteen.html">Canteen</a> |  <a href="crematorium.html">Crematorium</a>|<a href="petrolbunk.html">Petrol Bunk </a>|<a href="career.aspx">Career</a>|<a href="Contact.aspx">Contact</a><br />
+ <div style="margin:10px 0 0 0; " align="center"> All Rights Reserved. Shanthi Social Services © 2011.<span style="color:#000; font-size:11px;"> Website Development &amp; Maintenance :</span> <a href="https://www.abtinfocloud.com" target="_blank"><u>ABT infoCloud</u></a></div> </div>
+</div>
+</body>
+</html>

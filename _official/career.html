@@ -1,0 +1,627 @@
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>Shanthi Social Services</title>
+<link rel="shortcut icon" href="images/favicon.png" type="image/x-icon">
+<!-- PNG Code begins -->
+<script language="JavaScript">
+function correctPNG() // correctly handle PNG transparency in Win IE 5.5 & 6.
+{
+   var arVersion = navigator.appVersion.split("MSIE")
+   var version = parseFloat(arVersion[1])
+   if ((version >= 5.5) && (document.body.filters)) 
+   {
+      for(var i=0; i<document.images.length; i++)
+      {
+         var img = document.images[i]
+         var imgName = img.src.toUpperCase()
+         if (imgName.substring(imgName.length-3, imgName.length) == "PNG")
+         {
+            var imgID = (img.id) ? "id='" + img.id + "' " : ""
+            var imgClass = (img.className) ? "class='" + img.className + "' " : ""
+            var imgTitle = (img.title) ? "title='" + img.title + "' " : "title='" + img.alt + "' "
+            var imgStyle = "display:inline-block;" + img.style.cssText 
+            if (img.align == "left") imgStyle = "float:left;" + imgStyle
+            if (img.align == "right") imgStyle = "float:right;" + imgStyle
+            if (img.parentElement.href) imgStyle = "cursor:hand;" + imgStyle
+            var strNewHTML = "<span " + imgID + imgClass + imgTitle
+            + " style=\"" + "width:" + img.width + "px; height:" + img.height + "px;" + imgStyle + ";"
+            + "filter:progid:DXImageTransform.Microsoft.AlphaImageLoader"
+            + "(src=\'" + img.src + "\', sizingMethod='scale');\"></span>" 
+            img.outerHTML = strNewHTML
+            i = i-1
+         }
+      }
+   }    
+}
+window.attachEvent("onload", correctPNG);
+</script>
+<!-- PNG Code ends -->
+<script type="text/javascript" src="js/chrome.js"></script>
+<!-- Loading Theme file(s) -->
+    <link rel="stylesheet" href="cale/aqua.css" />
+
+<!-- Loading Calendar JavaScript files -->
+    <script type="text/javascript" src="cale/zapatec.js"></script>
+    <script type="text/javascript" src="cale/calendar.js"></script>
+<!-- Loading language definition file -->
+    <script type="text/javascript" src="cale/calendar-en.js"></script>
+<script language="javascript">
+function echeck(str) {
+		var at="@"
+		var dot="."
+		var lat=str.indexOf(at)
+		var lstr=str.length
+		var ldot=str.indexOf(dot)
+		if (str.indexOf(at)==-1){
+		   alert("Invalid E-mail ID")
+		   return false
+		}
+		if (str.indexOf(at)==-1 || str.indexOf(at)==0 || str.indexOf(at)==lstr){
+
+		   alert("Invalid E-mail ID")
+
+		   return false
+
+		}
+
+
+
+		if (str.indexOf(dot)==-1 || str.indexOf(dot)==0 || str.indexOf(dot)==lstr){
+
+		    alert("Invalid E-mail ID")
+
+		    return false
+
+		}
+
+
+
+		 if (str.indexOf(at,(lat+1))!=-1){
+
+		    alert("Invalid E-mail ID")
+
+		    return false
+
+		 }
+
+
+
+		 if (str.substring(lat-1,lat)==dot || str.substring(lat+1,lat+2)==dot){
+
+		    alert("Invalid E-mail ID")
+
+		    return false
+
+		 }
+
+
+
+		 if (str.indexOf(dot,(lat+2))==-1){
+
+		    alert("Invalid E-mail ID")
+
+		    return false
+
+		 }
+
+		
+
+		 if (str.indexOf(" ")!=-1){
+
+		    alert("Invalid E-mail ID")
+
+		    return false
+
+		 }
+
+
+
+ 		 return true					
+
+	}
+
+</script>
+<script type="text/javascript" language="javascript">
+function mcheck(str)
+{
+        var x = str;
+        if(isNaN(x)|| x.indexOf(" ")!=-1)
+		{
+             alert("Enter numeric value");return false; 
+		}
+       if (x.length>10 || x.length<10)
+		{
+             alert("Enter 10 Numbers"); return false;
+        }
+      /*  if (x.charAt(0)!="9" || x.charAt(0)!="2"){
+                alert("it should start with 9 or 2 ");
+                return false
+           } */
+}
+</script>
+
+<script type="text/javascript" language="javascript">
+    function ValidateNull()
+    {
+    try
+    {
+   		var appliedfor=document.getElementById('appliedfor');
+        var fname=document.getElementById('fname');
+        var lname=document.getElementById('lname');
+        var dob=document.getElementById('dob');
+		var gender=document.getElementById('gender');
+		var city=document.getElementById('city');
+        var pid=document.getElementById('pid');
+		var mobile=document.getElementById('mobile');
+		var qualification=document.getElementById('qualification');
+		var ectc=document.getElementById('ectc');
+        var attach = document.getElementById('fileupload1');
+        var str = String(attach.value); 
+        var str1 = str.lastIndexOf("."); 
+        var filetype = str.substr(str1+1,3);
+        
+		
+        if(appliedfor.value=="")
+        {
+            alert("Enter the position applying for");
+            appliedfor.focus()
+            return false;    
+        }
+		
+        else if(fname.value=="")
+        {
+            alert("Enter your First Name");
+            fname.focus()
+            return false;    
+        }
+        else if(lname.value == "")
+        {
+            alert("Enter your Last Name");
+            lname.focus();
+            return false;
+        }
+        else if(dob.value == "")
+        {
+            alert("Enter your Date of Birth");
+            dob.focus();
+            return false;
+        }
+	
+		 else if (gender.value == "-1")
+  		{
+		  alert("Please select your gender");
+		  gender.focus();
+		  return false;
+		}
+		 else if(city.value == "")
+        {
+            alert("Enter your City");
+            city.focus();
+            return false;
+        }
+	 	else if(mobile.value == "")
+        {
+            alert("Enter your Mobile number");
+            mobile.focus();
+            return false;
+        }
+		if (mcheck(mobile.value)==false)
+			{
+			mobile.value=""
+			mobile.focus();
+			return false;
+			}
+		else if (pid.value == "")
+    	{
+        alert("Email-ID is required");
+		pid.focus();
+        return false;
+	    }
+			var emailID=pid;
+			if ((emailID.value==null)||(emailID.value==""))
+			{
+			alert("Please Enter your Email ID")
+ 	      	pid.focus();
+			emailID.focus();
+			return false;
+			}
+			if (echeck(emailID.value)==false)
+			{
+			emailID.value=""
+			emailID.focus();
+			return false;
+			}
+ 		
+		else if(qualification.value == "")
+        {
+            alert("Please enter your qualification");
+            qualification.focus();
+            return false;
+        }
+		 else if(ectc.value == "")
+        {
+            alert("Please enter your Expected CTC");
+            ectc.focus();
+            return false;
+        }
+       /* else if(pid.value == "")
+        {
+            alert("Enter your Email ID");
+            pid.focus();
+            return false;
+        } */
+        else if(attach.value == "")
+        {
+            alert("Please attach your Resume");
+            attach.focus();
+            return false;
+        }
+        else if(filetype != "doc")
+        {
+            if(filetype != "pdf"){
+                alert("Please Upload only word document or PDF");
+                attach.focus();
+                return false;
+        }
+            else
+            {
+                return true;
+            }
+        }
+       else if(filetype != "pdf")
+        {
+            if(filetype != "doc")
+            {
+                alert("Please Upload only word document or PDF");
+                attach.focus();
+                return false;
+            }
+            else
+            {
+                return true;
+            }
+        }
+        else
+        {
+            return true;
+        }
+    }
+    catch(err)
+        {
+            alert(err.message);
+        }
+    }
+</script>
+
+<script language="javascript" type="text/javascript">
+function OnLoad() {
+   new CSEOverlay("004493423383838345466:djqsfuryqfm",
+                 document.getElementById("searchbox_004493423383838345466:djqsfuryqfm"),
+                 document.getElementById("results_004493423383838345466:djqsfuryqfm"));
+}
+function fnremove(arg,val)	{
+	if (arg.value == '') {arg.value = val}
+}	
+function fnshow(arg,val)	{
+	if (arg.value == val) {arg.value = ''}
+}
+function fnhidcombo()	{
+	if(!(window.XMLHttpRequest))	{
+		document.getElementById("div_hid_combo1").style.display="none";	
+		document.getElementById("div_hid_combo2").style.display="none";	
+		document.getElementById("drop_tech").style.display="none";	
+	}
+}
+function fnshowcombo()	{
+	if(!(window.XMLHttpRequest))	{
+		document.getElementById("drop_tech").style.display="block";	
+		document.getElementById("div_hid_combo1").style.display="block";	
+		document.getElementById("div_hid_combo2").style.display="block";	
+	}
+}
+
+jQuery.fn.topLink = function(settings) {
+ settings = jQuery.extend({
+ min: 1,
+ fadeSpeed: 100,
+ ieOffset: 95
+ }, settings);
+ return this.each(function() {
+ //listen for scroll
+ var el = $(this);
+ el.css('display','none'); //in case the user forgot
+ $(window).scroll(function() {
+ if(!jQuery.support.hrefNormalized) {
+ el.css({
+ 'position': 'absolute',
+ 'top': $(window).scrollTop() + $(window).height() - settings.ieOffset
+ });
+ }
+ if($(window).scrollTop() >= settings.min)
+ {
+ el.fadeIn(settings.fadeSpeed);
+ }
+ else
+ {
+ el.fadeOut(settings.fadeSpeed);
+ }
+ });
+ });
+ };
+
+ $(document).ready(function() {
+ $('#top-link').topLink({
+ min: 100,
+ fadeSpeed: 500
+ });
+ //smoothscroll
+ $('#top-link').click(function(e) {
+ e.preventDefault();
+ $.scrollTo(0,1500);
+ });
+ });
+</script>
+<link href="css/reset.css" rel="stylesheet" type="text/css" />
+<link rel="stylesheet" type="text/css" href="css/chromestyle.css" />
+<link href="css/shantistyle.css" rel="stylesheet" type="text/css" />
+
+</head>
+
+<body style="background-image:none;">
+<div class="top">
+  <div class="logo"><img src="images/logo.jpg" alt="Shanti Social Services" width="439" height="71" border="0" usemap="#Map" />
+    <map name="Map" id="Map2">
+      <area shape="rect" coords="0,1,438,71" href="http://shanthisocialservices.org/" />
+    </map>
+    <br />
+  </div>
+  <div class="slogan">Service to Humanity is Service to God</div>
+  <div class="search">
+    <link rel="stylesheet" href="css/overlay.css" type="text/css" media="screen" />
+    <script type="text/javascript" src="http://www.google.com/coop/cse/brand?form=searchbox_004493423383838345466:djqsfuryqfm;lang=en"></script>
+    <div id="results_004493423383838345466:djqsfuryqfm" style="display:none; z-index:1000;">
+      <div class="cse-closeResults"><a>&times; close</a></div>
+      <div class="cse-resultsContainer"></div>
+    </div>
+    <script src="http://www.google.com/uds/api?file=uds.js&amp;v=1.0&amp;key=ABQIAAAASOsLFbaJ67fUCoWKy6hcgxT208i_l8WMNSaEuOmkMUuyETpKaxQRpn0TzfkDZmeYMeN5DjPqLFboxg&amp;hl=en" type="text/javascript"></script>
+    <script src="js/overlay.js" type="text/javascript"></script>
+    <script type="text/javascript">GSearch.setOnLoadCallback(OnLoad);</script>
+    <div id="cse" style="width: 100%;">
+      <form id="searchbox_004493423383838345466:djqsfuryqfm" onsubmit="return false;" action="#">
+		  
+		  <!-- HONEYPOT: hidden field that humans won't see (off-screen, not display:none for basic accessibility) -->
+  <div style="position:absolute; left:-9999px; top:auto; width:1px; height:1px; overflow:hidden;" aria-hidden="true">
+    <label for="hp_website">Leave this field blank</label>
+    <input type="text" id="hp_website" name="hp_website" value="" autocomplete="off" />
+  </div>
+
+  <!-- TIMESTAMP: store when the form was rendered (UTC ticks) -->
+  <input type="hidden" id="formStart" name="formStart" value="639197656258454475" />
+
+        <input type="text" name="q" value="Search here ..." id="search" onblur="fnremove(this,'Search here ...');" onfocus="fnshow(this,'Search here ...');"  />
+        <input name="input" value="" type="submit" class="searchicon" />
+      </form>
+    </div>
+  </div>
+</div>
+</div>
+</div>
+<div class="banner" style=" background-image:url(images/menuleft.jpg); border-bottom:solid 5px #e67817;">
+  <div class="bannerin">
+<div class="navigation">
+      <div class="chromestyle" id="chromemenu">
+<ul>
+<li><a href="index.html">Home</a></li>
+<li><a href="#" rel="aboutus">About us</a></li>
+<li><a href="#" rel="dropmenu1">Services</a>
+</li>
+<li id="navihighlight">Career</li>
+<li><a href="Contact.aspx">Contact</a></li>
+</ul>
+</div>
+<div id="dropmenu1" class="dropmenudiv">
+<a style="border-bottom:dotted 1px #c60;" href="projectdivision.html">Project Division</a>
+<a style="border-bottom:dotted 1px #c60;" href="medicalcenter.html">Medical Centre</a>
+<a style="border-bottom:dotted 1px #c60;" href="pharmacy.html">Pharmacy</a>
+<a style="border-bottom:dotted 1px #c60;" href="diagnosticcenter.html">Diagnostic Centre</a>
+<a style="border-bottom:dotted 1px #c60;" href="radiology.html">Radiology Services</a>
+<a style="border-bottom:dotted 1px #c60;" href="dialysis.html">Dialysis Services</a>
+<a style="border-bottom:dotted 1px #c60;" href="bloodbank.html">Blood Bank</a>
+<a style="border-bottom:dotted 1px #c60;" href="opticare.html">Opticare Division</a>
+<a style="border-bottom:dotted 1px #c60;" href="canteen.html">Canteen</a>
+<a href="crematorium.html">LPG Crematorium</a>
+<a style="border-bottom:dotted 1px #c60;" href="petrolbunk.html">Petrol Bunk</a>
+
+
+</div>
+<div id="aboutus" class="dropmenudiv">
+<a style="border-bottom:dotted 1px #c60;" href="about.html">Founder</a>
+</div>
+<script type="text/javascript">
+cssdropdown.startchrome("chromemenu")
+</script> 
+    </div>
+  </div>
+</div>
+<div class="content">
+  <div class="contentin">
+  
+  <table width="1011" border="0" cellspacings="0" cellpadding="0">
+  <tr>
+    
+    <td width="676" align="Center"><h1>Job Application</h1></td>
+     <td width="276" align="Right"><h2><a href="../JOB_Opportunities.pdf" target="_blank" >Current Openings</a></h2></td>
+    </tr>
+   
+
+<tr>          
+
+<td width="874" bgcolor="#FFFFFF" colspan="2" >
+<form method="post" action="./career.aspx" id="Form1" enctype="multipart/form-data">
+<div class="aspNetHidden">
+<input type="hidden" name="__VIEWSTATE" id="__VIEWSTATE" value="/wEPDwUKLTMwNjc5MzA0NGRkLRylSCN5Zn2O1RsN5Nr+RS53yAic1z6fAXDvJKMfuFM=" />
+</div>
+
+<div class="aspNetHidden">
+
+	<input type="hidden" name="__VIEWSTATEGENERATOR" id="__VIEWSTATEGENERATOR" value="2415B15E" />
+	<input type="hidden" name="__EVENTVALIDATION" id="__EVENTVALIDATION" value="/wEdABJxsReIDdogZiB65fd0Ch1unkBgsd86lvrJ0lNqBzlEe4FBdRDfZAk3nu3bPNjSD3aAb9zE2JViFTHqpjIwWmv76QhrQIQo3LR+x3VCy0npqguGWHfOUEkRwi0YESQbnPKwQG/rJ4kkOwRq79ILqtJRQd3uuko0wA3U4OOefqbnFArc7kEAthIyhrFhr4EEUDW2qUif4aGNhIHjpNm8gTP3MqtC3JgAlAu8+8vinXz2GeYZSpuiXfncz+8HdWA6MaXFvECUFW508eg8qOWMmeN7vTxf8N1KXOIAL3CqG26McYpHmTiyE3SKYl32IjPBy1fFDtQnlaFYBmtzo4qYuYiY6WNe8/dpcxuU+ULQBwwVyRKekJuqqgYBm/AZmfRxRA6xcNru+EJ+0RH/JozuMTVOmKnvXO0DX6/n5t9BqUA33A==" />
+</div>
+                 <table align="center" cellpadding="0" cellspacing="0" width="806">
+                 	 <tr style="border-bottom:dotted 1px #ffe1c0;">
+                 	   <td class="tad3" width="24">&nbsp;</td>
+                         <td class="tad3" height="30" width="241"> Applying for the position  <span class="star">*</span></td>
+                         <td colspan="3" valign="middle" style="width: 191px">
+                         <input name="appliedfor" type="text" id="appliedfor" /></td>
+                     </tr>
+                     <tr style="border-bottom:dotted 1px #ffe1c0;">
+                       <td class="tad3" width="24">&nbsp;</td>
+                         <td class="tad3" height="30" width="241">
+              First Name <span class="star">*</span></td>
+                         <td width="193" style="width: 191px">
+                             <input name="fname" type="text" id="fname" />                         </td>
+                         <td width="145" class="tad3" style="width: 143px">
+                             Last Name <span class="star">*</span> </td>
+                         <td width="201">
+                             <input name="lname" type="text" id="lname" /></td>
+                     </tr>
+                     <tr style="border-bottom:dotted 1px #ffe1c0;">
+                       <td class="tad3" width="24">&nbsp;</td>
+                         <td class="tad3" height="30" width="241">Date of Birth<span class="star"> *</span> </td>
+                         <td style="width: 191px">
+                             <input name="dob" type="text" id="dob" readonly="true" style="width: 65px;" />
+							 <button type="button" class="calc" id="trigger">.......</button>
+
+                       <script type="text/javascript">//<![CDATA[
+                      Zapatec.Calendar.setup({
+                        firstDay          : 7,
+                        electric          : false,
+                        inputField        : "dob",
+                        button            : "trigger",
+                        ifFormat          : "%d/%m/%Y",
+                        daFormat          : "%d/%m/%Y"
+                      });
+                    //]]></script>                         </td>
+                         <td class="tad3" style="width: 143px">
+                             Gender <span class="star">*</span></td>
+                         <td width="201">
+                             <select name="gender" id="gender">
+	<option selected="selected" value="-1">Select</option>
+	<option value="Male">Male</option>
+	<option value="Female">Female</option>
+</select>                         </td>
+                     </tr>
+                     
+					 <tr style="border-bottom:dotted 1px #ffe1c0;">
+                       <td class="tad3" width="24">&nbsp;</td>
+                         <td class="tad3" height="30" width="241">
+                           Address    </td>
+                         <td style="width: 191px">
+                             <input name="add1" type="text" id="add1" /></td>
+                         <td class="tad3" style="width: 143px">
+                             Pincode  </td>
+                         <td width="201">
+                             <input name="Pincode" type="text" id="Pincode" maxlength="6" /></td>
+                     </tr>
+					 
+                     <tr style="border-bottom:dotted 1px #ffe1c0;">
+                       <td class="tad3" width="24">&nbsp;</td>
+                         <td class="tad3" height="30" width="241">
+                           City <span class="star">*</span> </td>
+                         <td style="width: 191px">
+                             <input name="city" type="text" id="city" /></td>
+                        <td class="tad3" style="width: 143px">
+                             Mobile <span class="star">*</span></td>
+                         <td width="201">
+                             <input name="mobile" type="text" id="mobile" /></td>
+                     </tr>
+					 
+                     <tr style="border-bottom:dotted 1px #ffe1c0;">
+                      
+                     </tr>
+					 
+                     <tr style="border-bottom:dotted 1px #ffe1c0;">
+                       
+                     </tr>
+					 
+                     <tr style="border-bottom:dotted 1px #ffe1c0;">
+                       <td class="tad3" width="24">&nbsp;</td>
+                         <td class="tad3" height="30" width="241">
+                          Email ID <span class="star">*</span></td>
+                         <td style="width: 191px">
+                             <input name="pid" type="text" id="pid" /></td>
+                         <td class="tad3" style="width: 143px">
+                             Total Exp</td>
+                         <td width="201">
+                             <input name="sid" type="text" id="sid" /></td>
+                     </tr>
+                     <tr style="border-bottom:dotted 1px #ffe1c0;">
+                       <td class="tad3" width="24">&nbsp;</td>
+                         <td class="tad3" height="30" width="241">
+                           Qualification <span class="star">*</span>  </td>
+                         <td style="width: 191px">
+                         <input name="qualification" type="text" id="qualification" /></td>
+                         <td class="tad3" height="30"> Present Job </td>
+                         <td style="width: 191px"><input name="present" type="text" id="present" /></td>
+                     </tr>
+                     <tr style="border-bottom:dotted 1px #ffe1c0;">
+                       <td class="tad3" width="24">&nbsp;</td>
+                       <td class="tad3" height="30"> Current CTC </td>
+                       <td style="width: 191px"><input name="cctc" type="text" id="cctc" /></td>
+                         <td class="tad3" style="width: 143px">
+                             Notice Period  </td>
+                         <td width="201">
+                             <input name="notice" type="text" id="notice" placeholder="Type in Months" maxlength="2" /></td>
+                     </tr>
+                     <tr style="border-bottom:dotted 1px #ffe1c0;">
+                       <td class="tad3" width="24">&nbsp;</td>
+                         <td class="tad3" height="30" width="241">&nbsp;</td>
+                         <td style="width: 191px">&nbsp;</td>
+                         <td class="tad3" style="width: 143px">
+                             Expected CTC <span class="star">*</span> </td>
+                         <td width="201">
+                             <input name="ectc" type="text" id="ectc" /></td>
+                     </tr>
+					 
+                     
+					 
+                     <tr style="border-bottom:dotted 1px #ffe1c0;">
+                       <td class="tad3" width="24">&nbsp;</td>
+                         <td class="tad3" height="30" width="241">
+                         Upload Resume                            <span class="star"> *</span></td>
+                         <td colspan="2">
+                             <input type="file" name="fileupload1" id="fileupload1" />                         </td>
+                         <td width="201">&nbsp;                             </td>
+                     </tr>
+                     <tr>
+                       <td class="tad3">&nbsp;</td>
+                         <td class="tad3" height="30">&nbsp;                             </td>
+                         <td colspan="3">
+                             <label>
+                       <input type="submit" name="btnSend" value="Send" onclick="return ValidateNull();" id="btnSend" />                             </label>                         </td>
+                                           </tr>
+                 </table>
+                 </form>
+                
+        </td>
+</tr></table>
+</td>
+  </tr>
+  <tr>
+    <td>&nbsp;</td>
+   <td>&nbsp;</td>
+  </tr>
+  </table> 
+
+</div>
+</div>
+<div class="footerout">
+  <div class="footer"><a href="index.html">Home</a> | <a href="projectdivision.html">Project</a> |  <a href="medicalcenter.html">Medical Centre</a> |<a href="pharmacy.html">Pharmacy </a> | <a href="diagnosticcenter.html">Diagnostic Centre</a> | <a href="radiology.html">Radiology Services</a> | <a href="dialysis.html">Dialysis Services</a> | <a href="bloodbank.html"> Blood Bank</a> | <a href="Opticare.html"> Opticare</a> | <a href="canteen.html">Canteen</a> |  <a href="crematorium.html">Crematorium</a> | <a href="petrolbunk.html">Petrol Bunk </a> |  <a href="career.aspx">Career</a> | <a href="Contact.aspx">Contact</a><br />
+    <div style="margin:10px 0 0 0; " align="center"> All Rights Reserved. Shanthi Social Services &copy; 2011.<span style="color:#000; font-size:11px;"> Website Development &amp; Maintenance :</span> <a href="http://abtinfo.net/" target="_blank"><u>ABTInfo.Net</u></a></div>
+  </div>
+</div>
+</body>
+</html>

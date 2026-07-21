@@ -1,0 +1,302 @@
+﻿<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>Shanthi Social Services</title>
+<link rel="shortcut icon" href="images/favicon.png" type="image/x-icon">
+<!-- PNG Code begins -->
+<script language="JavaScript">
+function correctPNG() // correctly handle PNG transparency in Win IE 5.5 & 6.
+{
+   var arVersion = navigator.appVersion.split("MSIE")
+   var version = parseFloat(arVersion[1])
+   if ((version >= 5.5) && (document.body.filters)) 
+   {
+      for(var i=0; i<document.images.length; i++)
+      {
+         var img = document.images[i]
+         var imgName = img.src.toUpperCase()
+         if (imgName.substring(imgName.length-3, imgName.length) == "PNG")
+         {
+            var imgID = (img.id) ? "id='" + img.id + "' " : ""
+            var imgClass = (img.className) ? "class='" + img.className + "' " : ""
+            var imgTitle = (img.title) ? "title='" + img.title + "' " : "title='" + img.alt + "' "
+            var imgStyle = "display:inline-block;" + img.style.cssText 
+            if (img.align == "left") imgStyle = "float:left;" + imgStyle
+            if (img.align == "right") imgStyle = "float:right;" + imgStyle
+            if (img.parentElement.href) imgStyle = "cursor:hand;" + imgStyle
+            var strNewHTML = "<span " + imgID + imgClass + imgTitle
+            + " style=\"" + "width:" + img.width + "px; height:" + img.height + "px;" + imgStyle + ";"
+            + "filter:progid:DXImageTransform.Microsoft.AlphaImageLoader"
+            + "(src=\'" + img.src + "\', sizingMethod='scale');\"></span>" 
+            img.outerHTML = strNewHTML
+            i = i-1
+         }
+      }
+   }    
+}
+window.attachEvent("onload", correctPNG);
+</script>
+<!-- PNG Code ends -->
+<script type="text/javascript" src="js/chrome.js"></script>
+
+</script>
+<script language="javascript" type="text/javascript">
+function OnLoad() {
+   new CSEOverlay("004493423383838345466:djqsfuryqfm",
+                 document.getElementById("searchbox_004493423383838345466:djqsfuryqfm"),
+                 document.getElementById("results_004493423383838345466:djqsfuryqfm"));
+}
+function fnremove(arg,val)	{
+	if (arg.value == '') {arg.value = val}
+}	
+function fnshow(arg,val)	{
+	if (arg.value == val) {arg.value = ''}
+}
+function fnhidcombo()	{
+	if(!(window.XMLHttpRequest))	{
+		document.getElementById("div_hid_combo1").style.display="none";	
+		document.getElementById("div_hid_combo2").style.display="none";	
+		document.getElementById("drop_tech").style.display="none";	
+	}
+}
+function fnshowcombo()	{
+	if(!(window.XMLHttpRequest))	{
+		document.getElementById("drop_tech").style.display="block";	
+		document.getElementById("div_hid_combo1").style.display="block";	
+		document.getElementById("div_hid_combo2").style.display="block";	
+	}
+}
+
+jQuery.fn.topLink = function(settings) {
+ settings = jQuery.extend({
+ min: 1,
+ fadeSpeed: 100,
+ ieOffset: 95
+ }, settings);
+ return this.each(function() {
+ //listen for scroll
+ var el = $(this);
+ el.css('display','none'); //in case the user forgot
+ $(window).scroll(function() {
+ if(!jQuery.support.hrefNormalized) {
+ el.css({
+ 'position': 'absolute',
+ 'top': $(window).scrollTop() + $(window).height() - settings.ieOffset
+ });
+ }
+ if($(window).scrollTop() >= settings.min)
+ {
+ el.fadeIn(settings.fadeSpeed);
+ }
+ else
+ {
+ el.fadeOut(settings.fadeSpeed);
+ }
+ });
+ });
+ };
+
+ $(document).ready(function() {
+ $('#top-link').topLink({
+ min: 100,
+ fadeSpeed: 500
+ });
+ //smoothscroll
+ $('#top-link').click(function(e) {
+ e.preventDefault();
+ $.scrollTo(0,1500);
+ });
+ });
+</script>
+<link href="css/reset.css" rel="stylesheet" type="text/css" />
+<link rel="stylesheet" type="text/css" href="css/chromestyle.css" />
+<link href="css/shantistyle.css" rel="stylesheet" type="text/css" />
+<link rel="stylesheet" type="text/css" href="css/lightwindow.css" />
+    
+	<!-- JavaScript -->
+	<script type="text/javascript" src="js/prototype.js"></script>
+	<script type="text/javascript" src="js/effects.js"></script>
+	<script type="text/javascript" src="js/lightwindow.js"></script>
+</head>
+
+<body>
+<div class="top">
+  <div class="logo"><img src="images/logo.jpg" alt="Shanti Social Services" width="439" height="71" border="0" usemap="#Map" />
+    <map name="Map" id="Map5">
+      <area shape="rect" coords="0,1,438,71" href="http://shanthisocialservices.org/" />
+    </map>
+    <br />
+  </div>
+  <div class="slogan">Service to Humanity is Service to God</div>
+  <div class="search">
+    <link rel="stylesheet" href="css/overlay.css" type="text/css" media="screen" />
+    <script type="text/javascript" src="http://www.google.com/coop/cse/brand?form=searchbox_004493423383838345466:djqsfuryqfm;lang=en"></script>
+    <div id="results_004493423383838345466:djqsfuryqfm" style="display:none; z-index:1000;">
+      <div class="cse-closeResults"><a>&times; close</a></div>
+      <div class="cse-resultsContainer"></div>
+    </div>
+    <script src="http://www.google.com/uds/api?file=uds.js&amp;v=1.0&amp;key=ABQIAAAASOsLFbaJ67fUCoWKy6hcgxT208i_l8WMNSaEuOmkMUuyETpKaxQRpn0TzfkDZmeYMeN5DjPqLFboxg&amp;hl=en" type="text/javascript"></script>
+    <script src="js/overlay.js" type="text/javascript"></script>
+    <script type="text/javascript">GSearch.setOnLoadCallback(OnLoad);</script>
+    <div id="cse" style="width: 100%;">
+      <form id="searchbox_004493423383838345466:djqsfuryqfm" onsubmit="return false;" action="#">
+        <input type="text" name="q" value="Search here ..." id="search" onblur="fnremove(this,'Search here ...');" onfocus="fnshow(this,'Search here ...');"  />
+        <input name="input" value="" type="submit" class="searchicon" />
+      </form>
+    </div>
+  </div>
+</div>
+</div>
+</div>
+<div class="banner">
+  <div class="bannerin">
+    <div class="bannerleft">
+ <!--   <div id="example_1_container" class="easy_slides_container"><img src="images/2.png" width="264" height="338" /></div> --><br /><br />
+<br /><br /><br />
+    <img src="images/canteenleft.png" width="253" height="188" alt="canteen" /></div>
+    <div class="bannerright">
+      <div class="navigation">
+      <div class="chromestyle" id="chromemenu">
+<ul>
+<li><a href="index.html">Home</a></li>
+<li><a href="#" rel="aboutus">About us</a></li>
+<li id="navihighlight"><a style="background-image:none;" href="#" rel="dropmenu1">Services</a>
+</li>
+
+<li><a href="career.aspx">Career</a></li>
+<li><a href="Contact.aspx">Contact</a></li>
+</ul>
+</div>
+<div id="dropmenu1" class="dropmenudiv">
+<a style="border-bottom:dotted 1px #c60;" href="projectdivision.html">Project Division</a>
+<a style="border-bottom:dotted 1px #c60;" href="medicalcentre.html">Medical Centre</a>
+<a style="border-bottom:dotted 1px #c60;" href="pharmacy.html">Pharmacy</a>
+<a style="border-bottom:dotted 1px #c60;" href="diagnosticcentre.html">Diagnostic Centre</a>
+<a style="border-bottom:dotted 1px #c60;" href="radiology.html">Radiology Services</a>
+<a style="border-bottom:dotted 1px #c60;" href="dialysis.html">Dialysis Services</a>
+<a style="border-bottom:dotted 1px #c60;" href="bloodbank.html">Blood Bank</a>
+<a style="border-bottom:dotted 1px #c60;" href="opticare.html">Opticare Division</a>
+<a style="border-bottom:dotted 1px #c60;" href="canteen.html">Canteen</a>
+<a href="crematorium.html">LPG Crematorium</a>
+<a style="border-bottom:dotted 1px #c60;" href="petrolbunk.html">Petrol Bunk</a>
+
+
+</div>
+
+<div id="aboutus" class="dropmenudiv">
+<a style="border-bottom:dotted 1px #c60;" href="about.html">Founder</a>
+</div>
+
+
+<script type="text/javascript">
+cssdropdown.startchrome("chromemenu")
+</script> 
+      </div>
+      <div class="gallery"><img src="images/canteen1.jpg" width="584" height="296" alt="canteen" /></div>
+    </div>
+  </div>
+</div>
+<div class="content">
+  <div class="contentin">
+  <div class="healthtips" >
+    <h1 style="width:400px; height:40px; background-color:#E7E7E7;" ><strong>Hygienic, very clean and neat Canteen</strong><br />
+    </h1>
+   <span class="quoteword"><br />
+   Healthy food at Economical price in a hygienic  ambience</span> <ul type="disc">
+      <br />
+<li class="lib">This Self-service Canteen was started on 20th August 2010, in order to meet the needs of the waiting patients in the  Medical center, who have to take food before giving their blood for testing. </li>
+<li class="lib">Any public can utilize this facility. </li>
+<li class="lib">Healthy breakfast, lunch and dinner are served at  almost one third of the market prices.</li>
+<li class="lib">Saththu Maavu (Health Mix) is prepared hygienically using 100% naturally sprouted grains and legumes. Available in 250gms and 500gms pack.</li>
+<li class="lib">Freshly baked Bread,Bun &amp; Sandwich are also sold here every evening.</li>
+<li class="lib">Herbal juices are sold here every early morning.</li>
+    </ul>
+    <ul type="disc">
+      <li>
+        <h3>Canteen Timings: -</h3>
+      </li>
+  </ul>
+    <table style="margin-left:20px;"  border="0" cellspacing="0" cellpadding="0" bgcolor="#f0f0f0" >
+      <tr style="border-bottom:solid 1px #fff;">
+        <td width="23" valign="top" bgcolor="#FFFFFF">&nbsp;</td>
+        <td width="69" valign="top" bgcolor="#FFFFFF"><strong><a href="Canteen_Menu.pdf" title="Click to view menu" target="_blank" class="newlink">Breakfast</a></strong></td>
+        <td width="28" align="center" valign="middle" bgcolor="#FFFFFF"><strong>:</strong></td>
+        <td width="157" valign="middle" bgcolor="#FFFFFF">7.00  to 10.15</td>
+      </tr>
+      <tr style="border-bottom:solid 1px #fff;">
+        <td width="23" valign="top" bgcolor="#FFFFFF">&nbsp;</td>
+        <td width="69" valign="top" bgcolor="#FFFFFF"><strong><a href="Canteen_Menu.pdf" title="Click to view menu" target="_blank" class="newlink">Lunch</a></strong></td>
+        <td width="28" align="center" valign="middle" bgcolor="#FFFFFF"><strong>:</strong></td>
+        <td width="157" valign="middle" bgcolor="#FFFFFF">11.30  to 14.15</td>
+      </tr>
+      <tr>
+        <td width="23" height="26" valign="top" bgcolor="#FFFFFF">&nbsp;</td>
+        <td width="69" valign="top" bgcolor="#FFFFFF"><strong><a href="Canteen_Menu.pdf" title="Click to view menu" target="_blank" class="newlink">Dinner</a></strong></td>
+        <td width="28" align="center" valign="middle" bgcolor="#FFFFFF"><strong>:</strong></td>
+        <td width="157" valign="middle" bgcolor="#FFFFFF">17.00  to  21.15</td>
+      </tr>
+      <tr>
+        <td height="26" colspan="4" align="center" valign="middle" bgcolor="#FFFFFF"><strong>No Holiday - All days open</strong></td>
+        </tr>
+    </table>
+  
+    <ul>     
+      <li class="lib">Around 15000  public are being served every day. Well-equipped, modern and hygienic kitchen  facilities are available. Clean wash area and rest rooms add to the comfort.</li>
+      <li class="lib">High quality and branded provisions are only       used. No artificial flavors or colors are added to induce taste. The oil       once used is never recycled for health reasons. </li>
+      <li class="lib">Free Meals are provided for the Helpless Aged people on  Daily basis.</li>
+    </ul>
+ <p >----------------------------------------------------------------------------------------------------------------------------------------------------------------</p>
+    <h3><strong>Contact</strong>:</h3>
+    <p>S.F.No.128/2,    (2249), <br />
+      Trichy Road, Singanallur,<br />
+      Coimbatore – 641 005.<br />
+      TamilNadu, INDIA. </p>
+    <table cellspacing="0" cellpadding="0">
+      <tr>
+        <td width="57" height="20"><strong>Landline</strong></td>
+        <td width="12"><strong>:</strong></td>
+        <td width="367"><strong>+91 422 2205500</strong></td>
+      </tr>
+      <tr>
+        <td height="20"><strong>Mobile</strong></td>
+        <td><strong>:</strong></td>
+        <td><strong>+91 8489933163 / 8489933164</strong></td>
+      </tr>
+    </table>
+    <br />
+  </div>
+  <div class="ad" style=" border-left:solid 1px #CCC;">
+  <h3>  Photo Gallery</h3>
+  <div class="sgallery"><a href="images/cangallery/0.jpg" class="lightwindow page-options" rel="Random[Sample Images]" ><img src="images/can0.jpg" width="236" height="150" /></a>
+    <a href="images/cangallery/1.jpg" class="lightwindow hidden" rel="Random[Sample Images]" ></a>
+     <a href="images/cangallery/2.jpg" class="lightwindow hidden" rel="Random[Sample Images]" ></a>
+      <a href="images/cangallery/3.jpg" class="lightwindow hidden" rel="Random[Sample Images]" ></a>
+       <a href="images/cangallery/4.jpg" class="lightwindow hidden" rel="Random[Sample Images]" ></a>
+        <a href="images/cangallery/5.jpg" class="lightwindow hidden" rel="Random[Sample Images]" ></a>
+         <a href="images/cangallery/6.jpg" class="lightwindow hidden" rel="Random[Sample Images]" ></a>
+          <a href="images/cangallery/7.jpg" class="lightwindow hidden" rel="Random[Sample Images]" ></a> 
+          <a href="images/cangallery/8.jpg" class="lightwindow hidden" rel="Random[Sample Images]" ></a>
+          <a href="images/cangallery/9.jpg" class="lightwindow hidden" rel="Random[Sample Images]" ></a>
+             </div>
+  
+   
+             
+    
+  <img style="margin:0 0 10px 0;" src="images/donateblood.jpg" width="238" height="133" border="0" usemap="#Map3" />
+ <map name="Map3" id="Map3" title="One drop may save one life">
+   <area shape="rect" coords="23,86,120,114" href="bloodregistration.php" />
+ </map>
+ <img src="images/hfeedback.jpg" width="238" height="89" border="0" usemap="#Map4" />
+ <map name="Map4" id="Map4" title="Click to enter your views">
+   <area shape="rect" coords="100,65,126,82" href="contact.aspx" />
+ </map>
+  </div>
+  </div>
+</div>
+<div class="footerout">
+  <div class="footer"><a href="index.html">Home</a> | <a href="projectdivision.html">Project</a> |  <a href="medicalcentre.html">Medical Centre</a> |<a href="pharmacy.html">Pharmacy </a> | <a href="diagnosticcentre.html">Diagnostic Centre</a> | <a href="radiology.html">Radiology Services</a> | <a href="dialysis.html">Dialysis Services</a> | <a href="bloodbank.html"> Blood Bank</a> | <a href="opticare.html"> Opticare</a> | <a href="canteen.html">Canteen</a> |  <a href="crematorium.html">Crematorium</a> | <a href="petrolbunk.html">Petrol Bunk </a> |  <a href="career.aspx">Career</a> | <a href="Contact.aspx">Contact</a><br />
+ <div style="margin:10px 0 0 0; " align="center"> All Rights Reserved. Shanthi Social Services © 2011.<span style="color:#000; font-size:11px;"> Website Development &amp; Maintenance :</span> <a href="http://abtinfo.net/" target="_blank"><u>ABTInfo.Net</u></a></div> </div>
+</div>
+</body>
+</html>

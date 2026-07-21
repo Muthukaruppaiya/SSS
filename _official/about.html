@@ -1,0 +1,237 @@
+﻿<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>Shanthi Social Services</title>
+<link rel="shortcut icon" href="images/favicon.png" type="image/x-icon">
+<!-- PNG Code begins -->
+<script language="JavaScript">
+function correctPNG() // correctly handle PNG transparency in Win IE 5.5 & 6.
+{
+{
+   var arVersion = navigator.appVersion.split("MSIE")
+   var version = parseFloat(arVersion[1])
+   if ((version >= 5.5) && (document.body.filters)) 
+   {
+      for(var i=0; i<document.images.length; i++)
+      {
+         var img = document.images[i]
+         var imgName = img.src.toUpperCase()
+         if (imgName.substring(imgName.length-3, imgName.length) == "PNG")
+         {
+            var imgID = (img.id) ? "id='" + img.id + "' " : ""
+            var imgClass = (img.className) ? "class='" + img.className + "' " : ""
+            var imgTitle = (img.title) ? "title='" + img.title + "' " : "title='" + img.alt + "' "
+            var imgStyle = "display:inline-block;" + img.style.cssText 
+            if (img.align == "left") imgStyle = "float:left;" + imgStyle
+            if (img.align == "right") imgStyle = "float:right;" + imgStyle
+            if (img.parentElement.href) imgStyle = "cursor:hand;" + imgStyle
+            var strNewHTML = "<span " + imgID + imgClass + imgTitle
+            + " style=\"" + "width:" + img.width + "px; height:" + img.height + "px;" + imgStyle + ";"
+            + "filter:progid:DXImageTransform.Microsoft.AlphaImageLoader"
+            + "(src=\'" + img.src + "\', sizingMethod='scale');\"></span>" 
+            img.outerHTML = strNewHTML
+            i = i-1
+         }
+      }
+   }    
+}
+window.attachEvent("onload", correctPNG);
+</script>
+<!-- PNG Code ends -->
+<script type="text/javascript" src="js/chrome.js"></script>
+
+</script>
+<script language="javascript" type="text/javascript">
+function OnLoad() {
+   new CSEOverlay("004493423383838345466:djqsfuryqfm",
+                 document.getElementById("searchbox_004493423383838345466:djqsfuryqfm"),
+                 document.getElementById("results_004493423383838345466:djqsfuryqfm"));
+}
+function fnremove(arg,val)	{
+	if (arg.value == '') {arg.value = val}
+}	
+function fnshow(arg,val)	{
+	if (arg.value == val) {arg.value = ''}
+}
+function fnhidcombo()	{
+	if(!(window.XMLHttpRequest))	{
+		document.getElementById("div_hid_combo1").style.display="none";	
+		document.getElementById("div_hid_combo2").style.display="none";	
+		document.getElementById("drop_tech").style.display="none";	
+	}
+}
+function fnshowcombo()	{
+	if(!(window.XMLHttpRequest))	{
+		document.getElementById("drop_tech").style.display="block";	
+		document.getElementById("div_hid_combo1").style.display="block";	
+		document.getElementById("div_hid_combo2").style.display="block";	
+	}
+}
+
+jQuery.fn.topLink = function(settings) {
+ settings = jQuery.extend({
+ min: 1,
+ fadeSpeed: 100,
+ ieOffset: 95
+ }, settings);
+ return this.each(function() {
+ //listen for scroll
+ var el = $(this);
+ el.css('display','none'); //in case the user forgot
+ $(window).scroll(function() {
+ if(!jQuery.support.hrefNormalized) {
+ el.css({
+ 'position': 'absolute',
+ 'top': $(window).scrollTop() + $(window).height() - settings.ieOffset
+ });
+ }
+ if($(window).scrollTop() >= settings.min)
+ {
+ el.fadeIn(settings.fadeSpeed);
+ }
+ else
+ {
+ el.fadeOut(settings.fadeSpeed);
+ }
+ });
+ });
+ };
+
+ $(document).ready(function() {
+ $('#top-link').topLink({
+ min: 100,
+ fadeSpeed: 500
+ });
+ //smoothscroll
+ $('#top-link').click(function(e) {
+ e.preventDefault();
+ $.scrollTo(0,1500);
+ });
+ });
+</script>
+<link href="css/reset.css" rel="stylesheet" type="text/css" />
+<link rel="stylesheet" type="text/css" href="css/chromestyle.css" />
+<link href="css/shantistyle.css" rel="stylesheet" type="text/css" />
+<link rel="stylesheet" type="text/css" href="css/lightwindow.css" />
+    
+	<!-- JavaScript -->
+	<script type="text/javascript" src="js/prototype.js"></script>
+	<script type="text/javascript" src="js/effects.js"></script>
+	<script type="text/javascript" src="js/lightwindow.js"></script>
+</head>
+
+<body>
+<div class="top">
+  <div class="logo"><img src="images/logo.jpg" alt="Shanti Social Services" width="439" height="71" border="0" usemap="#Map" />
+    <map name="Map" id="Map3">
+      <area shape="rect" coords="0,1,438,71" href="http://shanthisocialservices.org/" />
+    </map>
+    <br />
+  </div>
+  <div class="slogan">Service to Humanity is Service to God</div>
+  <div class="search">
+    <link rel="stylesheet" href="css/overlay.css" type="text/css" media="screen" />
+    <script type="text/javascript" src="http://www.google.com/coop/cse/brand?form=searchbox_004493423383838345466:djqsfuryqfm;lang=en"></script>
+    <div id="results_004493423383838345466:djqsfuryqfm" style="display:none; z-index:1000;">
+      <div class="cse-closeResults"><a>&times; close</a></div>
+      <div class="cse-resultsContainer"></div>
+    </div>
+    <script src="http://www.google.com/uds/api?file=uds.js&amp;v=1.0&amp;key=ABQIAAAASOsLFbaJ67fUCoWKy6hcgxT208i_l8WMNSaEuOmkMUuyETpKaxQRpn0TzfkDZmeYMeN5DjPqLFboxg&amp;hl=en" type="text/javascript"></script>
+    <script src="js/overlay.js" type="text/javascript"></script>
+    <script type="text/javascript">GSearch.setOnLoadCallback(OnLoad);</script>
+    <div id="cse" style="width: 100%;">
+      <form id="searchbox_004493423383838345466:djqsfuryqfm" onsubmit="return false;" action="#">
+        <input type="text" name="q" value="Search here ..." id="search" onblur="fnremove(this,'Search here ...');" onfocus="fnshow(this,'Search here ...');"  />
+        <input name="input" value="" type="submit" class="searchicon" />
+      </form>
+    </div>
+  </div>
+</div>
+</div>
+</div>
+<div class="banner">
+  <div class="bannerin">
+    <div class="bannerleft">
+ <!--   <div id="example_1_container" class="easy_slides_container"><img src="images/2.png" width="264" height="338" /></div> --><br />
+ <br />
+ <br />
+<br />
+<img src="images/1.png" width="264" height="338" alt="blood bank" /></div>
+    <div class="bannerright">
+      <div class="navigation">
+      <div class="chromestyle" id="chromemenu">
+<ul>
+<li><a href="index.html">Home</a></li>
+<li><a href="#" rel="aboutus">About us</a></li>
+<li id="navihighlight"><a style="background-image:none;" href="#" rel="dropmenu1">Services</a>
+</li>
+<li><a href="career.aspx">Career</a></li>
+<li><a href="Contact.aspx">Contact</a></li>
+</ul>
+
+</div>
+<div id="dropmenu1" class="dropmenudiv">
+<a style="border-bottom:dotted 1px #c60;" href="projectdivision.html">Project Division</a>
+<a style="border-bottom:dotted 1px #c60;" href="ssscdpschool.html">CDP School</a>
+<a style="border-bottom:dotted 1px #c60;" href="medicalcentre.html">Medical Centre</a>
+<a style="border-bottom:dotted 1px #c60;" href="pharmacy.html">Pharmacy</a>
+<a style="border-bottom:dotted 1px #c60;" href="diagnosticcentre.html">Diagnostic Centre</a>
+<a style="border-bottom:dotted 1px #c60;" href="radiology.html">Radiology Services</a>
+<a style="border-bottom:dotted 1px #c60;" href="dialysis.html">Dialysis Services</a>
+<a style="border-bottom:dotted 1px #c60;" href="bloodbank.html">Blood Bank</a>
+<a style="border-bottom:dotted 1px #c60;" href="opticare.html">Opticare Division</a>
+<a style="border-bottom:dotted 1px #c60;" href="canteen.html">Canteen</a>
+<a href="crematorium.html">LPG Crematorium</a>
+<a style="border-bottom:dotted 1px #c60;" href="petrolbunk.html">Petrol Bunk</a>
+
+
+</div>
+<div id="aboutus" class="dropmenudiv">
+<a style="border-bottom:dotted 1px #c60;" href="about.html">Founder</a>
+</div>
+<script type="text/javascript">
+cssdropdown.startchrome("chromemenu")
+</script> 
+      </div>
+     <!-- <div class="gallery"><img src="images/" width="584" height="296" alt="" /></div>-->
+    </div>
+  </div>
+</div>
+<div class="content" >
+  <div class="contentin">
+  <div class="healthtips" >
+    
+ 
+<p class="aboutheader"><strong>Service to Humanity is service to God</strong></p>
+<p class="aboutcontent">Shri P. Subramanian was the Founder Promoter of Shanthi Gears Ltd, a leading Gear Manufacturer located in Coimbatore, Tamilnadu. He is fondly remembered as the <strong>“Gear-man of Coimbatore”</strong> for developing this industry from scratch to a successful gear company, recognised worldwide. Despite his illustrious work in the industry and social service sector, he shunned publicity and always maintained a low profile.</p>
+<p class="aboutcontent">Born on November 11th, 1942 to an agricultural family, Shri P. Subramanian, was a first-generation industrialist. He completed his Diploma in LME in Mechanical Engineering in 1963 and a Post Diploma in Production Engineering in 1966, at PSG Polytechnic, Coimbatore and worked as a teaching staff at the same institute. His spirit of entrepreneurship and technical acumen drove him to set up his own enterprise in gear manufacturing in 1968 in a small rented shed without any capital and in 1969, Shanthi Engineering & Trading Co. was established.</p>  
+<p class="aboutcontent">In the early stages of the company, Shri P. Subramanian, being a technocrat, designed & built a Gear hobbing machine all by himself to meet his manufacturing expectations. In the year 1972, Shanthi Gear Products Private Ltd was incorporated and the company mainly focussed on textile gears. Later on during 1980/81, other products like Worm & Helical Reduction gear boxes were also introduced. As the company grew, in the year 1986, it was converted into a Public Limited company and was listed in the Indian Stock exchanges. The product range grew and Geared motors, Customised Industrial Gears & Gear boxes were also manufactured. State-of-the-art machineries were imported to deliver the highest quality products to the clients. The company also obtained ISO 9001 & AS9100C certification. This along with prompt delivery and after sales service made Shanthi Gears a reliable player in the Gear Industry across the world. Under his leadership, the customer base grew to include a wide range of industries such as Aerospace, Steel, Defence, Windmills, Power, Railways, Cement, Textiles, Sugars and OEMs. His continued passion, hard-work and dedication, saw to the steady development of the company making it a leader in its market.</p>
+<p class="aboutcontent">Coming from a poor economic background, he always believed in giving back to the society. From the early 1980’s, he supported the education of under privileged children in Government schools, built classrooms and provided scholarships.  From 1987, he also focused on rural development by clearing & widening roads, laying new roads, constructing bridges, etc., Later on, he founded Shanthi Social Services, a Registered Public Charitable Trust in the year 1996, to commemorate the memory of his beloved wife Mrs Shanthi, in the best and befitting manner by providing education, rural development, medical care, food, help & assistance to the needy poor and deserving public without any distinction to caste, creed, race or religion.</p> 
+
+<p class="aboutcontent">In 2012, as he turned 70, he decided to retire from the corporate world and shifted his complete focus towards the development of the Trust. The major sale proceeds received from the sale of Shanthi Gears Ltd, was transferred to the Trust to provide quality services at subsidized prices in various social spheres. Around 25,000 people, on a daily basis, are directly availing services from the Trust in various fields like Education, Medical, Pharmacy, Optical, Petrol Bunk and Canteen.</p> 
+<p class="aboutcontent">In recognition of his impact on the Gear industry and for his philanthropic efforts, he was posthumously honoured with the ‘Padma Shri’ award in January 2021 by the Government of India.</p>
+   
+   <p >------------------------------------------------------------------------------------------------------------------------------------------------------------------</p>
+    
+  </div>
+  <div class="ad"  style=" border-left:solid 1px #CCC;border-right:solid 1px #CCC;border-bottom:solid 1px #CCC; height:300px;width:220px; border-right:solid 1px #CCC;border-top:solid 1px #CCC"> 
+   <h3>  Photo Gallery</h3>
+  
+<div><a href="images/padmasri.jpg" class="lightwindow page-options" rel="Random[Sample Images]" >
+<img src="images/padmasri.jpg" width="210" height="250" /></a>
+   
+    
+    </div>
+  
+
+  </div>
+  </div>
+</div>
+<div class="footerout">
+ <div class="footer"><a href="index.html">Home</a>|<a href="projectdivision.html">Project </a>|<a href="ssscdpschool.html">CDP School </a>|<a href="medicalcentre.html">Medical Centre</a>|<a href="pharmacy.html">Pharmacy </a>|<a href="diagnosticcentre.html">Diagnostic Centre</a>|<a href="radiology.html">Radiology Services</a>|<a href="dialysis.html">Dialysis Services</a>|<a href="bloodbank.html"> Blood Bank</a>|<a href="Opticare.html"> Opticare</a>|<a href="canteen.html">Canteen</a>|<a href="crematorium.html">Crematorium</a>|<a href="petrolbunk.html">Petrol Bunk </a>|<a href="career.aspx">Career</a>|<a href="Contact.aspx">Contact</a><br />
+    <div style="margin:10px 0 0 0;" align="center">All Rights Reserved. Shanthi Social Services © 2011.<span style="color:#000; font-size:11px;"> Website Development &amp; Maintenance :</span> <a href="http://abtinfo.net/" target="_blank"><u>ABTInfo.Net</u></a></div>
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,487 @@
+﻿<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>Shanthi Social Services</title>
+<link rel="shortcut icon" href="images/favicon.png" type="image/x-icon">
+<!-- PNG Code begins -->
+<script language="JavaScript">
+function correctPNG() // correctly handle PNG transparency in Win IE 5.5 & 6.
+{
+   var arVersion = navigator.appVersion.split("MSIE")
+   var version = parseFloat(arVersion[1])
+   if ((version >= 5.5) && (document.body.filters)) 
+   {
+      for(var i=0; i<document.images.length; i++)
+      {
+         var img = document.images[i]
+         var imgName = img.src.toUpperCase()
+         if (imgName.substring(imgName.length-3, imgName.length) == "PNG")
+         {
+            var imgID = (img.id) ? "id='" + img.id + "' " : ""
+            var imgClass = (img.className) ? "class='" + img.className + "' " : ""
+            var imgTitle = (img.title) ? "title='" + img.title + "' " : "title='" + img.alt + "' "
+            var imgStyle = "display:inline-block;" + img.style.cssText 
+            if (img.align == "left") imgStyle = "float:left;" + imgStyle
+            if (img.align == "right") imgStyle = "float:right;" + imgStyle
+            if (img.parentElement.href) imgStyle = "cursor:hand;" + imgStyle
+            var strNewHTML = "<span " + imgID + imgClass + imgTitle
+            + " style=\"" + "width:" + img.width + "px; height:" + img.height + "px;" + imgStyle + ";"
+            + "filter:progid:DXImageTransform.Microsoft.AlphaImageLoader"
+            + "(src=\'" + img.src + "\', sizingMethod='scale');\"></span>" 
+            img.outerHTML = strNewHTML
+            i = i-1
+         }
+      }
+   }    
+}
+window.attachEvent("onload", correctPNG);
+</script>
+<!-- PNG Code ends -->
+<script type="text/javascript" src="js/chrome.js"></script></script>
+<script language="javascript" type="text/javascript">
+function OnLoad() {
+   new CSEOverlay("004493423383838345466:djqsfuryqfm",
+                 document.getElementById("searchbox_004493423383838345466:djqsfuryqfm"),
+                 document.getElementById("results_004493423383838345466:djqsfuryqfm"));
+}
+function fnremove(arg,val)	{
+	if (arg.value == '') {arg.value = val}
+}	
+function fnshow(arg,val)	{
+	if (arg.value == val) {arg.value = ''}
+}
+function fnhidcombo()	{
+	if(!(window.XMLHttpRequest))	{
+		document.getElementById("div_hid_combo1").style.display="none";	
+		document.getElementById("div_hid_combo2").style.display="none";	
+		document.getElementById("drop_tech").style.display="none";	
+	}
+}
+function fnshowcombo()	{
+	if(!(window.XMLHttpRequest))	{
+		document.getElementById("drop_tech").style.display="block";	
+		document.getElementById("div_hid_combo1").style.display="block";	
+		document.getElementById("div_hid_combo2").style.display="block";	
+	}
+}
+
+jQuery.fn.topLink = function(settings) {
+ settings = jQuery.extend({
+ min: 1,
+ fadeSpeed: 100,
+ ieOffset: 95
+ }, settings);
+ return this.each(function() {
+ //listen for scroll
+ var el = $(this);
+ el.css('display','none'); //in case the user forgot
+ $(window).scroll(function() {
+ if(!jQuery.support.hrefNormalized) {
+ el.css({
+ 'position': 'absolute',
+ 'top': $(window).scrollTop() + $(window).height() - settings.ieOffset
+ });
+ }
+ if($(window).scrollTop() >= settings.min)
+ {
+ el.fadeIn(settings.fadeSpeed);
+ }
+ else
+ {
+ el.fadeOut(settings.fadeSpeed);
+ }
+ });
+ });
+ };
+
+ $(document).ready(function() {
+ $('#top-link').topLink({
+ min: 100,
+ fadeSpeed: 500
+ });
+ //smoothscroll
+ $('#top-link').click(function(e) {
+ e.preventDefault();
+ $.scrollTo(0,1500);
+ });
+ });
+</script>
+<link href="css/reset.css" rel="stylesheet" type="text/css" />
+<link rel="stylesheet" type="text/css" href="css/chromestyle.css" />
+<link href="css/shantistyle.css" rel="stylesheet" type="text/css" />
+
+<script type="text/javascript">
+function valButton(btn, bmi) {var cnt = -1;for (var i=btn.length-1; i > -1; i--) {   if (btn[i].checked) {cnt = i; i = -1;}}if (cnt > -1) return btn[cnt].value;else return null;}function stripBlanks(fld) {var result = "";var c = 0;for (i=0; i < fld.length; i++) {if (fld.charAt(i) != " " || c > 0) {result += fld.charAt(i);if (fld.charAt(i) != " ") c = result.length;}}return result.substr(0,c);}function calc(thisform) {var d = valButton(thisform.d);if (d == null) {alert("You must choose centimetres/kg or inches/lb");return false;}cv = d.split(',');;var h = stripBlanks(thisform.h.value);if (h == '') {alert("You must enter your height");thisform.h.focus();return false;}if (h != Number(h) || (h = Number(h*cv[0]/100)) < 1 || h > 2.5) {alert("Invalid height entered"); thisform.h.value = ""; thisform.h.focus();return false;}var w = stripBlanks(thisform.w.value);if (w == '') {alert("You must enter your weight"); thisform.w.focus();return false;}if (w != Number(w) || (w = Number(w/cv[1])) < 25 || w > 250) {alert("Invalid weight entered"); thisform.w.value = ""; thisform.w.focus();return false;} var bmi = Math.round(w / (h*h)*100)/100;
+thisform.f.value = bmi;
+if (bmi < 18.5)
+{ document.getElementById("result").innerHTML = "Underweight"}
+else if ((bmi >= 18.5) && (bmi < 24.9))
+{
+document.getElementById("result").innerHTML = "Normal"	}
+else if (bmi >= 25 && bmi < 29.9)
+{
+document.getElementById("result").innerHTML = "Overweight"	}
+else
+{
+document.getElementById("result").innerHTML = "Obese"};}
+</script>
+<link rel="stylesheet" type="text/css" href="css/lightwindow.css" />
+    
+	<!-- JavaScript -->
+	<script type="text/javascript" src="js/prototype.js"></script>
+	<script type="text/javascript" src="js/effects.js"></script>
+	<script type="text/javascript" src="js/lightwindow.js"></script>
+</head>
+
+<body>
+<div class="top">
+  <div class="logo"><img src="images/logo.jpg" alt="Shanti Social Services" width="439" height="71" border="0" usemap="#Map" />
+    <map name="Map" id="Map6">
+      <area shape="rect" coords="0,1,438,71" href="http://shanthisocialservices.org/" />
+    </map>
+    <br />
+  </div>
+  <div class="slogan">Service to Humanity is Service to God</div>
+  <div class="search">
+    <link rel="stylesheet" href="css/overlay.css" type="text/css" media="screen" />
+    <script type="text/javascript" src="http://www.google.com/coop/cse/brand?form=searchbox_004493423383838345466:djqsfuryqfm;lang=en"></script>
+    <div id="results_004493423383838345466:djqsfuryqfm" style="display:none; z-index:1000;">
+      <div class="cse-closeResults"><a>&times; close</a></div>
+      <div class="cse-resultsContainer"></div>
+    </div>
+    <script src="http://www.google.com/uds/api?file=uds.js&amp;v=1.0&amp;key=ABQIAAAASOsLFbaJ67fUCoWKy6hcgxT208i_l8WMNSaEuOmkMUuyETpKaxQRpn0TzfkDZmeYMeN5DjPqLFboxg&amp;hl=en" type="text/javascript"></script>
+    <script src="js/overlay.js" type="text/javascript"></script>
+    <script type="text/javascript">GSearch.setOnLoadCallback(OnLoad);</script>
+    <div id="cse" style="width: 100%;">
+      <form id="searchbox_004493423383838345466:djqsfuryqfm" onsubmit="return false;" action="#">
+        <input type="text" name="q" value="Search here ..." id="search" onblur="fnremove(this,'Search here ...');" onfocus="fnshow(this,'Search here ...');"  />
+        <input name="input" value="" type="submit" class="searchicon" />
+      </form>
+    </div>
+  </div>
+</div>
+</div>
+</div>
+<div class="banner">
+  <div class="bannerin">
+    <div class="bannerleft">
+ <!--   <div id="example_1_container" class="easy_slides_container"><img src="images/2.png" width="264" height="338" /></div> --><br />
+ <br />
+<br /><br />
+<br />
+
+<br />
+<img src="images/bloodbankleft.png" width="210" height="205" alt="blood bank"/></div>
+    <div class="bannerright">
+      <div class="navigation">
+      <div class="chromestyle" id="chromemenu">
+<ul>
+<li><a href="index.html">Home</a></li>
+<li><a href="#" rel="aboutus">About us</a></li>
+<li id="navihighlight"><a style="background-image:none;" href="#" rel="dropmenu1">Services</a>
+</li>
+<li><a href="career.aspx">Career</a></li>
+<li><a href="Contact.aspx">Contact</a></li>
+</ul>
+</div>
+<div id="dropmenu1" class="dropmenudiv">
+<a style="border-bottom:dotted 1px #c60;" href="projectdivision.html">Project Division</a>
+<a style="border-bottom:dotted 1px #c60;" href="ssscdpschool.html">CDP School</a>
+<a style="border-bottom:dotted 1px #c60;" href="medicalcentre.html">Medical Centre</a>
+<a style="border-bottom:dotted 1px #c60;" href="pharmacy.html">Pharmacy</a>
+<a style="border-bottom:dotted 1px #c60;" href="diagnosticcentre.html">Diagnostic Centre</a>
+<a style="border-bottom:dotted 1px #c60;" href="radiology.html">Radiology Services</a>
+<a style="border-bottom:dotted 1px #c60;" href="dialysis.html">Dialysis Services</a>
+<a style="border-bottom:dotted 1px #c60;" href="bloodbank.html">Blood Bank</a>
+<a style="border-bottom:dotted 1px #c60;" href="opticare.html">Opticare Division</a>
+<a style="border-bottom:dotted 1px #c60;" href="canteen.html">Canteen</a>
+<a href="crematorium.html">LPG Crematorium</a>
+<a style="border-bottom:dotted 1px #c60;" href="petrolbunk.html">Petrol Bunk</a>
+
+
+</div>
+<div id="aboutus" class="dropmenudiv">
+<a style="border-bottom:dotted 1px #c60;" href="about.html">Founder</a>
+</div>
+<script type="text/javascript">
+cssdropdown.startchrome("chromemenu")
+</script> 
+
+      </div>
+      <div class="gallery"><img src="images/bloodbankf.jpg" width="584" height="296" alt="blood bank" /></div>
+    </div>
+  </div>
+</div>
+<div class="content">
+  <div class="contentin">
+  <div class="healthtips" >
+    <h1 ><strong><a name="top" id="top"></a>Blood Bank</strong><br />
+    </h1>
+    <h3>Working of the  Blood Bank</h3>
+    <ul>
+      <li class="lib">Blood bank (License No. 319) was started on 11th March  2011. </li>
+      <li class="lib">It&rsquo;s a 24x7-operating Blood Bank with  round-the-clock-operation. No Holiday.</li>
+      <li class="lib">It provides service in the area of transfusion medicine,  testing, and blood components production through programs and services  performed by its experienced Senior Medical officer and the Technologists.</li>
+      <li class="lib">Above 1000 issues are given in a month.</li>
+    </ul>
+    <h3><strong>Services  offered: -</strong></h3>
+    <ul>
+      <ul>
+        <li class="lib">Whole Blood</li>
+        <li class="lib">Packed Red Cells</li>
+        <li class="lib">Platelets</li>        
+        <li class="lib">Fresh Frozen Plasma </li>
+        <li class="lib">Cryo-Precipitate</li>
+      </ul>
+
+
+
+<ul> <li>
+  <h3><strong>Price Details: -</strong>
+  </h3>
+
+<table border="0" height="100px"  width="100%">
+
+<tr>
+<td width="10px">
+</td>
+<td >
+<table class="testtab" border="1" width="100%"  >
+<tbody>
+<tr ><td class="tdboldleft">TEST</td><td class="tdboldright">PRICE(₹)</td></tr>
+<tr><td width="90%" style="padding-left: 1%;">Whole Blood</td><td class="tdprice" >600</td></tr>
+<tr><td style="padding-left: 1%;" >Any Individual Component</td><td class="tdprice">700</td></tr>
+<tr><td style="padding-left: 1%;" >Cryo Precipitate</td><td class="tdprice">750</td></tr>
+</tbody>
+</table>
+
+</td>
+</tr>
+</table
+
+
+    ></ul>
+<h3 >Your Role</h3>
+    <p >This Blood Bank is for the Service of the Public and the 
+      patients in need and hence we look forward for the kind co-operation of all of you to 
+      show your support for such a noble cause.</p>
+    <h3 >Medical Examination</h3>
+    <p >Any healthy adult both male or female can donate blood whose age is 
+      between 18 to 60 years. Hemoglobin should not be less than 12.5g/dl., 
+      pulse 70 to 90/minute with no irregularities. Temperature - Normal (oral 
+      temp. not exceeding 37.5 C.) Body weight not less than 45kg. Medical 
+      examination is done for eligibility of the donors by the blood bank medical 
+      officer.</p>
+    <h3 >Collection of Blood</h3>
+    <p >Blood is collected in 
+      pleasant surroundings and air - 
+      conditioned comfort under 
+      aseptic conditions. Each 
+      donation is monitored by an 
+      instrument called a 
+      haemomixer which ensures 
+      proper mixing of the blood with 
+      the anti coagulant and 
+      measures the exact volume of 
+      blood collected, 350 ml or 450 ml. The instrument also displays the actual 
+      time taken for collection, which should not exceed 10 minutes. This is 
+      absolutely essential to ensure the quality of final products components.</p>
+    <h3 >Donor Recovery</h3>
+    <p >After donation, the donor is provided with hot/cool drinks and snacks 
+      and kept under observation for a period of 15 minutes in a separate room for any untoward reaction.</p>
+    <h3 >Grouping  and  cross  matching</h3>
+    <p >All blood groups are detected 
+      by advanced techniques which 
+      include cell grouping as well as serum 
+      grouping. Using these methods, the 
+      group can be cross - checked to avoid 
+      errors . The cross-match or 
+      compatibility testing is one of the 
+      most important procedures carried 
+      out in the blood bank. It is not enough 
+      if the donor and recipient belong to the same group. There are many other 
+      blood group antigens present on the red cell membranes apart from A, B, 
+      and 0 groups and the corresponding antibodies in the serum can give rise to 
+      severe reactions in the patient and can even cause death. Therefore, a full 
+      panel cross-match using saline, 22% bovine albumin and anti-human 
+      globulin (Coomb's serum) is carried out before any unit is issued. This takes 
+      approximately 60-90 minutes. The latest Gel Technology is also used for 
+      these tests and it takes only 25 mts. An additional stand by UPS is provided 
+      with to ensure the processing of components is done perfectly.</p>
+    <h3 >      Testing for Transmissible Disease</h3>
+    <p >Each unit of blood is screened by internationally approved methods 
+      for Hepatitis B, Hepatitis C, HIV (1&amp;2) viruses, syphilis, Malaria and SGPT (a 
+      liver function test which indirectly indicates liver damage). The entire 
+      testing process is done by ELISA or rapid methods by highly qualified 
+      personnel. This extensive screening process takes about 5-6 hours 
+      approximately.Recently a latest & sophisticated automatic ELISA Processor 
+      EVOLIS TWIN PLUS BIORAD was installed in which very accurate results are obtained and this 
+      takes only 2 hours.</p>
+    <h3 >Blood Component Separation</h3>
+    <p >A donor unit is separated within 6 hours of collection into 4 basic 
+      components: Packed red cells (RBC's) Platelet concentrate, Fresh Frozen 
+      Plasma and Cryoprecipitate. The separation done by using special 
+      sophisticated equipment T-ACE II + and actual separation is carried out under strict 
+      aseptic conditions using laminar flow. A stand by UPS is provided so that 
+      the processing of components are done perfectly.</p>
+    <h3 >Buffy Coat Preparation Method</h3>
+    <p >Now we have installed the latest T-ACE II + TERUMO automatic component Extractor
+      for the standardised processing of centrifuged blood according to good manufacturing
+      practice. By using this machine platelet concentrates are prepared by Buffy coat method.
+      Good quality quadruple bags are used in this method. Platelet quality in platelets 
+      concentrates prepared is superior when compared to other method. This method gives 
+      a more yield of plasma. Standardised high quality blood products are achieved with 
+      better yield of blood components.  </p>
+    <h3 >Storage of Blood Components</h3>
+    <p >Whole blood and Packed red 
+      cells are stored in special Blood Bank refrigerators at a 
+      temperature of 2-6°C. They can 
+      be kept for a period of 35 to 42 
+      days depending upon the anticoagulant used. Platelets can be 
+      kept at 22°C with constant 
+      agitation for 5 days. Fresh 
+      Frozen Plasma is stored at - 30°C 
+      for one year and Cryoprecipitate can be preserved at - 70°C for one year. 
+      Whole blood stored at 4°C loses its coagulation factors activity and 
+      platelets within a few hours.</p>
+    <h3 >Issue of Components</h3>
+    <p >Over the last decade, blood transfusion has been renderd safer by 
+      transfusing only the needed component to the patients, namely, Packed Red Cells to anaemic patients or to those 
+      undergoing surgery, Platelets for those 
+      children and adults with low platelet 
+      counts due to diseases like VHF ITP cancer, 
+      medication or snake bite, Plasma for 
+      patients with burns, liver disease, kidney 
+      disease etc and Cryo precipitate for 
+      Haemophilia. Apart from providing the 
+      right component, this rational approach 
+      helps in the optimal use of scarce blood 
+      resources while minimising unwanted 
+      reactions.</p>
+    <p >      Depending upon the component, blood is transported to distant 
+      places usually in thermocol boxes with or without ice. Care is taken to see 
+      that the ice does not come in direct contact with the blood   component. 
+      Full instructions are given to the people collecting the component from the 
+      Blood  Bank regarding proper and safe transport.</p>
+    <h3 >Data Management System</h3>
+    <p >All relevant data pertaining to donors, recipients, test results, stock, 
+      reservations, issues, component manufacture and shelf life etc. are stored 
+      in a computer.</p>
+    <p >----------------------------------------------------------------------------------------------------------------------------------------------------------------</p>
+<h3><strong>      Contact</strong>:
+</h3>
+    <p>S.F.No.128/2,    (2249), <br />
+      Trichy Road, Singanallur,<br />
+      Coimbatore – 641 005.<br />
+      TamilNadu, INDIA. </p>
+    <table cellspacing="0" cellpadding="0">
+      <tr>
+        <td width="57" height="24"><strong>Landline</strong></td>
+        <td width="12"><strong>:</strong></td>
+        <td width="367"><strong>+91 422 2205500</strong></td>
+      </tr>
+      <tr>
+        <td height="20"><strong>Mobile</strong></td>
+        <td><strong>:</strong></td>
+        <td><strong>+91 8489933122 / 8489933126 / 8489933127</strong></td>
+      </tr>
+       <tr>
+        <td width="170" height="20"><strong>E-Mail</strong></td>
+        <td><strong>:</strong></td>
+        <td><strong>bloodbank@shanthisocialservices.org   </strong></td>
+      </tr>
+
+  </table>
+    <br />
+  </div>
+  <div class="ad" style=" border-left:solid 1px #CCC;">
+   <h3>  Photo Gallery</h3>
+    <div class="sgallery"><a href="images/bloodgallery/0.jpg" class="lightwindow page-options" rel="Random[Sample Images]" ><img src="images/blood0.jpg" width="236" height="150" /></a>
+    <a href="images/bloodgallery/1.jpg" class="lightwindow hidden" rel="Random[Sample Images]" ></a>
+     <a href="images/bloodgallery/2.jpg" class="lightwindow hidden" rel="Random[Sample Images]" ></a>
+      <a href="images/bloodgallery/3.jpg" class="lightwindow hidden" rel="Random[Sample Images]" ></a>
+       <a href="images/bloodgallery/4.jpg" class="lightwindow hidden" rel="Random[Sample Images]" ></a>
+  </div>
+ <!-- <img src="images/bmi.jpg" width="238" height="150" alt="%name" /> <form>
+    <table border="0" width="238" align="center" bgcolor="#CCCCCC" >
+      <tr >
+        <td height="36" colspan="4" align="left"  bgcolor="#000"><h2 ><strong>Body Mass Index</strong></h2></td>
+      </tr>
+      <tr bgcolor="#F0F0F0">
+        <td height="36" align="right" >&nbsp;</td>
+        <td colspan="3" align="left" ><label for="d1"><strong>
+          <input type="radio" id="d1" name="d" value="1,1" />
+          CM/KG</strong></label>
+          <strong>
+            <label for="d2">
+              <input type="radio" id="d2" name="d" value="2.54,2.2" />
+              IN/LB</label>
+          </strong></td>
+      </tr>
+      <tr>
+        <td width="60" height="36" align="right"><strong>
+          <label for="h2">Height</label>
+        </strong></td>
+        <td width="4" align="left">&nbsp;</td>
+        <td width="11" align="left">-</td>
+        <td width="145" align="left"><input type="text" id="h2" name="h" size="6" /></td>
+      </tr>
+      <tr>
+        <td height="33" align="right"><strong>
+          <label for="w2">Weight</label>
+        </strong></td>
+        <td align="left">&nbsp;</td>
+        <td align="left">-</td>
+        <td align="left"><input type="text" id="w2" name="w" size="6" /></td>
+      </tr>
+      <tr>
+        <td height="33" align="right">&nbsp;</td>
+        <td align="left">&nbsp;</td>
+        <td align="left">&nbsp;</td>
+        <td align="left"><input type="button" class="btn" onclick="calc(this.form);return false;" value="Calculate" /></td>
+      </tr>
+      <tr>
+        <td height="29" align="right"><strong>
+          <label for="f2">BMI</label>
+        </strong></td>
+        <td align="left">&nbsp;</td>
+        <td align="left">-</td>
+        <td align="left"><input disabled="disabled" type="text" id="f2" name="f" size="6" readonly="readonly" /></td>
+      </tr>
+      <tr>
+        <td height="37" align="left">&nbsp;</td>
+        <td align="left">&nbsp;</td>
+        <td align="left">&nbsp;</td>
+        <td align="left"><label  for="f2" style="color:#F00; font-weight:bold;" type="text" id="result" name="result"  /></label>
+          </label></td>
+      </tr>
+    </table>
+  </form><br /> -->
+  
+  <img src="images/bb_brochure.jpg" width="238" height="89" border="0" usemap="#Map3"  style="margin:0 0 10px 0;" />
+  <map name="Map3" id="Map3">
+    <area shape="rect" coords="5,5,233,83" href="shanthi social service BB brochure.pdf" target="_blank" />
+  </map> 
+  <img style="margin:0 0 10px 0;" src="images/donateblood.jpg" alt="%name" width="238" height="133" border="0" usemap="#Map2" />
+<map name="Map2" id="Map2" title="One drop may save one life">
+  <area shape="rect" coords="22,85,118,111" href="BloodRegistration.aspx" />
+</map>
+  <img style="margin:0 0 10px 0;"src="images/bb_bloodoverview.jpg" width="238" height="89" border="0" usemap="#Map5" />
+ <map name="Map5" id="Map5">
+   <area shape="rect" coords="1,1,237,89" href="bloodoverview.html" />
+ </map>
+  <img  src="images/hfeedback.jpg" width="238" height="89" border="0" usemap="#Map4" />
+ <map name="Map4" id="Map4" title="Click to enter your views">
+   <area shape="rect" coords="100,65,126,82" href="contact.aspx" />
+ </map>
+
+  </div>
+  </div>
+</div>
+<div class="footerout">
+  <div class="footer"><a href="index.html">Home</a>|<a href="projectdivision.html">Project</a>|<a href="ssscdpschool.html">CDP School </a>|<a href="medicalcentre.html">Medical Centre</a>|<a href="pharmacy.html">Pharmacy </a>|<a href="diagnosticcentre.html">Diagnostic Centre</a>|<a href="radiology.html">Radiology Services</a>|<a href="dialysis.html">Dialysis Services</a>|<a href="bloodbank.html"> Blood Bank</a>|<a href="opticare.html"> Opticare</a>|<a href="canteen.html">Canteen</a> |  <a href="crematorium.html">Crematorium</a>|<a href="petrolbunk.html">Petrol Bunk </a>|<a href="career.aspx">Career</a>|<a href="Contact.aspx">Contact</a><br />
+ <div style="margin:10px 0 0 0;" align="center">All Rights Reserved. Shanthi Social Services © 2011.<span style="color:#000; font-size:11px;"> Website Development &amp; Maintenance :</span> <a href="https://www.abtinfocloud.com" target="_blank"><u>ABT infoCloud</u></a></div> </div>
+</div>
+</body>
+</html>
