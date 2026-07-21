@@ -1,11 +1,12 @@
 import { Link } from 'react-router-dom'
+import { publicAsset } from '../publicAsset'
 
 export default function AboutPage() {
   return (
     <>
       <section className="subpage-hero">
         <div className="subpage-hero-bg">
-          <img src="/images/founder_vision.png" alt="" />
+          <img src={publicAsset('/images/founder_vision.png')} alt="" />
         </div>
         <div className="subpage-hero-blob" />
         <div className="container subpage-hero-content">
@@ -106,7 +107,7 @@ export default function AboutPage() {
               <div className="sidebar-card-body">
                 <h3>Photo Gallery</h3>
                 <img
-                  src="/images/padmasri.jpg"
+                  src={publicAsset('/images/padmasri.jpg')}
                   alt="Padma Shri P. Subramanian"
                   className="sidebar-padma-img"
                 />

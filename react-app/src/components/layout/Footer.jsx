@@ -54,7 +54,11 @@ export default function Footer() {
               <li><Link to="/services/project-division">Project Division</Link></li>
               <li><Link to="/#timeline">Our Journey</Link></li>
               <li><Link to="/#calculator">Savings Calculator</Link></li>
-              <li><a href="/download/profile.pdf" target="_blank" rel="noreferrer">Download Profile</a></li>
+              <li>
+                <a href="https://www.shanthisocialservices.org/profile.html" target="_blank" rel="noreferrer">
+                  View Profile
+                </a>
+              </li>
             </ul>
           </div>
         </div>

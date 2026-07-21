@@ -44,7 +44,7 @@ const HTML = `<section class="subpage-hero">
             <p>These children are taught our traditional values and introduced to Tirukkural, Aaththi Choodi, Kondrai Vendan etc., and they learn more by play-way method.</p>
             <div class="service-imgs-grid">
               <div class="simg-item"><img src="/images/pic7.jpg" alt="Children at CDP"></div>
-              <div class="simg-item"><img src="/images/cdpschool.jpg" alt="CDP School Classroom"></div>
+              <div class="simg-item"><img src="/images/pic7.jpg" alt="CDP School Classroom"></div>
             </div>
           </div>
         </div>

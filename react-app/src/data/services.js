@@ -1,3 +1,5 @@
+import { publicAsset } from '../publicAsset'
+
 export const OFFICIAL_DIVISIONS = [
   {
     slug: 'project-division',
@@ -79,7 +81,7 @@ export const SERVICES = [
     title: 'Pharmacy',
     path: '/services/pharmacy',
     tag: '24 Hour Service · Branded Medicines',
-    image: '/images/imagepharmacy.jpg',
+    image: publicAsset('/images/imagepharmacy.jpg'),
     desc: 'Branded medicines at highly discounted prices with 24 hour service.',
   },
   {
@@ -87,7 +89,7 @@ export const SERVICES = [
     title: 'Radiology Services',
     path: '/services/radiology',
     tag: 'CT · MRI · Ultrasound · X-Ray · BMD',
-    image: '/images/radiology.jpg',
+    image: publicAsset('/images/radiology.jpg'),
     desc: 'State of the art CT, MRI, Full Field Digital Mammogram, Ultrasound 4D, X-ray, OPG, & BMD (Dexa Scan).',
   },
   {
@@ -95,7 +97,7 @@ export const SERVICES = [
     title: 'Dialysis Services',
     path: '/services/dialysis',
     tag: 'Ultra-modern Hemodialysis',
-    image: '/images/dialysis.jpg',
+    image: publicAsset('/images/dialysis.jpg'),
     desc: 'World class ultra-modern Hemodialysis services.',
   },
   {
@@ -103,7 +105,7 @@ export const SERVICES = [
     title: 'Diagnostic Centre',
     path: '/services/diagnostic-centre',
     tag: 'NABL Accredited',
-    image: '/images/labreport.jpg',
+    image: publicAsset('/images/labreport.jpg'),
     desc: 'Quality services of medical testing with NABL accreditation.',
   },
   {
@@ -111,7 +113,7 @@ export const SERVICES = [
     title: 'Medical Centre',
     path: '/services/medical-centre',
     tag: 'Consultation & Primary Care',
-    image: '/images/medicalcenterbanner.jpg',
+    image: publicAsset('/images/medicalcenterbanner.jpg'),
     desc: 'Consultation & primary medical care.',
   },
   {
@@ -119,7 +121,7 @@ export const SERVICES = [
     title: 'Blood Bank',
     path: '/services/blood-bank',
     tag: '24 Hour Service',
-    image: '/images/donateblood.jpg',
+    image: publicAsset('/images/donateblood.jpg'),
     desc: 'High tech blood bank with latest equipments for testing & issue of blood & its related components with 24 hour service.',
   },
   {
@@ -127,7 +129,7 @@ export const SERVICES = [
     title: 'Canteen',
     path: '/services/canteen',
     tag: 'Hygienic · Subsidized',
-    image: '/images/canteen.jpg',
+    image: publicAsset('/images/canteen.jpg'),
     desc: 'Hygienic & healthy food at highly subsidized rates.',
   },
   {
@@ -135,7 +137,7 @@ export const SERVICES = [
     title: 'Petrol Bunk',
     path: '/services/petrol-bunk',
     tag: '24 Hour Service',
-    image: '/images/petrolbunk.jpg',
+    image: publicAsset('/images/petrolbunk.jpg'),
     desc: 'Supply of Right Quality & Quantity of Fuel with 24 hour service.',
   },
   {
@@ -143,7 +145,7 @@ export const SERVICES = [
     title: 'LPG Crematorium',
     path: '/services/crematorium',
     tag: 'Ambulance & Freezer',
-    image: '/images/crematorium.jpg',
+    image: publicAsset('/images/crematorium.jpg'),
     desc: 'For the cremation of the dead bodies with Ambulance & Freezer facilities.',
   },
   {
@@ -151,7 +153,7 @@ export const SERVICES = [
     title: 'Opticare Division',
     path: '/services/opticare',
     tag: 'Quality & Affordable Eye Care',
-    image: '/images/opticare.jpg',
+    image: publicAsset('/images/Opticare.jpg'),
     desc: 'Provides Quality & Affordable Eye care services.',
   },
   {
@@ -159,7 +161,7 @@ export const SERVICES = [
     title: 'CDP School',
     path: '/services/cdp-school',
     tag: 'Child Development Program',
-    image: '/images/pic7.jpg',
+    image: publicAsset('/images/pic7.jpg'),
     desc: 'Child Development Program.',
   },
   {
@@ -167,7 +169,7 @@ export const SERVICES = [
     title: 'Project Division',
     path: '/services/project-division',
     tag: 'Education Aid & Support',
-    image: '/images/project.jpg',
+    image: publicAsset('/images/project.jpg'),
     desc: 'Education aid & support to Government schools, Child care development programs.',
   },
 ]

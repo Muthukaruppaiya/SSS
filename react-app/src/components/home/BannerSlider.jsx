@@ -1,28 +1,29 @@
 import { useEffect, useState, useCallback, useRef } from 'react'
 import { Link } from 'react-router-dom'
+import { publicAsset } from '../../publicAsset'
 
 const SLIDES = [
   {
-    image: '/images/pic1.jpg',
+    image: publicAsset('/images/pic1.jpg'),
     title: 'IOCL Petrol Bunk',
     line: 'Fuel services since 2005 — quantity guaranteed, open around the clock.',
     to: '/services/petrol-bunk',
     video: 'https://www.youtube.com/watch?v=zY6dG_MYtAI',
   },
   {
-    image: '/images/pic2.jpg',
+    image: publicAsset('/images/pic2.jpg'),
     title: 'Subsidized Pharmacy',
     line: 'Essential medicines at a flat discount — care without commercial intent.',
     to: '/services/pharmacy',
   },
   {
-    image: '/images/pic8.jpg',
+    image: publicAsset('/images/pic8.jpg'),
     title: 'Dialysis Division',
     line: 'Life-saving clinical support delivered at subsidized cost for those in need.',
     to: '/services/dialysis',
   },
   {
-    image: '/images/pic5.jpg',
+    image: publicAsset('/images/pic5.jpg'),
     title: 'Hygienic Canteen',
     line: 'Nutritious meals since 2010 — roughly one-third of market price.',
     to: '/services/canteen',

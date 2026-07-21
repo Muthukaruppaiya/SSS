@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import { OFFICIAL_DIVISIONS } from '../../data/services'
+import { publicAsset } from '../../publicAsset'
 
 export default function Header() {
   const [scrolled, setScrolled] = useState(false)
@@ -47,7 +48,7 @@ export default function Header() {
         <div className="header-nav">
           <div className="nav-container">
             <Link to="/" className="site-logo">
-              <img src="/images/logo.jpg" alt="Shanthi Social Services" className="site-logo-img" />
+              <img src={publicAsset('/images/logo.jpg')} alt="Shanthi Social Services" className="site-logo-img" />
             </Link>
 
             <nav className="nav-menu" aria-label="Main navigation">
@@ -102,9 +103,14 @@ export default function Header() {
           </div>
 
           <div className="contact-btn">
-            <a href="/download/profile.pdf" target="_blank" rel="noreferrer" className="header-profile-btn">
+            <a
+              href="https://www.shanthisocialservices.org/profile.html"
+              target="_blank"
+              rel="noreferrer"
+              className="header-profile-btn"
+            >
               <span className="profile-copy">
-                <span className="profile-kicker">Download</span>
+                <span className="profile-kicker">View</span>
                 <span className="profile-title">Profile</span>
               </span>
               <span className="profile-icon" aria-hidden="true">
@@ -124,7 +130,7 @@ export default function Header() {
           <span /><span />
         </button>
         <Link to="/" className="mobile-logo" onClick={closeMenu}>
-          <img src="/images/logo.jpg" alt="Shanthi Social Services" />
+          <img src={publicAsset('/images/logo.jpg')} alt="Shanthi Social Services" />
         </Link>
         <nav className="mobile-nav" aria-label="Mobile navigation">
           <ul>
@@ -141,7 +147,7 @@ export default function Header() {
           </ul>
         </nav>
         <div className="mobile-profile">
-          <a href="/download/profile.pdf" target="_blank" rel="noreferrer">Profile</a>
+          <a href="https://www.shanthisocialservices.org/profile.html" target="_blank" rel="noreferrer">Profile</a>
         </div>
       </div>
       <div

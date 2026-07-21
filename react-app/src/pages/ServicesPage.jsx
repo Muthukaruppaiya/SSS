@@ -1,12 +1,13 @@
 import { Link } from 'react-router-dom'
 import { SERVICES, OFFICIAL_DIVISIONS } from '../data/services'
+import { publicAsset } from '../publicAsset'
 
 export default function ServicesPage() {
   return (
     <>
       <section className="subpage-hero">
         <div className="subpage-hero-bg">
-          <img src="/images/medicalcenterbanner.jpg" alt="" />
+          <img src={publicAsset('/images/medicalcenterbanner.jpg')} alt="" />
         </div>
         <div className="subpage-hero-blob" />
         <div className="container subpage-hero-content">

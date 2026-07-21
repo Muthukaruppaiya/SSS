@@ -6,6 +6,7 @@ import SavingsCalculator from '../components/home/SavingsCalculator'
 import BloodChecker from '../components/shared/BloodChecker'
 import { OFFICIAL_DIVISIONS, SERVICES } from '../data/services'
 import { useToast } from '../components/shared/Toast'
+import { publicAsset } from '../publicAsset'
 
 const MAP_EMBED =
   'https://maps.google.com/maps?q=Shanthi%20Social%20Services%20Singanallur%20Coimbatore&t=&z=15&ie=UTF8&iwloc=&output=embed'
@@ -16,39 +17,54 @@ const TIMELINE = [
     pct: '0',
     title: 'Birth of the Trust',
     text: 'Shanthi Social Services, a Registered Public Charitable Trust, was founded to commemorate the memory of Mrs. Shanthi — providing education, rural development, medical care, food, help and assistance to the needy without distinction of caste, creed, race or religion.',
-    images: ['/images/padmasri.jpg', '/images/donation.jpg'],
+    images: [publicAsset('/images/padmasri.jpg'), publicAsset('/images/donation.jpg')],
   },
   {
     year: '2004',
     pct: '33',
     title: 'Expanding Care Wings',
     text: 'Core healthcare and utility wings grew rapidly — pharmacy, diagnostics, and community facilities began serving thousands of families every day at subsidized rates.',
-    images: ['/images/imagepharmacy.jpg', '/images/labreport.jpg'],
+    images: [publicAsset('/images/imagepharmacy.jpg'), publicAsset('/images/labreport.jpg')],
   },
   {
     year: '2012',
     pct: '66',
     title: 'Full Focus on the Trust',
     text: 'As he turned 70, Shri P. Subramanian retired from the corporate world. Major sale proceeds from Shanthi Gears Ltd were transferred to the Trust to provide quality services at subsidized prices. Around 25,000 people avail services daily.',
-    images: ['/images/donation.jpg', '/images/petrolbunk.jpg'],
+    images: [publicAsset('/images/donation.jpg'), publicAsset('/images/petrolbunk.jpg')],
   },
   {
     year: '2021',
     pct: '100',
     title: 'Padma Shri Honour',
     text: 'In recognition of his impact on the Gear industry and philanthropic efforts, he was posthumously honoured with the Padma Shri award in January 2021 by the Government of India.',
-    images: ['/images/padmasri.jpg', '/images/opticare.jpg'],
+    images: [publicAsset('/images/padmasri.jpg'), publicAsset('/images/Opticare.jpg')],
   },
 ]
 
 const SIDE_LINKS = [
-  { img: '/images/donation.jpg', alt: 'No donations', to: '/about', external: false },
-  { img: '/images/NABL.jpg', alt: 'NABL Accreditation', href: '/download/NABL.pdf', external: true },
-  { img: '/images/imagepharmacy.jpg', alt: 'Online Pharmacy Enquiry', href: 'https://app.ssscbe.org/auth/landing', external: true },
-  { img: '/images/labreport.jpg', alt: 'View Lab Report', href: 'http://app.ssscbe.org:8080/SSSLabResults/', external: true },
-  { img: '/images/donateblood.jpg', alt: 'Donate Blood', to: '/services/blood-bank', external: false },
-  { img: '/images/hfeedback.jpg', alt: 'Feedback', to: '/contact', external: false },
-  { img: '/images/jobopportunities.jpg', alt: 'Job Opportunities', to: '/career', external: false },
+  { img: publicAsset('/images/donation.jpg'), alt: 'No donations', to: '/about', external: false },
+  {
+    img: publicAsset('/images/NABL.jpg'),
+    alt: 'NABL Accreditation',
+    href: 'https://www.shanthisocialservices.org/NABL.pdf',
+    external: true,
+  },
+  {
+    img: publicAsset('/images/imagepharmacy.jpg'),
+    alt: 'Online Pharmacy Enquiry',
+    href: 'https://app.ssscbe.org/auth/landing',
+    external: true,
+  },
+  {
+    img: publicAsset('/images/labreport.jpg'),
+    alt: 'View Lab Report',
+    href: 'http://app.ssscbe.org:8080/SSSLabResults/',
+    external: true,
+  },
+  { img: publicAsset('/images/donateblood.jpg'), alt: 'Donate Blood', to: '/services/blood-bank', external: false },
+  { img: publicAsset('/images/hfeedback.jpg'), alt: 'Feedback', to: '/contact', external: false },
+  { img: publicAsset('/images/jobopportunities.jpg'), alt: 'Job Opportunities', to: '/career', external: false },
 ]
 
 export default function HomePage() {
@@ -147,7 +163,7 @@ export default function HomePage() {
           <div className="founder-grid fade-in slide-up">
             <div className="founder-visual about-tag-img">
               <div className="founder-img-frame">
-                <img src="/images/padmasri.jpg" alt="Late Shri. P. Subramanian — Padma Shri" />
+                <img src={publicAsset('/images/padmasri.jpg')} alt="Late Shri. P. Subramanian — Padma Shri" />
               </div>
               <div className="experience-tag">
                 <div>

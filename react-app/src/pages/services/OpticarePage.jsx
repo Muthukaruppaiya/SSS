@@ -119,7 +119,7 @@ const HTML = `<section class="subpage-hero">
             </p>
             <div class="service-imgs-grid">
               <div class="simg-item"><img src="/images/pic9.jpg" alt="Opticare Showroom"></div>
-              <div class="simg-item"><img src="/images/opticare.jpg" alt="Opticare Vision Lab"></div>
+              <div class="simg-item"><img src="/images/Opticare.jpg" alt="Opticare Vision Lab"></div>
             </div>
           </div>
         </div>

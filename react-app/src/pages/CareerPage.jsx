@@ -1,4 +1,7 @@
 import { Link } from 'react-router-dom'
+import { publicAsset } from '../publicAsset'
+
+const CAREERS_PDF = 'https://www.shanthisocialservices.org/JOB_Opportunities.pdf'
 
 function handleCareerSubmit(e) {
   e.preventDefault()
@@ -10,7 +13,7 @@ export default function CareerPage() {
     <>
       <section className="subpage-hero">
         <div className="subpage-hero-bg">
-          <img src="/images/project.jpg" alt="" />
+          <img src={publicAsset('/images/project.jpg')} alt="" />
         </div>
         <div className="subpage-hero-blob" />
         <div className="container subpage-hero-content">
@@ -32,7 +35,7 @@ export default function CareerPage() {
             <div className="content-block official-copy">
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1rem', marginBottom: '1.5rem' }}>
                 <h2 style={{ margin: 0 }}>Job Application</h2>
-                <a href="/download/JOB_Opportunities.pdf" target="_blank" rel="noopener noreferrer" className="btn btn-ghost">
+                <a href={CAREERS_PDF} target="_blank" rel="noopener noreferrer" className="btn btn-ghost">
                   Current Openings
                 </a>
               </div>
@@ -143,7 +146,7 @@ export default function CareerPage() {
             <div className="sidebar-card">
               <h3>Current Openings</h3>
               <p>View the latest job vacancies at Shanthi Social Services.</p>
-              <a href="/download/JOB_Opportunities.pdf" target="_blank" rel="noopener noreferrer" className="btn btn-primary btn-full" style={{ marginTop: '1rem' }}>
+              <a href={CAREERS_PDF} target="_blank" rel="noopener noreferrer" className="btn btn-primary btn-full" style={{ marginTop: '1rem' }}>
                 Download PDF
               </a>
             </div>

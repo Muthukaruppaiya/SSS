@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import { publicAsset } from '../publicAsset'
 import { useToast } from '../components/shared/Toast'
 import { OFFICIAL_DIVISIONS } from '../data/services'
 
@@ -121,7 +122,7 @@ export default function ContactPage() {
     <>
       <section className="subpage-hero">
         <div className="subpage-hero-bg">
-          <img src="/images/1.png" alt="" />
+          <img src={publicAsset('/images/1.png')} alt="" />
         </div>
         <div className="subpage-hero-blob" />
         <div className="container subpage-hero-content">

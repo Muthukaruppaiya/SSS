@@ -9,6 +9,10 @@ export default function HtmlContent({ html }) {
   const ref = useRef(null)
   const navigate = useNavigate()
   const { showToast } = useToast()
+  const resolvedHtml = html.replace(
+    /(\bsrc|\bhref)=(["'])\/(images|download)\//g,
+    `$1=$2${import.meta.env.BASE_URL}$3/`,
+  )
 
   useEffect(() => {
     const root = ref.current
@@ -75,7 +79,7 @@ export default function HtmlContent({ html }) {
       root.removeEventListener('submit', onSubmit)
       checkBtn?.removeEventListener('click', onBlood)
     }
-  }, [html, navigate, showToast])
+  }, [resolvedHtml, navigate, showToast])
 
-  return <div ref={ref} dangerouslySetInnerHTML={{ __html: html }} />
+  return <div ref={ref} dangerouslySetInnerHTML={{ __html: resolvedHtml }} />
 }
