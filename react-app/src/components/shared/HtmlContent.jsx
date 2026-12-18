@@ -34,7 +34,7 @@ export default function HtmlContent({ html, section: customSection }) {
   let resolvedHtml = html
     .replace(/(\bsrc)=(["'])(\/images\/[^"']+)\2/g, (_, attr, quote, path) => {
       const resolved = resolveImage(path)
-      return `${attr}=${quote}${resolved}${quote} data-hide-on-error="1"`
+      return `${attr}=${quote}${resolved}${quote} decoding="async" data-hide-on-error="1"`
     })
     .replace(/(\bhref)=(["'])\/download\//g, `$1=$2${import.meta.env.BASE_URL}download/`)
 

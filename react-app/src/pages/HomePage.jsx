@@ -91,7 +91,7 @@ export default function HomePage() {
               >
                 <div className="service-card-bar" />
                 <div className="card-img-wrap">
-                  <img src={resolveImage(s.image)} alt={s.title} />
+                  <img src={resolveImage(s.image)} alt={s.title} loading="lazy" decoding="async" />
                   <div className="card-img-overlay" />
                 </div>
                 <div className="card-body">

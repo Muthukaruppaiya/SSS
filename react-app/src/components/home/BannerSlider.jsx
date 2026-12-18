@@ -102,11 +102,23 @@ export default function BannerSlider() {
   const [current, setCurrent] = useState(0)
   const [paused, setPaused] = useState(false)
   const [progressKey, setProgressKey] = useState(0)
+  const [loadedSlides, setLoadedSlides] = useState(() => new Set([0, 1, SLIDES.length - 1]))
   const touchStart = useRef(null)
 
   const goTo = useCallback((n) => {
-    setCurrent(((n % SLIDES.length) + SLIDES.length) % SLIDES.length)
+    const nextIdx = ((n % SLIDES.length) + SLIDES.length) % SLIDES.length
+    setCurrent(nextIdx)
     setProgressKey((k) => k + 1)
+    setLoadedSlides((prev) => {
+      const prevNeighbor = (nextIdx - 1 + SLIDES.length) % SLIDES.length
+      const nextNeighbor = (nextIdx + 1) % SLIDES.length
+      if (prev.has(nextIdx) && prev.has(prevNeighbor) && prev.has(nextNeighbor)) return prev
+      const updated = new Set(prev)
+      updated.add(nextIdx)
+      updated.add(prevNeighbor)
+      updated.add(nextNeighbor)
+      return updated
+    })
   }, [])
 
   useEffect(() => {
@@ -157,11 +169,19 @@ export default function BannerSlider() {
 
       <div id="bannerSlider">
         {SLIDES.map((slide, i) => {
-          const customUrl = resolveImage(slide.key)
-          const imageUrl = customUrl.includes('/images/banner') ? resolveImage(slide.fallback) : customUrl
+          const isLoaded = loadedSlides.has(i)
+          const customUrl = isLoaded ? resolveImage(slide.key) : ''
+          const imageUrl = isLoaded
+            ? customUrl.includes('/images/banner')
+              ? resolveImage(slide.fallback)
+              : customUrl
+            : ''
           return (
             <div key={slide.key || slide.title} className={`single-banner${i === current ? ' active' : ''}`}>
-              <div className="banner-bg" style={{ backgroundImage: `url('${imageUrl}')` }} />
+              <div
+                className="banner-bg"
+                style={imageUrl ? { backgroundImage: `url('${imageUrl}')` } : undefined}
+              />
             <div className="banner-veil" aria-hidden="true" />
             <div className="container">
               <div className="banner-text">

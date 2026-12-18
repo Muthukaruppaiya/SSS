@@ -46,7 +46,7 @@ export default function ServiceGallery({ items = [] }) {
               className={`svc-gallery-item${index === 0 ? ' featured' : ''}`}
               onClick={() => setActive(index)}
             >
-              <img src={item.url} alt={caption(item)} />
+              <img src={item.url} alt={caption(item)} loading="lazy" decoding="async" />
               <span className="svc-gallery-caption">{caption(item)}</span>
             </button>
           ))}

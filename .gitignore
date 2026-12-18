@@ -8,6 +8,7 @@ dist-ssr/
 hostinger.env
 .deploy-tmp/
 .hostinger-deploy/
+hostinger-images-backup/
 temp-react/
 *.zip
 .DS_Store

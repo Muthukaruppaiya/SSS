@@ -97,7 +97,6 @@ body {
   line-height: 1.65;
   color: var(--text-body);
   background: var(--page-gradient);
-  background-attachment: fixed;
   overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -8105,11 +8104,10 @@ body {
 .content-block,
 .sidebar-card,
 .inquiry-card {
-  transform-style: preserve-3d;
   box-shadow: var(--shadow-3d) !important;
   background: linear-gradient(165deg, #fff 0%, #f9fafb 100%) !important;
   border: 1px solid rgba(255,255,255,0.85) !important;
-  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.45s ease !important;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease !important;
   /* Prevent 3D tilt from clipping text */
   overflow: visible !important;
 }

@@ -7,6 +7,7 @@ import { getPool } from '../db.js'
 import { requireAdmin } from '../middleware/auth.js'
 import { uploadDir } from '../paths.js'
 import { IMAGE_SLOTS } from '../slots.js'
+import { optimizeUploadedImage } from '../optimizeImage.js'
 
 const router = Router()
 
@@ -132,28 +133,35 @@ router.post('/', requireAdmin, (req, res) => {
 
     const slotKey = String(req.body?.key || '').replace(/^\/+/, '')
     const pool = getPool()
-    const [rows] = await pool.query('SELECT stored_name FROM site_images WHERE slot_key = ?', [slotKey])
-    if (!rows[0]) {
+    try {
+      const [rows] = await pool.query('SELECT stored_name FROM site_images WHERE slot_key = ?', [slotKey])
+      if (!rows[0]) {
+        await fs.unlink(req.file.path).catch(() => {})
+        res.status(404).json({ error: 'Unknown image slot' })
+        return
+      }
+
+      await optimizeUploadedImage(req.file.path, req.file.mimetype)
+
+      const previous = rows[0].stored_name
+      await pool.query('UPDATE site_images SET stored_name = ?, original_name = ? WHERE slot_key = ?', [
+        req.file.filename,
+        req.file.originalname,
+        slotKey,
+      ])
+      if (previous) {
+        await fs.unlink(path.join(uploadDir, previous)).catch(() => {})
+      }
+
+      const [updated] = await pool.query(
+        'SELECT slot_key, label, section, stored_name, original_name, updated_at FROM site_images WHERE slot_key = ?',
+        [slotKey],
+      )
+      res.json(withUrl(req, updated[0]))
+    } catch (dbErr) {
       await fs.unlink(req.file.path).catch(() => {})
-      res.status(404).json({ error: 'Unknown image slot' })
-      return
+      res.status(500).json({ error: dbErr.message || 'Upload failed' })
     }
-
-    const previous = rows[0].stored_name
-    await pool.query('UPDATE site_images SET stored_name = ?, original_name = ? WHERE slot_key = ?', [
-      req.file.filename,
-      req.file.originalname,
-      slotKey,
-    ])
-    if (previous) {
-      await fs.unlink(path.join(uploadDir, previous)).catch(() => {})
-    }
-
-    const [updated] = await pool.query(
-      'SELECT slot_key, label, section, stored_name, original_name, updated_at FROM site_images WHERE slot_key = ?',
-      [slotKey],
-    )
-    res.json(withUrl(req, updated[0]))
   })
 })
 
@@ -174,21 +182,26 @@ router.post('/gallery', requireAdmin, (req, res) => {
     const pool = getPool()
     const inserted = []
 
-    for (const file of files) {
-      const [result] = await pool.query(
-        'INSERT INTO service_gallery_images (section, title, stored_name, original_name) VALUES (?, ?, ?, ?)',
-        [section, req.body?.title || file.originalname, file.filename, file.originalname],
-      )
-      inserted.push({
-        id: result.insertId,
-        section,
-        title: req.body?.title || file.originalname,
-        originalName: file.originalname,
-        url: `${publicBase(req)}/uploads/${file.filename}`,
-      })
-    }
+    try {
+      for (const file of files) {
+        await optimizeUploadedImage(file.path, file.mimetype)
+        const [result] = await pool.query(
+          'INSERT INTO service_gallery_images (section, title, stored_name, original_name) VALUES (?, ?, ?, ?)',
+          [section, req.body?.title || file.originalname, file.filename, file.originalname],
+        )
+        inserted.push({
+          id: result.insertId,
+          section,
+          title: req.body?.title || file.originalname,
+          originalName: file.originalname,
+          url: `${publicBase(req)}/uploads/${file.filename}`,
+        })
+      }
 
-    res.json({ ok: true, count: inserted.length, items: inserted })
+      res.json({ ok: true, count: inserted.length, items: inserted })
+    } catch (dbErr) {
+      res.status(500).json({ error: dbErr.message || 'Gallery upload failed' })
+    }
   })
 })
 
