@@ -1,13 +1,40 @@
 import { useState, useEffect } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import { OFFICIAL_DIVISIONS } from '../../data/services'
-import { publicAsset } from '../../publicAsset'
+import { useSiteImage } from '../../context/SiteImages'
+import ServiceIcon from '../shared/ServiceIcon'
+
+const ABOUT_LINKS = [
+  {
+    to: '/about/founder',
+    label: 'The Founder',
+    icon: (
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <circle cx="12" cy="8" r="4" />
+        <path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1" />
+      </svg>
+    ),
+  },
+  {
+    to: '/about/journey',
+    label: 'Our Journey',
+    icon: (
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <circle cx="6" cy="19" r="2" />
+        <circle cx="18" cy="5" r="2" />
+        <path d="M8 19h8.5a3.5 3.5 0 0 0 0-7h-9a3.5 3.5 0 0 1 0-7H16" />
+      </svg>
+    ),
+  },
+]
 
 export default function Header() {
   const [scrolled, setScrolled] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
   const [servicesOpen, setServicesOpen] = useState(false)
+  const [aboutOpen, setAboutOpen] = useState(false)
   const location = useLocation()
+  const { resolveImage } = useSiteImage()
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 50)
@@ -18,6 +45,7 @@ export default function Header() {
   useEffect(() => {
     setMenuOpen(false)
     setServicesOpen(false)
+    setAboutOpen(false)
     document.body.style.overflow = ''
   }, [location.pathname, location.hash])
 
@@ -40,6 +68,7 @@ export default function Header() {
   }
 
   const isServicesActive = location.pathname.startsWith('/services')
+  const isAboutActive = location.pathname.startsWith('/about')
   const linkClass = ({ isActive }) => `nav-link${isActive ? ' active' : ''}`
 
   return (
@@ -48,7 +77,7 @@ export default function Header() {
         <div className="header-nav">
           <div className="nav-container">
             <Link to="/" className="site-logo">
-              <img src={publicAsset('/images/logo.jpg')} alt="Shanthi Social Services" className="site-logo-img" />
+              <img src={resolveImage('/images/logo.png')} alt="Shanthi Social Services" className="site-logo-img" />
             </Link>
 
             <nav className="nav-menu" aria-label="Main navigation">
@@ -56,8 +85,31 @@ export default function Header() {
                 <li>
                   <NavLink to="/" end className={linkClass}>Home</NavLink>
                 </li>
-                <li>
-                  <NavLink to="/about" className={linkClass}>About us</NavLink>
+                <li
+                  className={`has-dropdown${aboutOpen ? ' open' : ''}`}
+                  onMouseEnter={() => setAboutOpen(true)}
+                  onMouseLeave={() => setAboutOpen(false)}
+                >
+                  <Link
+                    to="/about"
+                    className={`nav-link${isAboutActive ? ' active' : ''}`}
+                    onClick={() => setAboutOpen(false)}
+                  >
+                    About us
+                    <svg className="nav-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true">
+                      <polyline points="6 9 12 15 18 9" />
+                    </svg>
+                  </Link>
+                  <ul className="nav-dropdown">
+                    {ABOUT_LINKS.map((item) => (
+                      <li key={item.to}>
+                        <Link to={item.to} className="dropdown-item-link" onClick={() => setAboutOpen(false)}>
+                          <span className="dropdown-item-icon">{item.icon}</span>
+                          <span className="dropdown-item-title">{item.label}</span>
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
                 </li>
                 <li
                   className={`has-dropdown${servicesOpen ? ' open' : ''}`}
@@ -77,7 +129,12 @@ export default function Header() {
                   <ul className="nav-dropdown">
                     {OFFICIAL_DIVISIONS.map((d) => (
                       <li key={d.slug}>
-                        <Link to={d.path}>{d.title}</Link>
+                        <Link to={d.path} className="dropdown-item-link">
+                          <span className="dropdown-item-icon">
+                            <ServiceIcon slug={d.slug} size={18} />
+                          </span>
+                          <span className="dropdown-item-title">{d.title}</span>
+                        </Link>
                       </li>
                     ))}
                   </ul>
@@ -101,27 +158,6 @@ export default function Header() {
               <span /><span /><span />
             </button>
           </div>
-
-          <div className="contact-btn">
-            <a
-              href="https://www.shanthisocialservices.org/profile.html"
-              target="_blank"
-              rel="noreferrer"
-              className="header-profile-btn"
-            >
-              <span className="profile-copy">
-                <span className="profile-kicker">View</span>
-                <span className="profile-title">Profile</span>
-              </span>
-              <span className="profile-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-                  <polyline points="7 10 12 15 17 10" />
-                  <line x1="12" y1="15" x2="12" y2="3" />
-                </svg>
-              </span>
-            </a>
-          </div>
         </div>
       </div>
 
@@ -130,25 +166,33 @@ export default function Header() {
           <span /><span />
         </button>
         <Link to="/" className="mobile-logo" onClick={closeMenu}>
-          <img src={publicAsset('/images/logo.jpg')} alt="Shanthi Social Services" />
+          <img src={resolveImage('/images/logo.png')} alt="Shanthi Social Services" />
         </Link>
         <nav className="mobile-nav" aria-label="Mobile navigation">
           <ul>
             <li><NavLink to="/" end onClick={closeMenu}>Home</NavLink></li>
             <li><NavLink to="/about" onClick={closeMenu}>About us</NavLink></li>
+            {ABOUT_LINKS.map((item) => (
+              <li key={item.to} className="mobile-sublink">
+                <Link to={item.to} onClick={closeMenu} style={{ display: 'flex', alignItems: 'center', gap: '0.65rem' }}>
+                  {item.icon}
+                  <span>{item.label}</span>
+                </Link>
+              </li>
+            ))}
             <li><NavLink to="/services" onClick={closeMenu}>Services</NavLink></li>
             {OFFICIAL_DIVISIONS.map((d) => (
               <li key={d.slug} className="mobile-sublink">
-                <Link to={d.path} onClick={closeMenu}>{d.title}</Link>
+                <Link to={d.path} onClick={closeMenu} style={{ display: 'flex', alignItems: 'center', gap: '0.65rem' }}>
+                  <ServiceIcon slug={d.slug} size={16} />
+                  <span>{d.title}</span>
+                </Link>
               </li>
             ))}
             <li><NavLink to="/career" onClick={closeMenu}>Career</NavLink></li>
             <li><NavLink to="/contact" onClick={closeMenu}>Contact</NavLink></li>
           </ul>
         </nav>
-        <div className="mobile-profile">
-          <a href="https://www.shanthisocialservices.org/profile.html" target="_blank" rel="noreferrer">Profile</a>
-        </div>
       </div>
       <div
         className={`mobile-overlay${menuOpen ? ' active' : ''}`}

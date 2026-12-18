@@ -35,6 +35,8 @@ jobs:
 
       - name: Build website
         working-directory: react-app
+        env:
+          VITE_BASE: /shanthi_social_service/
         run: npm run build
 
       - name: Upload Pages artifact

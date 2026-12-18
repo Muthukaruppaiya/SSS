@@ -5,7 +5,7 @@ const HTML = `<section class="subpage-hero">
       <div class="subpage-hero-blob"></div>
       <div class="container subpage-hero-content">
         <div class="subpage-breadcrumb"><a href="/">Home</a><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg><a href="/#services">Services</a><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg><span>Opticare</span></div>
-        <span class="subpage-badge">Affordable High-Quality Spectacles</span>
+        <span class="subpage-badge">Comprehensive Eye Care · Affordable Spectacles</span>
         <h1 class="subpage-title">SSS Opticare Division</h1>
       </div>
     </section>
@@ -13,63 +13,19 @@ const HTML = `<section class="subpage-hero">
       <div class="container subpage-layout">
         <div class="subpage-main">
           <div class="content-block">
-            <h2>Opticare Division</h2>
-            <p>As a part of our social services, in our Medical Centre, we have started Opticare Division. It functions to provide <strong>affordable and high-quality spectacles</strong> to the marginalized sections of society.</p>
+            <h2>Comprehensive Eye Care</h2>
+            <p>Opticare was established on <em>May 9, 2017</em> to provide <strong>comprehensive, affordable and high-quality eye care</strong> to all sections of society, in three stages: eye examination, optical showrooms, and a digital freeform lens laboratory.</p>
           </div>
           <div class="content-block">
-            <h2>Optical Showroom Working Hours</h2>
-            <div class="table-wrap">
-              <table class="data-table">
-                <thead><tr><th>Location</th><th>Address</th><th>Order Booking</th><th>Delivery</th><th>Contact</th></tr></thead>
-                <tbody>
-                  <tr>
-                    <td><strong>Singanallur</strong></td>
-                    <td>SF NO: 128/2 (2249), Trichy Road, Coimbatore – 641005</td>
-                    <td>9:30 AM – 8:00 PM</td>
-                    <td>9:00 AM – 8:15 PM</td>
-                    <td>84899 33136 / 33137</td>
-                  </tr>
-                  <tr>
-                    <td><strong>Saibaba Colony</strong></td>
-                    <td>No: 115, NSR Road, Saibaba Colony, Coimbatore – 641011</td>
-                    <td>9:30 AM – 8:00 PM</td>
-                    <td>9:30 AM – 8:15 PM</td>
-                    <td>84899 11400 / 11401</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
-          <div class="content-block">
-            <h2>Doctor Consultancy</h2>
-            <div class="table-wrap">
-              <table class="data-table">
-                <thead><tr><th>Location</th><th>Building</th><th>Mon–Sat</th><th>Sunday</th><th>Contact</th></tr></thead>
-                <tbody>
-                  <tr>
-                    <td><strong>Singanallur</strong></td>
-                    <td>Medical Centre “B” Block, First Floor</td>
-                    <td>8:00 AM – 7:30 PM</td>
-                    <td>8:00 AM – 12:30 PM</td>
-                    <td>84899 33118 / 33183</td>
-                  </tr>
-                  <tr>
-                    <td><strong>Saibaba Colony</strong></td>
-                    <td>First Floor</td>
-                    <td>9:00 AM – 7:00 PM</td>
-                    <td>No consultancy</td>
-                    <td>84899 11400 / 11401</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-            <p style="font-size:.88rem;color:var(--text-muted);font-style:italic;">Above timings are subject to change without prior notice. Customers are requested to call the respective numbers and get confirmation to avoid inconvenience.</p>
-          </div>
-          <div class="content-block">
-            <h2>1. Latest Eye Checking Equipment</h2>
-            <p>Qualified eye doctors (ophthalmologists) and optometrists with the latest eye checking equipments like Auto Refractometer/Keratometer, Slit Lamp, OCT, NCT, etc. are available.</p>
-            <h3>a. Computerized Eye Check-Up (at a nominal cost of ₹30)</h3>
-            <p>Computerized eye check-up includes measurements of spherical refractive power, cylindrical refractive power and direction of astigmatic axis, as well as the radius of curvature of the corneal surface and direction of the corneal astigmatic axis, done using latest equipment like Auto Refractometer / Keratometer AR with KR 800, RM 800, etc., with high accuracy and perfect measurements within a minute using digital technology.</p>
+            <h2>Stage 1 — Eye Examination</h2>
+            <p>Qualified ophthalmologists and optometrists use the latest equipment:</p>
+            <p>
+              <strong>Computerized eye check-up</strong> (nominal cost of ₹30) with the Auto Refractometer / Keratometer <strong>AR KR 800 / RM 800</strong>.<br>
+              <strong>Visual field testing</strong> for glaucoma and neurological field defects.<br>
+              <strong>Retinal imaging</strong> for the retina, macula and optic nerve head.<br>
+              <strong>NCT</strong> (non-contact tonometer) for intra-ocular pressure — no contact with the eye.<br>
+              Selected procedures for <strong>angle-closure glaucoma</strong> and <strong>PCO</strong> (posterior capsular opacification).
+            </p>
             <div class="info-box">
               <div class="info-box-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></div>
               <div class="info-box-body">
@@ -77,50 +33,64 @@ const HTML = `<section class="subpage-hero">
                 <p>It is only optional and not compulsory to buy optical frames or lenses in order to do this eye check-up.</p>
               </div>
             </div>
-            <h3>b. Testing glaucoma fields and neurological fields</h3>
-            <p><strong>Haag-Streit Octopus 900</strong> is used for testing and diagnosing glaucoma and neurological field defects — an all-in-one perimeter (Standard Automated Perimetry, SWAP, TOP) with fast full threshold test within 2½ minutes, true fixation control and automated eye tracking.</p>
-            <h3>c. Retinal imaging</h3>
-            <p>Scanning eyes in 3D and analyzing retinal structure, macula, optic nerve head and anterior segment pathology using <strong>Zeiss Cirrus HD-OCT</strong> 3D retinal imaging — helping to detect and monitor conditions and visual disability.</p>
-            <h3>d. Intra ocular pressure (IOP) – NCT</h3>
-            <p><strong>Topcon NCT (Non-Contact Tonometer)</strong> emits a gentle puff of air into the eye to measure IOP without touching the eye, so there is no contamination.</p>
-            <h3>e. Treating angle closure glaucoma and PCO</h3>
-            <p><strong>Zeiss YAG III laser</strong> is used for treating angle closure glaucoma’s and PCO (Posterior Capsular Opacification) — creating an opening in the iris (Peripheral Iridotomy) and treating PCO formed after IOL implantation.</p>
           </div>
           <div class="content-block">
-            <h2>2. Infrastructure</h2>
-            <h3>Spacious Retail Showroom</h3>
-            <p>A large optical retail showroom (<strong>5,000 sq.ft fully air conditioned</strong>) with different types of frames in various price ranges. All types of optical lens and frames, sunglasses and contact lenses are available at economical prices.</p>
-            <h3>ZEISS i.Terminal® 2 (first of its kind in Coimbatore)</h3>
-            <p>Electronic instrument used to obtain centration data for corrective eyeglasses and frame fitting. Fast photo acquisition, measurement and evaluation of all fitting parameters in 60 seconds — accurate eye measurements, laser speckle for distance PD, head movement compensation, and one-stop solution for single vision, bifocals and progressives.</p>
-            <h3>Free Form Digital Optical Rx Lens Manufacturing Lab (first of its kind in Coimbatore)</h3>
-            <p>Imported Digital Freeform Lens Manufacturing Unit (<strong>~7,000 sq.ft</strong>) with latest equipment from Germany at a cost of <strong>₹7 crore</strong> to manufacture single vision, bifocal, progressive-photo chromatic and polaroid lenses. Supporting checking and fitting equipment imported from Belgium at a cost of ₹1.5 crore.</p>
-            <p>Highlights: revolutionary fast high-end RX prescription lenses; green production concept; Eye Wizard design software via iPad; highest process stability; digital AR-coatings in premium quality.</p>
-            <h3>Quality Inspection</h3>
-            <p>High-tech quality inspection machines like <strong>SG-2, SPV-2, SPF-2</strong> and Spectrophotometer for checking lens quality. Focovision SG-2/SPV-2 measure lens optical power; SPF-2 measures power of lenses mounted into frames; OptoTech Spectrophotometer ETA-ARC AT for thin film coatings.</p>
-            <h3>Fitting Technology</h3>
-            <p>High-performance edging machines like NEKSIA, KAPPA CTD, etc., for quality fitting — automatic fitting with grooving, chamfering, drilling and slotting; extended frame tracing; automatic drilling-hole recognition; convenient centering and blocking; intelligent chamfering; improved axis accuracy.</p>
-          </div>
-          <div class="content-block">
-            <h2>Spectacle Cleaning — Do’s &amp; Don’ts</h2>
+            <h2>Stage 2 — Optical Showrooms</h2>
+            <p>Showrooms offer a wide range of <strong>frames, lenses, sunglasses and contact lenses</strong> at economical prices:</p>
             <p>
-              Rinse lenses under warm running water; wash the entire frame including nose pads.<br>
-              Don’t use too much water pressure.<br>
-              Do not use citric-based detergent or dish soap.<br>
-              Avoid rough material to dry glasses; use a good quality microfiber cloth designed for lens cleaning.<br>
-              Clean glasses at night before bed; keep them in a case; use both hands to put on and take off glasses.
+              <strong>Singanallur</strong> — a ~<strong>5,000 sq.ft</strong> fully air-conditioned showroom.<br>
+              <strong>Saibaba Colony</strong> — opened in <em>2018</em>.<br>
+              <strong>Kuniamuthur</strong> — opened on <em>11 November 2026</em>.
             </p>
-            <h3>Good Eye Care Tips</h3>
+            <p><strong>ZEISS i.Terminal 2</strong> captures precise centration and fitting measurements in about 60 seconds, and advanced edging machines <strong>NEKSIA</strong> and <strong>KAPPA CTD</strong> ensure accurate lens fitting.</p>
+            <h3>Optical Showroom Working Hours</h3>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead><tr><th>Location</th><th>Address</th><th>Order Booking</th><th>Delivery</th><th>Contact</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>Singanallur</strong></td><td>SF NO: 128/2 (2249), Trichy Road, Coimbatore – 641005</td><td>9:30 AM – 8:00 PM</td><td>9:00 AM – 8:15 PM</td><td>84899 33136 / 33137</td></tr>
+                  <tr><td><strong>Saibaba Colony</strong></td><td>No: 115, NSR Road, Saibaba Colony, Coimbatore – 641011</td><td>9:30 AM – 8:00 PM</td><td>9:30 AM – 8:15 PM</td><td>84899 11400 / 11401</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="content-block">
+            <h2>Stage 3 — Digital Freeform Lens Lab</h2>
+            <p>The Digital Freeform Lens Laboratory, started in <em>2018</em>, spans about <strong>7,000 sq.ft</strong> and uses machinery from <strong>Germany</strong>, with inspection equipment from <strong>Belgium</strong>.</p>
+            <p><strong>Quality inspection:</strong> Focovision <strong>SG-2</strong>, <strong>SPV-2</strong> and <strong>SPF-2</strong> together with a spectrophotometer verify every lens. Lenses are finished with <strong>hard coat and anti-reflection (AR) coating</strong>.</p>
+          </div>
+          <div class="content-block">
+            <h2>Doctor Consultancy</h2>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead><tr><th>Location</th><th>Building</th><th>Mon–Sat</th><th>Sunday</th><th>Contact</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>Singanallur</strong></td><td>Medical Centre “B” Block, First Floor</td><td>8:00 AM – 7:30 PM</td><td>8:00 AM – 12:30 PM</td><td>84899 33118 / 33183</td></tr>
+                  <tr><td><strong>Saibaba Colony</strong></td><td>First Floor</td><td>9:00 AM – 7:00 PM</td><td>No consultancy</td><td>84899 11400 / 11401</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p style="font-size:.88rem;color:var(--text-muted);font-style:italic;">Above timings are subject to change without prior notice. Customers are requested to call the respective numbers and get confirmation to avoid inconvenience.</p>
+          </div>
+          <div class="content-block">
+            <h2>Spectacle Care Tips</h2>
             <p>
-              Clean eyes with pure cold water regularly.<br>
-              Avoid looking at the sun directly, artificial lights or shining objects; avoid excessive UV exposure.<br>
-              Roll eyes up and down, side to side, and in circular motion; repeat 5 to 10 times a day.<br>
-              Maintain about 22–28 inches from the computer screen.<br>
-              Change hand-held games to outdoor games; quit smoking; eat a healthy and balanced diet.
+              Rinse lenses under warm running water and wash the entire frame, including nose pads.<br>
+              Avoid citric-based detergents or dish soap, and dry with a good-quality microfiber cloth.<br>
+              Keep glasses in a case, and use both hands to put them on and take them off.
+            </p>
+            <p>
+              Clean eyes with pure cold water regularly; avoid looking directly at the sun or bright lights.<br>
+              Keep about 22–28 inches from the computer screen, and eat a healthy, balanced diet.
             </p>
             <div class="service-imgs-grid">
               <div class="simg-item"><img src="/images/pic9.jpg" alt="Opticare Showroom"></div>
               <div class="simg-item"><img src="/images/Opticare.jpg" alt="Opticare Vision Lab"></div>
             </div>
+          </div>
+          <div class="content-block">
+            <h2>Our Commitment</h2>
+            <p>Our commitment is to make quality eye care and well-made spectacles affordable and accessible to everyone.</p>
           </div>
         </div>
         <div class="subpage-sidebar">
@@ -142,8 +112,8 @@ const HTML = `<section class="subpage-hero">
               <div class="qs-grid">
                 <div class="qs-box"><span class="qs-num">₹30</span><span class="qs-lbl">Eye Check-Up</span></div>
                 <div class="qs-box"><span class="qs-num">5000</span><span class="qs-lbl">Sq.ft Showroom</span></div>
-                <div class="qs-box"><span class="qs-num">₹7 Cr</span><span class="qs-lbl">Germany Lab Equip.</span></div>
-                <div class="qs-box"><span class="qs-num">2</span><span class="qs-lbl">Showrooms</span></div>
+                <div class="qs-box"><span class="qs-num">7000</span><span class="qs-lbl">Sq.ft Freeform Lab</span></div>
+                <div class="qs-box"><span class="qs-num">3</span><span class="qs-lbl">Showrooms</span></div>
               </div>
             </div>
           </div>
@@ -152,5 +122,5 @@ const HTML = `<section class="subpage-hero">
     </section>`
 
 export default function OpticarePage() {
-  return <HtmlContent html={HTML} />
+  return <HtmlContent html={HTML} section="Services: Opticare" />
 }

@@ -1,5 +1,11 @@
 import { HashRouter, Routes, Route } from 'react-router-dom'
 import Layout from './components/layout/Layout'
+import AdminLayout from './pages/admin/AdminLayout'
+import AdminLogin from './pages/admin/AdminLogin'
+import AdminImages from './pages/admin/AdminImages'
+import AdminDocuments from './pages/admin/AdminDocuments'
+import AdminJobs from './pages/admin/AdminJobs'
+import AdminApplications from './pages/admin/AdminApplications'
 import HomePage from './pages/HomePage'
 import AboutPage from './pages/AboutPage'
 import ContactPage from './pages/ContactPage'
@@ -22,9 +28,18 @@ export default function App() {
   return (
     <HashRouter>
       <Routes>
+        <Route path="admin/login" element={<AdminLogin />} /> 
+        <Route path="admin" element={<AdminLayout />}>
+          <Route index element={<AdminImages />} />
+          <Route path="documents" element={<AdminDocuments />} />
+          <Route path="jobs" element={<AdminJobs />} />
+          <Route path="applications" element={<AdminApplications />} />
+        </Route>
         <Route element={<Layout />}>
           <Route index element={<HomePage />} />
           <Route path="about" element={<AboutPage />} />
+          <Route path="about/founder" element={<AboutPage view="founder" />} />
+          <Route path="about/journey" element={<AboutPage view="journey" />} />
           <Route path="contact" element={<ContactPage />} />
           <Route path="career" element={<CareerPage />} />
           <Route path="services" element={<ServicesPage />} />

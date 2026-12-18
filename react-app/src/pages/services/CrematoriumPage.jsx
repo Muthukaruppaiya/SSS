@@ -5,7 +5,7 @@ const HTML = `<section class="subpage-hero">
       <div class="subpage-hero-blob"></div>
       <div class="container subpage-hero-content">
         <div class="subpage-breadcrumb"><a href="/">Home</a><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg><a href="/#services">Services</a><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg><span>LPG Crematorium</span></div>
-        <span class="subpage-badge">Cremation · Ambulance · Freezer — Free</span>
+        <span class="subpage-badge">Free Cremation · Ambulance &amp; Freezer Available</span>
         <h1 class="subpage-title">SSS LPG Crematorium</h1>
       </div>
     </section>
@@ -14,12 +14,12 @@ const HTML = `<section class="subpage-hero">
         <div class="subpage-main">
           <div class="content-block">
             <h2>LPG Crematorium</h2>
-            <p>This LPG Crematorium was started on <em>March 16th, 2011</em>.</p>
+            <p>The LPG Crematorium was established on <em>March 16, 2011</em>. <strong>Cremation is provided free of cost.</strong> Ambulance and freezer facilities are available at <strong>extra cost</strong>.</p>
             <div class="info-box">
               <div class="info-box-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v6M12 16v6M4.93 4.93l4.24 4.24M14.83 14.83l4.24 4.24M2 12h6M16 12h6M4.93 19.07l4.24-4.24M14.83 9.17l4.24-4.24"/></svg></div>
               <div class="info-box-body">
-                <h4>Free of Cost</h4>
-                <p>Cremation, ambulance facility and freezer facilities are provided <strong>free of cost</strong>.</p>
+                <h4>Free Cremation</h4>
+                <p>There is <strong>no charge for cremation</strong>. The ambulance and freezer services are charged separately.</p>
               </div>
             </div>
           </div>
@@ -39,6 +39,10 @@ const HTML = `<section class="subpage-hero">
               <div class="simg-item"><img src="/images/crematorium.jpg" alt="Crematorium Interior"></div>
             </div>
           </div>
+          <div class="content-block">
+            <h2>Our Commitment</h2>
+            <p>Our commitment is to offer a dignified, compassionate cremation service, free of cost, to every family in need.</p>
+          </div>
         </div>
         <div class="subpage-sidebar">
           <div class="sidebar-card">
@@ -57,8 +61,8 @@ const HTML = `<section class="subpage-hero">
               <h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22a7 7 0 0 0 7-7c0-4.3-7-13-7-13S5 10.7 5 15a7 7 0 0 0 7 7z"/></svg> Services</h4>
               <div class="qs-grid">
                 <div class="qs-box"><span class="qs-num">FREE</span><span class="qs-lbl">Cremation</span></div>
-                <div class="qs-box"><span class="qs-num">FREE</span><span class="qs-lbl">Ambulance</span></div>
-                <div class="qs-box"><span class="qs-num">FREE</span><span class="qs-lbl">Freezer</span></div>
+                <div class="qs-box"><span class="qs-num">Extra</span><span class="qs-lbl">Ambulance</span></div>
+                <div class="qs-box"><span class="qs-num">Extra</span><span class="qs-lbl">Freezer</span></div>
                 <div class="qs-box"><span class="qs-num">2011</span><span class="qs-lbl">Started</span></div>
               </div>
             </div>
@@ -68,5 +72,5 @@ const HTML = `<section class="subpage-hero">
     </section>`
 
 export default function CrematoriumPage() {
-  return <HtmlContent html={HTML} />
+  return <HtmlContent html={HTML} section="Services: LPG Crematorium" />
 }

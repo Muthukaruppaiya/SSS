@@ -2,6 +2,7 @@ import { Outlet, useLocation } from 'react-router-dom'
 import { useEffect } from 'react'
 import Header from './Header'
 import Footer from './Footer'
+import QuickAccess from './QuickAccess'
 import { ToastProvider } from '../shared/Toast'
 import useScrollReveal from '../../hooks/useScrollReveal'
 
@@ -29,6 +30,7 @@ export default function Layout() {
   return (
     <ToastProvider>
       <Header />
+      <QuickAccess />
       <main>
         <ScrollReveal />
         <Outlet />

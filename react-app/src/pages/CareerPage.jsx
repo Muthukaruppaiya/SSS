@@ -1,169 +1,618 @@
+import { useState, useEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
-import { publicAsset } from '../publicAsset'
-
-const CAREERS_PDF = 'https://www.shanthisocialservices.org/JOB_Opportunities.pdf'
-
-function handleCareerSubmit(e) {
-  e.preventDefault()
-  alert('Thank you! Your application has been received. Our HR team will contact you shortly.')
-}
+import { useSiteImage } from '../context/SiteImages'
+import { apiFetch } from '../api'
 
 export default function CareerPage() {
+  const { resolveImage } = useSiteImage()
+  const [jobs, setJobs] = useState([])
+  const [loadingJobs, setLoadingJobs] = useState(true)
+  const [jobsError, setJobsError] = useState('')
+  const [activeDept, setActiveDept] = useState('all')
+  const [searchQuery, setSearchQuery] = useState('')
+
+  // Form State
+  const [formSubmitted, setFormSubmitted] = useState(false)
+  const [formBusy, setFormBusy] = useState(false)
+  const [formError, setFormError] = useState('')
+  const [resumeFile, setResumeFile] = useState(null)
+
+  const [formData, setFormData] = useState({
+    appliedfor: '',
+    fname: '',
+    lname: '',
+    dob: '',
+    gender: '',
+    add1: '',
+    Pincode: '',
+    city: 'Coimbatore',
+    mobile: '',
+    pid: '',
+    sid: '',
+    qualification: '',
+    present: '',
+    cctc: '',
+    notice: '',
+    ectc: ''
+  })
+
+  const formRef = useRef(null)
+
+  useEffect(() => {
+    let isMounted = true
+    apiFetch('/api/jobs')
+      .then((data) => {
+        if (!isMounted) return
+        setJobs(Array.isArray(data) ? data : [])
+        setJobsError('')
+      })
+      .catch((err) => {
+        if (!isMounted) return
+        setJobs([])
+        setJobsError(err.message || 'Could not load job openings.')
+      })
+      .finally(() => {
+        if (isMounted) setLoadingJobs(false)
+      })
+
+    return () => {
+      isMounted = false
+    }
+  }, [])
+
+  const handleChange = (e) => {
+    const { name, value } = e.target
+    setFormData((prev) => ({ ...prev, [name]: value }))
+  }
+
+  // Pre-fill position & scroll to form
+  const handleApplyClick = (jobTitle) => {
+    setFormData((prev) => ({ ...prev, appliedfor: jobTitle }))
+    if (formRef.current) {
+      formRef.current.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    }
+  }
+
+  const handleSubmit = async (e) => {
+    e.preventDefault()
+    if (!formData.appliedfor || !formData.fname || !formData.lname || !formData.mobile || !formData.pid || !formData.qualification) {
+      alert('Please complete all mandatory fields marked *.')
+      return
+    }
+    if (!resumeFile) {
+      alert('Please upload your resume (PDF or Word).')
+      return
+    }
+
+    setFormBusy(true)
+    setFormError('')
+    try {
+      const body = new FormData()
+      Object.entries(formData).forEach(([key, value]) => body.append(key, value))
+      body.append('resume', resumeFile)
+      await apiFetch('/api/applications', { method: 'POST', body })
+      setFormSubmitted(true)
+      setResumeFile(null)
+      if (formRef.current) {
+        formRef.current.scrollIntoView({ behavior: 'smooth', block: 'center' })
+      }
+    } catch (err) {
+      setFormError(err.message || 'Could not send your application. Please try again.')
+    } finally {
+      setFormBusy(false)
+    }
+  }
+
+  // Department mapping helper
+  const matchesDept = (jobDept) => {
+    if (activeDept === 'all') return true
+    if (!jobDept) return false
+    const d = jobDept.toLowerCase()
+    if (activeDept === 'medical') return d.includes('medical') || d.includes('doctor')
+    if (activeDept === 'nursing') return d.includes('nursing') || d.includes('patient')
+    if (activeDept === 'pharmacy') return d.includes('pharmacy') || d.includes('lab')
+    if (activeDept === 'admin') return d.includes('admin') || d.includes('support')
+    return true
+  }
+
+  const filteredJobs = jobs.filter((job) => {
+    const inDept = matchesDept(job.department)
+    const inSearch =
+      job.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      (job.department || '').toLowerCase().includes(searchQuery.toLowerCase()) ||
+      (job.qualification || '').toLowerCase().includes(searchQuery.toLowerCase())
+    return inDept && inSearch
+  })
+
   return (
-    <>
-      <section className="subpage-hero">
-        <div className="subpage-hero-bg">
-          <img src={publicAsset('/images/project.jpg')} alt="" />
+    <div className="career-page-wrapper">
+      {/* Light Aesthetic Hero Header */}
+      <section className="career-hero light-theme-hero" style={{ padding: '3.5rem 0 3rem' }}>
+        <div className="career-hero-overlay light-overlay" />
+        <div className="career-hero-bg">
+          <img src={resolveImage('/images/project.jpg')} alt="Careers" />
         </div>
-        <div className="subpage-hero-blob" />
-        <div className="container subpage-hero-content">
-          <div className="subpage-breadcrumb">
+        <div className="container career-hero-content">
+          <div className="subpage-breadcrumb light-breadcrumb">
             <Link to="/">Home</Link>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" width="14" height="14">
               <polyline points="9 18 15 12 9 6" />
             </svg>
             <span>Career</span>
           </div>
-          <span className="subpage-badge">Career</span>
-          <h1 className="subpage-title">Job Application</h1>
+
+          <span className="career-badge light-badge">Careers at Shanthi Social Services</span>
+          <h1 className="career-hero-title light-title" style={{ fontSize: 'clamp(2rem, 3.2vw, 3rem)' }}>
+            Join Our Team <span className="highlight">Serving Humanity</span>
+          </h1>
+          <p className="career-hero-desc light-desc" style={{ maxWidth: '640px', marginBottom: '1.5rem', fontSize: '1rem' }}>
+            Explore current opportunities at Shanthi Social Services. Submit your details online to build a fulfilling career in healthcare and community service.
+          </p>
+
+          <div className="career-hero-ctas" style={{ marginBottom: 0 }}>
+            <a href="#openings" className="btn btn-primary">
+              View Job Openings
+            </a>
+            <a href="#apply-form" className="btn btn-ghost light-ghost">
+              Apply Online
+            </a>
+          </div>
         </div>
       </section>
 
-      <section className="subpage-section">
-        <div className="container subpage-layout">
-          <div className="subpage-main">
-            <div className="content-block official-copy">
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1rem', marginBottom: '1.5rem' }}>
-                <h2 style={{ margin: 0 }}>Job Application</h2>
-                <a href={CAREERS_PDF} target="_blank" rel="noopener noreferrer" className="btn btn-ghost">
-                  Current Openings
-                </a>
-              </div>
+      {/* Dynamic Job Openings Showcase */}
+      <section className="career-section openings-section" id="openings" style={{ padding: '3rem 0' }}>
+        <div className="container">
+          <div className="openings-header">
+            <div>
+              <span className="subpage-badge">Career Opportunities</span>
+              <h2>Current Open Positions</h2>
+            </div>
+            <a href="#apply-form" className="btn btn-ghost download-pdf-btn">
+              Apply Online
+            </a>
+          </div>
 
-              <form className="form-stack" onSubmit={handleCareerSubmit}>
-                <div className="form-field">
-                  <label className="form-label" htmlFor="appliedfor">Applying for the position *</label>
-                  <input type="text" id="appliedfor" name="appliedfor" className="form-input" required />
-                </div>
+          {/* Filter Tabs & Search */}
+          <div className="filter-controls-wrapper">
+            <div className="dept-tabs">
+              <button className={`dept-tab ${activeDept === 'all' ? 'active' : ''}`} onClick={() => setActiveDept('all')}>
+                All Roles ({jobs.length})
+              </button>
+              <button className={`dept-tab ${activeDept === 'medical' ? 'active' : ''}`} onClick={() => setActiveDept('medical')}>
+                Medical
+              </button>
+              <button className={`dept-tab ${activeDept === 'nursing' ? 'active' : ''}`} onClick={() => setActiveDept('nursing')}>
+                Nursing
+              </button>
+              <button className={`dept-tab ${activeDept === 'pharmacy' ? 'active' : ''}`} onClick={() => setActiveDept('pharmacy')}>
+                Pharmacy & Lab
+              </button>
+              <button className={`dept-tab ${activeDept === 'admin' ? 'active' : ''}`} onClick={() => setActiveDept('admin')}>
+                Admin & Ops
+              </button>
+            </div>
 
-                <div className="form-row-2">
-                  <div className="form-field">
-                    <label className="form-label" htmlFor="fname">First Name *</label>
-                    <input type="text" id="fname" name="fname" className="form-input" required />
-                  </div>
-                  <div className="form-field">
-                    <label className="form-label" htmlFor="lname">Last Name *</label>
-                    <input type="text" id="lname" name="lname" className="form-input" required />
-                  </div>
-                </div>
-
-                <div className="form-row-2">
-                  <div className="form-field">
-                    <label className="form-label" htmlFor="dob">Date of Birth *</label>
-                    <input type="date" id="dob" name="dob" className="form-input" required />
-                  </div>
-                  <div className="form-field">
-                    <label className="form-label" htmlFor="gender">Gender *</label>
-                    <select id="gender" name="gender" className="form-select" defaultValue="" required>
-                      <option value="" disabled>Select</option>
-                      <option value="Male">Male</option>
-                      <option value="Female">Female</option>
-                    </select>
-                  </div>
-                </div>
-
-                <div className="form-row-2">
-                  <div className="form-field">
-                    <label className="form-label" htmlFor="add1">Address</label>
-                    <input type="text" id="add1" name="add1" className="form-input" />
-                  </div>
-                  <div className="form-field">
-                    <label className="form-label" htmlFor="Pincode">Pincode</label>
-                    <input type="text" id="Pincode" name="Pincode" className="form-input" maxLength={6} />
-                  </div>
-                </div>
-
-                <div className="form-row-2">
-                  <div className="form-field">
-                    <label className="form-label" htmlFor="city">City *</label>
-                    <input type="text" id="city" name="city" className="form-input" required />
-                  </div>
-                  <div className="form-field">
-                    <label className="form-label" htmlFor="mobile">Mobile *</label>
-                    <input type="tel" id="mobile" name="mobile" className="form-input" required />
-                  </div>
-                </div>
-
-                <div className="form-row-2">
-                  <div className="form-field">
-                    <label className="form-label" htmlFor="pid">Email ID *</label>
-                    <input type="email" id="pid" name="pid" className="form-input" required />
-                  </div>
-                  <div className="form-field">
-                    <label className="form-label" htmlFor="sid">Total Exp</label>
-                    <input type="text" id="sid" name="sid" className="form-input" />
-                  </div>
-                </div>
-
-                <div className="form-row-2">
-                  <div className="form-field">
-                    <label className="form-label" htmlFor="qualification">Qualification *</label>
-                    <input type="text" id="qualification" name="qualification" className="form-input" required />
-                  </div>
-                  <div className="form-field">
-                    <label className="form-label" htmlFor="present">Present Job</label>
-                    <input type="text" id="present" name="present" className="form-input" />
-                  </div>
-                </div>
-
-                <div className="form-row-2">
-                  <div className="form-field">
-                    <label className="form-label" htmlFor="cctc">Current CTC</label>
-                    <input type="text" id="cctc" name="cctc" className="form-input" />
-                  </div>
-                  <div className="form-field">
-                    <label className="form-label" htmlFor="notice">Notice Period</label>
-                    <input type="text" id="notice" name="notice" className="form-input" placeholder="Type in Months" maxLength={2} />
-                  </div>
-                </div>
-
-                <div className="form-field">
-                  <label className="form-label" htmlFor="ectc">Expected CTC *</label>
-                  <input type="text" id="ectc" name="ectc" className="form-input" required />
-                </div>
-
-                <div className="form-field">
-                  <label className="form-label" htmlFor="fileupload1">Upload Resume *</label>
-                  <input type="file" id="fileupload1" name="fileupload1" className="form-input" accept=".doc,.docx,.pdf" required />
-                </div>
-
-                <button type="submit" className="btn btn-primary btn-lg">Send</button>
-              </form>
+            <div className="job-search-box">
+              <input
+                type="text"
+                placeholder="Search job title..."
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+              />
+              {searchQuery && (
+                <button className="clear-search" onClick={() => setSearchQuery('')}>&times;</button>
+              )}
             </div>
           </div>
 
-          <aside className="subpage-sidebar">
-            <div className="sidebar-card">
-              <h3>Current Openings</h3>
-              <p>View the latest job vacancies at Shanthi Social Services.</p>
-              <a href={CAREERS_PDF} target="_blank" rel="noopener noreferrer" className="btn btn-primary btn-full" style={{ marginTop: '1rem' }}>
-                Download PDF
-              </a>
+          {/* Job List */}
+          {loadingJobs ? (
+            <div className="no-jobs-card">
+              <p>Loading job vacancies…</p>
             </div>
-            <div className="sidebar-card">
-              <h3>HR Contact</h3>
-              <p>
-                <strong>Email:</strong> hr@shanthisocialservices.org
-                <br />
-                <strong>General:</strong> info@shanthisocialservices.org
-              </p>
-              <Link to="/contact" className="btn btn-ghost btn-full" style={{ marginTop: '1rem' }}>
-                Contact Us
-              </Link>
+          ) : jobsError ? (
+            <div className="no-jobs-card">
+              <h3>Could not load openings</h3>
+              <p>{jobsError}</p>
+            </div>
+          ) : jobs.length === 0 ? (
+            <div className="no-jobs-card">
+              <h3>No open positions right now</h3>
+              <p>When HR publishes a vacancy in Admin, it will appear here. You can still submit a general application below.</p>
+            </div>
+          ) : filteredJobs.length === 0 ? (
+            <div className="no-jobs-card">
+              <h3>No open positions matching your search</h3>
+              <p>Try clearing filters or submit a general job application below.</p>
+              <button className="btn btn-ghost" onClick={() => { setActiveDept('all'); setSearchQuery('') }}>
+                Reset Filters
+              </button>
+            </div>
+          ) : (
+            <div className="jobs-grid">
+              {filteredJobs.map((job) => (
+                <div key={job.id} className="job-card">
+                  <div>
+                    <div className="job-meta-top">
+                      <span className="job-dept-chip">{job.department || 'General'}</span>
+                      <span className="job-type-chip">{job.type || 'Full Time'}</span>
+                    </div>
+                    <h3 className="job-title">{job.title}</h3>
+                    <div className="job-key-details">
+                      <span>📍 {job.location || 'Singanallur, Coimbatore'}</span>
+                      {job.experience ? <span>💼 Exp: {job.experience}</span> : null}
+                      {job.qualification ? <span>🎓 {job.qualification}</span> : null}
+                    </div>
+                    {job.description ? <p className="job-desc">{job.description}</p> : null}
+                  </div>
+
+                  <div className="job-card-actions">
+                    <button
+                      type="button"
+                      className="btn btn-primary btn-apply-role"
+                      onClick={() => handleApplyClick(job.title)}
+                    >
+                      Apply Now
+                    </button>
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+      </section>
+
+      {/* Job Application Form */}
+      <section className="career-section form-section" id="apply-form" ref={formRef} style={{ padding: '3rem 0' }}>
+        <div className="container subpage-layout">
+          <div className="subpage-main">
+            <div className="content-block career-form-container">
+              <div className="form-header-badge">
+                <span className="subpage-badge">Online Application</span>
+                <h2>Job Application Form</h2>
+                <p>Complete the form below to submit your details directly to our HR team.</p>
+              </div>
+
+              {formSubmitted ? (
+                <div className="submission-success-card">
+                  <div className="success-icon">✓</div>
+                  <h3>Application Submitted Successfully!</h3>
+                  <p>
+                    Thank you for applying for <strong>"{formData.appliedfor || 'Job Position'}"</strong>.
+                  </p>
+                  <p className="success-sub">
+                    Our HR team has received your information and will contact you if shortlisted.
+                  </p>
+                  <button
+                    className="btn btn-primary"
+                    onClick={() => {
+                      setFormSubmitted(false)
+                      setFormError('')
+                      setResumeFile(null)
+                      setFormData({
+                        appliedfor: '',
+                        fname: '',
+                        lname: '',
+                        dob: '',
+                        gender: '',
+                        add1: '',
+                        Pincode: '',
+                        city: 'Coimbatore',
+                        mobile: '',
+                        pid: '',
+                        sid: '',
+                        qualification: '',
+                        present: '',
+                        cctc: '',
+                        notice: '',
+                        ectc: ''
+                      })
+                    }}
+                  >
+                    Submit Another Application
+                  </button>
+                </div>
+              ) : (
+                <form className="form-stack career-form" onSubmit={handleSubmit}>
+                  <div className="form-field">
+                    <label className="form-label" htmlFor="appliedfor">Applying for Position *</label>
+                    <input
+                      type="text"
+                      id="appliedfor"
+                      name="appliedfor"
+                      className="form-input"
+                      placeholder="e.g. Senior Resident Doctor, Staff Nurse, Pharmacist"
+                      value={formData.appliedfor}
+                      onChange={handleChange}
+                      required
+                    />
+                  </div>
+
+                  <div className="form-row-2">
+                    <div className="form-field">
+                      <label className="form-label" htmlFor="fname">First Name *</label>
+                      <input
+                        type="text"
+                        id="fname"
+                        name="fname"
+                        className="form-input"
+                        value={formData.fname}
+                        onChange={handleChange}
+                        required
+                      />
+                    </div>
+                    <div className="form-field">
+                      <label className="form-label" htmlFor="lname">Last Name *</label>
+                      <input
+                        type="text"
+                        id="lname"
+                        name="lname"
+                        className="form-input"
+                        value={formData.lname}
+                        onChange={handleChange}
+                        required
+                      />
+                    </div>
+                  </div>
+
+                  <div className="form-row-2">
+                    <div className="form-field">
+                      <label className="form-label" htmlFor="dob">Date of Birth *</label>
+                      <input
+                        type="date"
+                        id="dob"
+                        name="dob"
+                        className="form-input"
+                        value={formData.dob}
+                        onChange={handleChange}
+                        required
+                      />
+                    </div>
+                    <div className="form-field">
+                      <label className="form-label" htmlFor="gender">Gender *</label>
+                      <select
+                        id="gender"
+                        name="gender"
+                        className="form-select"
+                        value={formData.gender}
+                        onChange={handleChange}
+                        required
+                      >
+                        <option value="" disabled>Select Gender</option>
+                        <option value="Male">Male</option>
+                        <option value="Female">Female</option>
+                        <option value="Other">Other</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <div className="form-field">
+                    <label className="form-label" htmlFor="add1">Address</label>
+                    <input
+                      type="text"
+                      id="add1"
+                      name="add1"
+                      className="form-input"
+                      value={formData.add1}
+                      onChange={handleChange}
+                    />
+                  </div>
+
+                  <div className="form-row-2">
+                    <div className="form-field">
+                      <label className="form-label" htmlFor="city">City</label>
+                      <input
+                        type="text"
+                        id="city"
+                        name="city"
+                        className="form-input"
+                        value={formData.city}
+                        onChange={handleChange}
+                      />
+                    </div>
+                    <div className="form-field">
+                      <label className="form-label" htmlFor="Pincode">Pincode</label>
+                      <input
+                        type="text"
+                        id="Pincode"
+                        name="Pincode"
+                        className="form-input"
+                        value={formData.Pincode}
+                        onChange={handleChange}
+                      />
+                    </div>
+                  </div>
+
+                  <div className="form-row-2">
+                    <div className="form-field">
+                      <label className="form-label" htmlFor="mobile">Mobile Number *</label>
+                      <input
+                        type="tel"
+                        id="mobile"
+                        name="mobile"
+                        className="form-input"
+                        value={formData.mobile}
+                        onChange={handleChange}
+                        required
+                      />
+                    </div>
+                    <div className="form-field">
+                      <label className="form-label" htmlFor="pid">Email ID *</label>
+                      <input
+                        type="email"
+                        id="pid"
+                        name="pid"
+                        className="form-input"
+                        value={formData.pid}
+                        onChange={handleChange}
+                        required
+                      />
+                    </div>
+                  </div>
+
+                  <div className="form-row-2">
+                    <div className="form-field">
+                      <label className="form-label" htmlFor="qualification">Qualification *</label>
+                      <input
+                        type="text"
+                        id="qualification"
+                        name="qualification"
+                        className="form-input"
+                        placeholder="e.g. MBBS, B.Sc Nursing, B.Pharm, B.Com"
+                        value={formData.qualification}
+                        onChange={handleChange}
+                        required
+                      />
+                    </div>
+                    <div className="form-field">
+                      <label className="form-label" htmlFor="sid">Total Experience</label>
+                      <input
+                        type="text"
+                        id="sid"
+                        name="sid"
+                        className="form-input"
+                        placeholder="e.g. 2 Years"
+                        value={formData.sid}
+                        onChange={handleChange}
+                      />
+                    </div>
+                  </div>
+
+                  <div className="form-row-2">
+                    <div className="form-field">
+                      <label className="form-label" htmlFor="present">Present Job</label>
+                      <input
+                        type="text"
+                        id="present"
+                        name="present"
+                        className="form-input"
+                        value={formData.present}
+                        onChange={handleChange}
+                      />
+                    </div>
+                    <div className="form-field">
+                      <label className="form-label" htmlFor="notice">Notice Period</label>
+                      <input
+                        type="text"
+                        id="notice"
+                        name="notice"
+                        className="form-input"
+                        placeholder="e.g. 30 days"
+                        value={formData.notice}
+                        onChange={handleChange}
+                      />
+                    </div>
+                  </div>
+
+                  <div className="form-row-2">
+                    <div className="form-field">
+                      <label className="form-label" htmlFor="cctc">Current CTC</label>
+                      <input
+                        type="text"
+                        id="cctc"
+                        name="cctc"
+                        className="form-input"
+                        value={formData.cctc}
+                        onChange={handleChange}
+                      />
+                    </div>
+                    <div className="form-field">
+                      <label className="form-label" htmlFor="ectc">Expected CTC *</label>
+                      <input
+                        type="text"
+                        id="ectc"
+                        name="ectc"
+                        className="form-input"
+                        value={formData.ectc}
+                        onChange={handleChange}
+                        required
+                      />
+                    </div>
+                  </div>
+
+                  <div className="form-field">
+                    <label className="form-label" htmlFor="resume">Upload Resume * (PDF or Word)</label>
+                    <input
+                      type="file"
+                      id="resume"
+                      name="resume"
+                      className="form-input"
+                      accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+                      onChange={(e) => setResumeFile(e.target.files?.[0] || null)}
+                      required
+                    />
+                    <span className="form-hint">
+                      {resumeFile ? `Selected: ${resumeFile.name}` : 'Maximum 8 MB. PDF, DOC or DOCX.'}
+                    </span>
+                  </div>
+
+                  {formError ? <p className="form-error">{formError}</p> : null}
+
+                  <button type="submit" className="btn btn-primary btn-lg" style={{ marginTop: '1.25rem' }} disabled={formBusy}>
+                    {formBusy ? 'Sending…' : 'Send Application'}
+                  </button>
+                </form>
+              )}
+            </div>
+          </div>
+
+          {/* Sidebar */}
+          <aside className="subpage-sidebar">
+            <div className="sidebar-card vacancies-side-card light-side-card">
+              <div className="sidebar-card-body">
+                <h3>Current Openings</h3>
+                {jobs.length === 0 ? (
+                  <p>No vacancies are published in Job Openings right now. You can still send a general application.</p>
+                ) : (
+                  <>
+                    <p>{jobs.length} open {jobs.length === 1 ? 'role' : 'roles'} from the Job Openings board.</p>
+                    <ul className="sidebar-openings-list">
+                      {jobs.slice(0, 5).map((job) => (
+                        <li key={job.id}>
+                          <button type="button" onClick={() => handleApplyClick(job.title)}>
+                            {job.title}
+                          </button>
+                        </li>
+                      ))}
+                    </ul>
+                  </>
+                )}
+                <a href="#openings" className="btn btn-primary btn-full" style={{ marginTop: '1rem' }}>
+                  View all openings
+                </a>
+              </div>
+            </div>
+
+            <div className="sidebar-card hr-contact-card">
+              <div className="sidebar-card-body">
+                <h3>HR Contact & Walk-Ins</h3>
+                <p className="hr-intro">Reach out to our HR department:</p>
+                <div className="hr-contact-list">
+                  <div className="hr-item">
+                    <div>
+                      <span className="hr-label">Email</span>
+                      <a href="mailto:hr@shanthisocialservices.org" className="hr-value">hr@shanthisocialservices.org</a>
+                    </div>
+                  </div>
+                  <div className="hr-item">
+                    <div>
+                      <span className="hr-label">Helpline</span>
+                      <a href="tel:04222575555" className="hr-value">0422 2205500</a>
+                    </div>
+                  </div>
+                  <div className="hr-item">
+                    <div>
+                      <span className="hr-label">Address</span>
+                      <span className="hr-value-text">Shanthi Social Services, Trichy Road, Singanallur, Coimbatore - 641005</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
             </div>
           </aside>
         </div>
       </section>
-    </>
+    </div>
   )
 }

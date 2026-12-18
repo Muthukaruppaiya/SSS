@@ -5,7 +5,7 @@ const HTML = `<section class="subpage-hero">
       <div class="subpage-hero-blob"></div>
       <div class="container subpage-hero-content">
         <div class="subpage-breadcrumb"><a href="/">Home</a><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg><a href="/#services">Services</a><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg><span>Medical Centre</span></div>
-        <span class="subpage-badge">Consultation ₹30 · ~43 Consultants · Free Ambulance</span>
+        <span class="subpage-badge">Consultation ₹30 · ~43 Consultants · Free Emergency Ambulance</span>
         <h1 class="subpage-title">SSS Medical Centre</h1>
       </div>
     </section>
@@ -13,16 +13,21 @@ const HTML = `<section class="subpage-hero">
       <div class="container subpage-layout">
         <div class="subpage-main">
           <div class="content-block">
-            <h2>Medical Centre</h2>
-            <p>Medical Centre was started on <em>April 14th, 2010</em>. Open timings: <strong>5:30 AM to 8:00 PM</strong>; Sunday up to <strong>3:00 PM</strong>. Above 1,000 patients are availing the services.</p>
-            <p>A nominal amount of <strong>₹30</strong> (including free review for 10 days) is charged for consultation of any doctors including specialists. One-time charges of <strong>₹30</strong> are collected for registration. Around <strong>43 consultant doctors</strong> including Ortho and Dental are engaged for servicing the public.</p>
+            <h2>Affordable and Accessible Healthcare</h2>
+            <p>The Medical Centre was established on <em>April 14, 2010</em> as an <strong>outpatient-only</strong> facility (no inpatient or overnight stay). More than <strong>1,000 patients</strong> are served every day.</p>
+            <p>A nominal consultation fee of <strong>₹30</strong> (including a <strong>free review within 10 days</strong>) applies to every doctor, including specialists, along with a <strong>one-time registration fee of ₹30</strong>. Around <strong>43 consultants</strong>, including <strong>25 MD</strong> doctors plus orthopaedic and dental specialists, serve the public.</p>
             <div class="info-box">
               <div class="info-box-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg></div>
               <div class="info-box-body">
-                <h4>Free Ambulance</h4>
-                <p>Free ambulance facility is available in case of emergencies.</p>
+                <h4>Free Emergency Ambulance</h4>
+                <p>A free emergency ambulance service is available.</p>
               </div>
             </div>
+          </div>
+          <div class="content-block">
+            <h2>Specialities</h2>
+            <p>General Medicine · Neurology · Paediatrics · Ophthalmology · Dermatology · ENT · Pulmonology · Dental · Gynaecology · Orthopaedics · Cardiology · Physiotherapy · Diabetology · Ayurveda</p>
+            <p><strong>Working hours:</strong> 5:30 AM – 8:00 PM; Sunday until 3:00 PM.</p>
           </div>
           <div class="content-block">
             <h2>Physicians Consultation Timings</h2>
@@ -54,8 +59,12 @@ const HTML = `<section class="subpage-hero">
             <p style="font-size:.88rem;color:var(--text-muted);font-style:italic;">The above indicated timings are tentative and subject to change without prior notice. For doctor consultation appointments contact: 84899 33118 / 84899 33183.</p>
             <div class="service-imgs-grid">
               <div class="simg-item"><img src="/images/medicalcenterbanner.jpg" alt="Medical Centre"></div>
-              <div class="simg-item"><img src="/images/pic4.jpg" alt="Consultation Clinic"></div>
+              <div class="simg-item"><img src="/images/medicalcenter_clinic.jpg" alt="Consultation Clinic"></div>
             </div>
+          </div>
+          <div class="content-block">
+            <h2>Our Commitment</h2>
+            <p>Our commitment is to make quality healthcare affordable and accessible to everyone who walks through our doors.</p>
           </div>
         </div>
         <div class="subpage-sidebar">
@@ -79,7 +88,7 @@ const HTML = `<section class="subpage-hero">
                 <div class="qs-box"><span class="qs-num">₹30</span><span class="qs-lbl">Consultation</span></div>
                 <div class="qs-box"><span class="qs-num">₹30</span><span class="qs-lbl">Registration (once)</span></div>
                 <div class="qs-box"><span class="qs-num">~43</span><span class="qs-lbl">Consultants</span></div>
-                <div class="qs-box"><span class="qs-num">2010</span><span class="qs-lbl">Started</span></div>
+                <div class="qs-box"><span class="qs-num">1000+</span><span class="qs-lbl">Patients Daily</span></div>
               </div>
             </div>
           </div>
@@ -88,5 +97,5 @@ const HTML = `<section class="subpage-hero">
     </section>`
 
 export default function MedicalCentrePage() {
-  return <HtmlContent html={HTML} />
+  return <HtmlContent html={HTML} section="Services: Medical Centre" />
 }

@@ -1,0 +1,13 @@
+node_modules/
+dist/
+dist-ssr/
+*.local
+.env
+.env.*
+!.env.example
+hostinger.env
+.deploy-tmp/
+.hostinger-deploy/
+temp-react/
+*.zip
+.DS_Store

@@ -1,38 +1,104 @@
 import { useEffect, useState, useCallback, useRef } from 'react'
 import { Link } from 'react-router-dom'
-import { publicAsset } from '../../publicAsset'
+import { useSiteImage } from '../../context/SiteImages'
 
 const SLIDES = [
   {
-    image: publicAsset('/images/pic1.jpg'),
-    title: 'IOCL Petrol Bunk',
-    line: 'Fuel services since 2005 — quantity guaranteed, open around the clock.',
-    to: '/services/petrol-bunk',
-    video: 'https://www.youtube.com/watch?v=zY6dG_MYtAI',
+    key: 'images/banner12.jpg',
+    fallback: '/images/project.jpg',
+    title: 'Project',
+    to: '/services/project-division',
   },
   {
-    image: publicAsset('/images/pic2.jpg'),
-    title: 'Subsidized Pharmacy',
-    line: 'Essential medicines at a flat discount — care without commercial intent.',
-    to: '/services/pharmacy',
+    key: 'images/banner13.jpg',
+    fallback: '/images/padmasri.jpg',
+    title: 'Goshala',
+    to: '/services/project-division',
   },
   {
-    image: publicAsset('/images/pic8.jpg'),
-    title: 'Dialysis Division',
-    line: 'Life-saving clinical support delivered at subsidized cost for those in need.',
+    key: 'images/banner14.jpg',
+    fallback: '/images/donation.jpg',
+    title: 'Miyawaki',
+    to: '/services/project-division',
+  },
+  {
+    key: 'images/banner15.jpg',
+    fallback: '/images/petrolbunk.jpg',
+    title: 'Organic Farm',
+    to: '/services/project-division',
+  },
+  {
+    key: 'images/banner11.jpg',
+    fallback: '/images/pic7.jpg',
+    title: 'School',
+    to: '/services/cdp-school',
+  },
+  {
+    key: 'images/banner8.jpg',
+    fallback: '/images/medicalcenterbanner.jpg',
+    title: 'Medical Centre',
+    to: '/services/medical-centre',
+  },
+  {
+    key: 'images/banner5.jpg',
+    fallback: '/images/pic4.jpg',
+    title: 'Diagnostic Centre',
+    to: '/services/diagnostic-centre',
+  },
+  {
+    key: 'images/banner7.jpg',
+    fallback: '/images/donateblood.jpg',
+    title: 'Blood Centre',
+    to: '/services/blood-bank',
+  },
+  {
+    key: 'images/banner9.jpg',
+    fallback: '/images/radiology.jpg',
+    title: 'Radiology Centre',
+    to: '/services/radiology',
+  },
+  {
+    key: 'images/pic8.jpg',
+    fallback: '/images/pic8.jpg',
+    title: 'Dialysis Centre',
     to: '/services/dialysis',
   },
   {
-    image: publicAsset('/images/pic5.jpg'),
-    title: 'Hygienic Canteen',
-    line: 'Nutritious meals since 2010 — roughly one-third of market price.',
+    key: 'images/pic5.jpg',
+    fallback: '/images/pic5.jpg',
+    title: 'Canteen',
     to: '/services/canteen',
+  },
+  {
+    key: 'images/banner10.jpg',
+    fallback: '/images/crematorium.jpg',
+    title: 'Crematorium',
+    to: '/services/crematorium',
+  },
+  {
+    key: 'images/banner6.jpg',
+    fallback: '/images/Opticare.jpg',
+    title: 'Opticare',
+    to: '/services/opticare',
+  },
+  {
+    key: 'images/pic2.jpg',
+    fallback: '/images/pic2.jpg',
+    title: 'Pharmacy',
+    to: '/services/pharmacy',
+  },
+  {
+    key: 'images/pic1.jpg',
+    fallback: '/images/pic1.jpg',
+    title: 'Petrol Bunk',
+    to: '/services/petrol-bunk',
   },
 ]
 
 const INTERVAL = 4500
 
 export default function BannerSlider() {
+  const { resolveImage } = useSiteImage()
   const [current, setCurrent] = useState(0)
   const [paused, setPaused] = useState(false)
   const [progressKey, setProgressKey] = useState(0)
@@ -90,9 +156,12 @@ export default function BannerSlider() {
       </button>
 
       <div id="bannerSlider">
-        {SLIDES.map((slide, i) => (
-          <div key={slide.title} className={`single-banner${i === current ? ' active' : ''}`}>
-            <div className="banner-bg" style={{ backgroundImage: `url('${slide.image}')` }} />
+        {SLIDES.map((slide, i) => {
+          const customUrl = resolveImage(slide.key)
+          const imageUrl = customUrl.includes('/images/banner') ? resolveImage(slide.fallback) : customUrl
+          return (
+            <div key={slide.key || slide.title} className={`single-banner${i === current ? ' active' : ''}`}>
+              <div className="banner-bg" style={{ backgroundImage: `url('${imageUrl}')` }} />
             <div className="banner-veil" aria-hidden="true" />
             <div className="container">
               <div className="banner-text">
@@ -108,26 +177,11 @@ export default function BannerSlider() {
                       </span>
                     </Link>
                   </li>
-                  {slide.video && (
-                    <li>
-                      <a
-                        href={slide.video}
-                        className="video-btn popup-video"
-                        target="_blank"
-                        rel="noreferrer"
-                        aria-label="Watch documentary"
-                      >
-                        <svg viewBox="0 0 24 24" fill="currentColor" width="14" height="14" aria-hidden="true">
-                          <polygon points="5 3 19 12 5 21 5 3" />
-                        </svg>
-                      </a>
-                    </li>
-                  )}
                 </ul>
               </div>
             </div>
           </div>
-        ))}
+        )})}
 
         <div className="banner-footer-ui">
           <ul className="banner-dots" role="tablist" aria-label="Banner slides">

@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 
 const STATS = [
-  { target: 28, suffix: '+', label: 'Years of Service' },
+  { target: 30, suffix: '+', label: 'Years of Service' },
   { target: 12, suffix: '', label: 'Active Service Wings' },
   { target: 0, suffix: '%', label: 'Donations Accepted' },
   { target: 25, suffix: 'K+', label: 'Daily Visitors' },

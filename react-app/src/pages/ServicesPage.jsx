@@ -1,13 +1,15 @@
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import { SERVICES, OFFICIAL_DIVISIONS } from '../data/services'
-import { publicAsset } from '../publicAsset'
+import { useSiteImage } from '../context/SiteImages'
 
 export default function ServicesPage() {
+  const { resolveImage } = useSiteImage()
+  const navigate = useNavigate()
   return (
     <>
       <section className="subpage-hero">
         <div className="subpage-hero-bg">
-          <img src={publicAsset('/images/medicalcenterbanner.jpg')} alt="" />
+          <img src={resolveImage('/images/medicalcenterbanner.jpg')} alt="" />
         </div>
         <div className="subpage-hero-blob" />
         <div className="container subpage-hero-content">
@@ -36,10 +38,22 @@ export default function ServicesPage() {
 
           <div className="services-grid">
             {SERVICES.map((s) => (
-              <div className="service-card" key={s.slug}>
+              <div
+                className="service-card"
+                key={s.slug}
+                role="link"
+                tabIndex={0}
+                style={{ cursor: 'pointer' }}
+                onClick={(e) => {
+                  if (!e.target.closest('a')) navigate(s.path)
+                }}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter') navigate(s.path)
+                }}
+              >
                 <div className="service-card-bar" />
                 <div className="card-img-wrap">
-                  <img src={s.image} alt={s.title} />
+                  <img src={resolveImage(s.image)} alt={s.title} />
                   <div className="card-img-overlay" />
                 </div>
                 <div className="card-body">
