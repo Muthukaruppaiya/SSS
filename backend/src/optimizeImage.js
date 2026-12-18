@@ -1,12 +1,33 @@
+import { execFile } from 'node:child_process'
 import fs from 'node:fs/promises'
 import path from 'node:path'
-import sharp from 'sharp'
+import { promisify } from 'node:util'
 
+const execFileAsync = promisify(execFile)
 const MAX_DIMENSION = 1920
 
+const PY_OPTIMIZE = `
+import sys
+from PIL import Image, ImageOps
+
+src, dst, ext, max_dim = sys.argv[1], sys.argv[2], sys.argv[3], int(sys.argv[4])
+with Image.open(src) as im:
+    im = ImageOps.exif_transpose(im)
+    if im.width > max_dim or im.height > max_dim:
+        im.thumbnail((max_dim, max_dim), Image.Resampling.LANCZOS)
+    if ext == '.png':
+        im.save(dst, format='PNG', optimize=True)
+    elif ext == '.webp':
+        im.save(dst, format='WEBP', quality=82, method=4)
+    else:
+        if im.mode not in ('RGB', 'L'):
+            im = im.convert('RGB')
+        im.save(dst, format='JPEG', quality=82, optimize=True, progressive=True)
+`
+
 /**
- * Resize and compress uploaded raster images in-place so pages load quickly.
- * Keeps SVGs, animated GIFs, and tiny files untouched, and only overwrites if smaller.
+ * Resize and compress uploaded raster images in-place via Python Pillow when available.
+ * Keeps SVGs, GIFs, and tiny files untouched, and gracefully skips if Python/Pillow is unavailable.
  */
 export async function optimizeUploadedImage(filePath, mimetype = '') {
   const ext = path.extname(filePath).toLowerCase()
@@ -19,23 +40,16 @@ export async function optimizeUploadedImage(filePath, mimetype = '') {
     return { skipped: true }
   }
 
-  const tempPath = `${filePath}.opt`
+  const targetExt = ext === '.png' || mimetype === 'image/png'
+    ? '.png'
+    : ext === '.webp' || mimetype === 'image/webp'
+      ? '.webp'
+      : '.jpg'
+  const tempPath = `${filePath}.opt${targetExt}`
+
+  const pyBin = process.platform === 'win32' ? 'python' : 'python3'
   try {
-    const base = sharp(filePath, { failOn: 'none' }).rotate().resize({
-      width: MAX_DIMENSION,
-      height: MAX_DIMENSION,
-      fit: 'inside',
-      withoutEnlargement: true,
-    })
-
-    if (ext === '.png' || mimetype === 'image/png') {
-      await base.png({ compressionLevel: 9, palette: true, quality: 85 }).toFile(tempPath)
-    } else if (ext === '.webp' || mimetype === 'image/webp') {
-      await base.webp({ quality: 82 }).toFile(tempPath)
-    } else {
-      await base.jpeg({ quality: 82, mozjpeg: true, progressive: true }).toFile(tempPath)
-    }
-
+    await execFileAsync(pyBin, ['-c', PY_OPTIMIZE, filePath, tempPath, targetExt, String(MAX_DIMENSION)], { timeout: 30000 })
     const optStat = await fs.stat(tempPath)
     if (optStat.size > 0 && optStat.size < stat.size) {
       await fs.rename(tempPath, filePath)
