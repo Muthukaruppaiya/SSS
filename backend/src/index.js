@@ -1,6 +1,7 @@
 import './loadEnv.js'
 import express from 'express'
 import cors from 'cors'
+import { existsSync } from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { initDb } from './db.js'
@@ -15,7 +16,9 @@ import applicationRoutes from './routes/applications.js'
 const app = express()
 const port = process.env.PORT ?? 4000
 const rootDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
-const frontendDist = path.join(rootDir, 'react-app', 'dist')
+const localFrontendDist = path.join(rootDir, 'react-app', 'dist')
+const siblingFrontendDist = path.resolve(rootDir, '..', 'react-app', 'dist')
+const frontendDist = existsSync(localFrontendDist) ? localFrontendDist : siblingFrontendDist
 
 const allowedOrigins = String(process.env.CORS_ORIGIN || 'http://localhost:5173')
   .split(',')
