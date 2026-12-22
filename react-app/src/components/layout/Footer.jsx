@@ -51,7 +51,7 @@ export default function Footer() {
             <h4>Our Wings</h4>
             <ul>
               <li><Link to="/services/medical-centre">Medical Centre</Link></li>
-              <li><Link to="/services/project-division">Project Division</Link></li>
+              <li><Link to="/services/project-division">Project</Link></li>
               <li><Link to="/about/journey">Our Journey</Link></li>
               <li>
                 <a href="https://www.shanthisocialservices.org/profile.html" target="_blank" rel="noreferrer">

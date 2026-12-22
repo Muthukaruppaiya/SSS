@@ -2,7 +2,7 @@ export const OFFICIAL_DIVISIONS = [
   {
     slug: 'project-division',
     path: '/services/project-division',
-    title: 'Project Division',
+    title: 'Project',
     desc: 'Advancing community development through education, community welfare, organic farming, afforestation and dairy farming.',
   },
   {
@@ -32,13 +32,13 @@ export const OFFICIAL_DIVISIONS = [
   {
     slug: 'radiology',
     path: '/services/radiology',
-    title: 'Radiology Services',
+    title: 'Radiology',
     desc: 'Advanced imaging at affordable costs, including 1.5T and 3T MRI, 16-slice CT, 4D ultrasound, digital mammography and DEXA.',
   },
   {
     slug: 'dialysis',
     path: '/services/dialysis',
-    title: 'Dialysis Services',
+    title: 'Dialysis',
     desc: 'Advanced haemodialysis at subsidised rates on Fresenius 4008S machines with ICU support and dietitian guidance.',
   },
   {
@@ -50,7 +50,7 @@ export const OFFICIAL_DIVISIONS = [
   {
     slug: 'opticare',
     path: '/services/opticare',
-    title: 'Opticare Division',
+    title: 'Opticare',
     desc: 'Comprehensive eye care from eye examination and optical showrooms to a digital freeform lens laboratory.',
   },
   {
@@ -84,7 +84,7 @@ export const SERVICES = [
   },
   {
     slug: 'radiology',
-    title: 'Radiology Services',
+    title: 'Radiology',
     path: '/services/radiology',
     tag: 'MRI · CT · 4D Ultrasound · DEXA',
     image: '/images/radiology.jpg',
@@ -92,7 +92,7 @@ export const SERVICES = [
   },
   {
     slug: 'dialysis',
-    title: 'Dialysis Services',
+    title: 'Dialysis',
     path: '/services/dialysis',
     tag: 'Advanced Haemodialysis',
     image: '/images/dialysis.jpg',
@@ -148,7 +148,7 @@ export const SERVICES = [
   },
   {
     slug: 'opticare',
-    title: 'Opticare Division',
+    title: 'Opticare',
     path: '/services/opticare',
     tag: 'Comprehensive Eye Care',
     image: '/images/Opticare.jpg',
@@ -164,7 +164,7 @@ export const SERVICES = [
   },
   {
     slug: 'project-division',
-    title: 'Project Division',
+    title: 'Project',
     path: '/services/project-division',
     tag: 'Education · Welfare · Sustainability',
     image: '/images/project.jpg',

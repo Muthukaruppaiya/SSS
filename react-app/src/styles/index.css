@@ -10339,3 +10339,42 @@ textarea {
 .motto-text {
   text-align: left;
 }
+
+/* ── NABL Certificate Card (under Our Commitment on Diagnostic Centre) ── */
+.nabl-cert-card {
+  display: block;
+  margin-top: 1.25rem;
+  border-radius: var(--r-xl);
+  overflow: hidden !important;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.nabl-cert-img-card {
+  padding: 0 !important;
+  border: 1px solid rgba(30, 58, 138, 0.14) !important;
+  background: #ffffff !important;
+}
+
+.nabl-cert-img-card img {
+  display: block;
+  width: 100%;
+  height: auto;
+  transition: transform 0.25s ease;
+}
+
+.nabl-cert-img-card:hover img {
+  transform: scale(1.02);
+}
+
+.nabl-inline-link {
+  display: inline-block;
+  margin-top: 0.65rem;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+.nabl-inline-link:hover {
+  text-decoration: underline;
+}

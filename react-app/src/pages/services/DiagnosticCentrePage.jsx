@@ -85,6 +85,7 @@ const HTML = `<section class="subpage-hero">
             <div class="sidebar-card-body">
               <h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg> NABL Accredited</h4>
               <p>Accredited by NABL since 2011. Tests cost 50–60% less than elsewhere. SMS alert when reports are ready.</p>
+              <a href="/download/NABL.pdf" target="_blank" rel="noopener noreferrer" class="nabl-inline-link">View Certificate (PDF) ↗</a>
             </div>
           </div>
           <div class="sidebar-card primary-card">
@@ -102,6 +103,10 @@ const HTML = `<section class="subpage-hero">
       </div>
     </section>`
 
+const NABL_CARD = `<a class="sidebar-card nabl-cert-card nabl-cert-img-card" href="/download/NABL.pdf" target="_blank" rel="noopener noreferrer" aria-label="NABL Certificate PDF">
+  <img src="/images/nabl-certificate-btn.jpg" alt="NABL Certificate" />
+</a>`
+
 export default function DiagnosticCentrePage() {
-  return <HtmlContent html={HTML} section="Services: Diagnostic Centre" />
+  return <HtmlContent html={HTML} section="Services: Diagnostic Centre" leftRailExtra={NABL_CARD} />
 }

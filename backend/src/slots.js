@@ -119,6 +119,8 @@ export const IMAGE_SLOTS = [
   { key: 'images/petrol-awards/2021-22.jpg', label: 'Award — 2021-22 India No. 1 in MS Offtake', section: 'Petrol Bunk Awards' },
   { key: 'images/petrol-awards/2022-23.jpg', label: 'Award — 2022-23 India No. 1 MS & XP95', section: 'Petrol Bunk Awards' },
   { key: 'images/petrol-awards/2023-24.jpg', label: "Award — 2023-24 5× India No. 1 & Chairman's Panel", section: 'Petrol Bunk Awards' },
+  { key: 'images/petrol-awards/2024-25.jpg', label: 'Award — 2024-25 QLOC India #1 & Overall Best RO', section: 'Petrol Bunk Awards' },
+  { key: 'images/petrol-awards/2025-26.jpg', label: 'Award — 2025-26 Highest Selling RO Champion', section: 'Petrol Bunk Awards' },
 ]
 
 

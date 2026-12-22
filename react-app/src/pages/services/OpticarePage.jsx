@@ -6,7 +6,7 @@ const HTML = `<section class="subpage-hero">
       <div class="container subpage-hero-content">
         <div class="subpage-breadcrumb"><a href="/">Home</a><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg><a href="/#services">Services</a><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg><span>Opticare</span></div>
         <span class="subpage-badge">Comprehensive Eye Care · Affordable Spectacles</span>
-        <h1 class="subpage-title">SSS Opticare Division</h1>
+        <h1 class="subpage-title">SSS Opticare</h1>
       </div>
     </section>
     <section class="subpage-section">
@@ -50,6 +50,7 @@ const HTML = `<section class="subpage-hero">
                 <tbody>
                   <tr><td><strong>Singanallur</strong></td><td>SF NO: 128/2 (2249), Trichy Road, Coimbatore – 641005</td><td>9:30 AM – 8:00 PM</td><td>9:00 AM – 8:15 PM</td><td>84899 33136 / 33137</td></tr>
                   <tr><td><strong>Saibaba Colony</strong></td><td>No: 115, NSR Road, Saibaba Colony, Coimbatore – 641011</td><td>9:30 AM – 8:00 PM</td><td>9:30 AM – 8:15 PM</td><td>84899 11400 / 11401</td></tr>
+                  <tr><td><strong>Kuniamuthur</strong></td><td>No: 608/1B, Palakad Main Road, Bus Stop, Coimbatore – 641008</td><td>10:00 AM – 9:00 PM</td><td>10:00 AM – 9:00 PM</td><td>84899 33192</td></tr>
                 </tbody>
               </table>
             </div>
@@ -101,6 +102,7 @@ const HTML = `<section class="subpage-hero">
               <div class="info-list">
                 <div class="info-list-item"><div class="info-list-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.19 15.9a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.11 5h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.09 12.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 21 19.92z"/></svg></div><div><strong>Singanallur Showroom</strong>+91 84899 33136 / 33137</div></div>
                 <div class="info-list-item"><div class="info-list-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.19 15.9a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.11 5h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.09 12.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 21 19.92z"/></svg></div><div><strong>Saibaba Colony</strong>+91 84899 11400 / 11401</div></div>
+                <div class="info-list-item"><div class="info-list-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.19 15.9a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.11 5h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.09 12.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 21 19.92z"/></svg></div><div><strong>Kuniamuthur</strong>+91 84899 33192</div></div>
                 <div class="info-list-item"><div class="info-list-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.19 15.9a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.11 5h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.09 12.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 21 19.92z"/></svg></div><div><strong>Landline</strong>+91 422 2205500</div></div>
                 <div class="info-list-item"><div class="info-list-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div><div><strong>Email</strong>opticare@shanthisocialservices.org</div></div>
               </div>

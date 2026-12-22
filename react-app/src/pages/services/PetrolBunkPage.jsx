@@ -109,7 +109,7 @@ export default function PetrolBunkPage() {
                 <div className="info-box-body">
                   <h4>Payments</h4>
                   <p>
-                    GPRS card machines are available at every counter, along with <strong>XTRAREWARDS</strong>,{' '}
+                    GPRS card machines are available at every counter, along with <strong>XTRAREWARDS</strong> and {' '}
                     <strong>XTRAPOWER</strong>.
                   </p>
                 </div>
@@ -298,54 +298,54 @@ export default function PetrolBunkPage() {
 
       {currentLightboxItem
         ? createPortal(
-            <div className="svc-lightbox" onClick={() => setLightbox(null)} role="dialog" aria-modal="true">
-              <button type="button" className="svc-lightbox-close" onClick={() => setLightbox(null)} aria-label="Close">
-                ×
+          <div className="svc-lightbox" onClick={() => setLightbox(null)} role="dialog" aria-modal="true">
+            <button type="button" className="svc-lightbox-close" onClick={() => setLightbox(null)} aria-label="Close">
+              ×
+            </button>
+            {lightbox.items.length > 1 ? (
+              <button
+                type="button"
+                className="svc-lightbox-nav prev"
+                onClick={(e) => {
+                  e.stopPropagation()
+                  setLightbox((prev) =>
+                    prev ? { ...prev, index: (prev.index - 1 + prev.items.length) % prev.items.length } : null,
+                  )
+                }}
+                aria-label="Previous photo"
+              >
+                ‹
               </button>
-              {lightbox.items.length > 1 ? (
-                <button
-                  type="button"
-                  className="svc-lightbox-nav prev"
-                  onClick={(e) => {
-                    e.stopPropagation()
-                    setLightbox((prev) =>
-                      prev ? { ...prev, index: (prev.index - 1 + prev.items.length) % prev.items.length } : null,
-                    )
-                  }}
-                  aria-label="Previous photo"
-                >
-                  ‹
-                </button>
-              ) : null}
-              <figure className="svc-lightbox-figure" onClick={(e) => e.stopPropagation()}>
-                <img src={currentLightboxItem.src} alt={currentLightboxItem.alt} />
-                <figcaption>
-                  {currentLightboxItem.alt}
-                  {lightbox.items.length > 1 ? (
-                    <span>
-                      {lightbox.index + 1} / {lightbox.items.length}
-                    </span>
-                  ) : null}
-                </figcaption>
-              </figure>
-              {lightbox.items.length > 1 ? (
-                <button
-                  type="button"
-                  className="svc-lightbox-nav next"
-                  onClick={(e) => {
-                    e.stopPropagation()
-                    setLightbox((prev) =>
-                      prev ? { ...prev, index: (prev.index + 1) % prev.items.length } : null,
-                    )
-                  }}
-                  aria-label="Next photo"
-                >
-                  ›
-                </button>
-              ) : null}
-            </div>,
-            document.body,
-          )
+            ) : null}
+            <figure className="svc-lightbox-figure" onClick={(e) => e.stopPropagation()}>
+              <img src={currentLightboxItem.src} alt={currentLightboxItem.alt} />
+              <figcaption>
+                {currentLightboxItem.alt}
+                {lightbox.items.length > 1 ? (
+                  <span>
+                    {lightbox.index + 1} / {lightbox.items.length}
+                  </span>
+                ) : null}
+              </figcaption>
+            </figure>
+            {lightbox.items.length > 1 ? (
+              <button
+                type="button"
+                className="svc-lightbox-nav next"
+                onClick={(e) => {
+                  e.stopPropagation()
+                  setLightbox((prev) =>
+                    prev ? { ...prev, index: (prev.index + 1) % prev.items.length } : null,
+                  )
+                }}
+                aria-label="Next photo"
+              >
+                ›
+              </button>
+            ) : null}
+          </div>,
+          document.body,
+        )
         : null}
     </>
   )

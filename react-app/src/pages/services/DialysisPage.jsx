@@ -4,9 +4,9 @@ const HTML = `<section class="subpage-hero">
       <div class="subpage-hero-bg"><img src="/images/pic8.jpg" alt=""></div>
       <div class="subpage-hero-blob"></div>
       <div class="container subpage-hero-content">
-        <div class="subpage-breadcrumb"><a href="/">Home</a><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg><a href="/#services">Services</a><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg><span>Dialysis Services</span></div>
+        <div class="subpage-breadcrumb"><a href="/">Home</a><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg><a href="/#services">Services</a><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg><span>Dialysis</span></div>
         <span class="subpage-badge">Advanced Haemodialysis · Subsidised Rates</span>
-        <h1 class="subpage-title">SSS Dialysis Services</h1>
+        <h1 class="subpage-title">SSS Dialysis</h1>
       </div>
     </section>
     <section class="subpage-section">

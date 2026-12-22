@@ -222,6 +222,33 @@ export const PETROL_AWARDS = [
       "Highest Lubricant Oil Changes & Chairman's Panel Member",
     ],
   },
+  {
+    year: '2024-25',
+    color: '#0284c7',
+    category: 'national',
+    title: 'QLOC India #1 & Overall Best RO',
+    badge: 'All-India QLOC Leader',
+    icon: 'oil',
+    imageKey: 'images/petrol-awards/2024-25.jpg',
+    fallback: '/images/pic1.jpg',
+    bullets: [
+      'Excellent performance in QLOC All India Highest Oil change in a Day',
+      'Overall Highest Selling RO (MS, HSD, XP, XG, Lube, QLOC)',
+    ],
+  },
+  {
+    year: '2025-26',
+    color: '#ea580c',
+    category: 'national',
+    title: 'Highest Selling RO Champion',
+    badge: 'Multi-Product Leader',
+    icon: 'trophy',
+    imageKey: 'images/petrol-awards/2025-26.jpg',
+    fallback: '/images/petrolbunk.jpg',
+    bullets: [
+      'Highest Selling RO (MS, HSD & Lube)',
+    ],
+  },
 ]
 
 export const PETROL_AWARD_IMAGE_FALLBACKS = Object.fromEntries(

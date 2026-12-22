@@ -8,7 +8,7 @@ import ServiceGallery from './ServiceGallery'
 /**
  * Renders migrated HTML content and upgrades internal links + forms for SPA use.
  */
-export default function HtmlContent({ html, section: customSection, portalSlots = {} }) {
+export default function HtmlContent({ html, section: customSection, portalSlots = {}, leftRailExtra = '' }) {
   const ref = useRef(null)
   const navigate = useNavigate()
   const { showToast } = useToast()
@@ -35,6 +35,31 @@ export default function HtmlContent({ html, section: customSection, portalSlots 
 
   const extraGalleries = (section && galleries[section]) || []
 
+  const fallbackGallery = []
+  if (!extraGalleries.length) {
+    const simgRegex = /<div\s+class=(["'])simg-item\1[^>]*>\s*<img\s+([^>]*)>/gi
+    let match
+    while ((match = simgRegex.exec(html)) !== null) {
+      const attrs = match[2] || ''
+      const srcMatch = attrs.match(/\bsrc=(["'])([^"']+)\1/i)
+      const altMatch = attrs.match(/\balt=(["'])([^"']*)\1/i)
+      if (!srcMatch) continue
+      const rawSrc = srcMatch[2]
+      const rawAlt = altMatch ? altMatch[2] : ''
+      const resolvedUrl = resolveImage(rawSrc)
+      if (resolvedUrl && !resolvedUrl.startsWith('data:image/gif')) {
+        fallbackGallery.push({
+          id: `fallback-${fallbackGallery.length}-${rawSrc}`,
+          url: resolvedUrl,
+          title: rawAlt || section || 'Service photo',
+          originalName: rawAlt || rawSrc.split('/').pop(),
+        })
+      }
+    }
+  }
+
+  const galleryItems = extraGalleries.length ? extraGalleries : fallbackGallery
+
   let resolvedHtml = html
     .replace(/(\bsrc)=(["'])(\/images\/[^"']+)\2/g, (_, attr, quote, path) => {
       const resolved = resolveImage(path)
@@ -42,7 +67,7 @@ export default function HtmlContent({ html, section: customSection, portalSlots 
     })
     .replace(/(\bhref)=(["'])\/download\//g, `$1=$2${import.meta.env.BASE_URL}download/`)
 
-  if (extraGalleries.length) {
+  if (galleryItems.length) {
     resolvedHtml = resolvedHtml.replace(
       /class=(["'])service-imgs-grid\1/g,
       'class="service-imgs-grid is-replaced"',
@@ -54,6 +79,12 @@ export default function HtmlContent({ html, section: customSection, portalSlots 
   )
   if (commitmentMatch) {
     const commitmentBody = commitmentMatch[2].trim()
+    const resolvedExtra = (leftRailExtra || '')
+      .replace(/(\bsrc)=(["'])(\/images\/[^"']+)\2/g, (_, attr, quote, path) => {
+        const resolved = resolveImage(path)
+        return `${attr}=${quote}${resolved}${quote} decoding="async"`
+      })
+      .replace(/(\bhref)=(["'])\/download\//g, `$1=$2${import.meta.env.BASE_URL}download/`)
     const leftRailHtml = `<aside class="subpage-left-rail" aria-label="Our Commitment">
       <div class="sidebar-card commitment-card">
         <div class="sidebar-card-body">
@@ -68,6 +99,7 @@ export default function HtmlContent({ html, section: customSection, portalSlots 
           ${commitmentBody}
         </div>
       </div>
+      ${resolvedExtra}
     </aside>`
     resolvedHtml = resolvedHtml
       .replace(commitmentMatch[0], '')
@@ -124,7 +156,13 @@ export default function HtmlContent({ html, section: customSection, portalSlots 
       if (!a) return
       const href = a.getAttribute('href')
       if (!href) return
-      if (href.startsWith('http') || href.startsWith('mailto:') || href.startsWith('tel:') || href.startsWith('/download')) {
+      if (
+        href.startsWith('http') ||
+        href.startsWith('mailto:') ||
+        href.startsWith('tel:') ||
+        href.startsWith('/download') ||
+        href.toLowerCase().endsWith('.pdf')
+      ) {
         return
       }
       if (href.startsWith('/') || href.startsWith('#')) {
@@ -231,7 +269,7 @@ export default function HtmlContent({ html, section: customSection, portalSlots 
       {Object.entries(portalSlots).map(([id, node]) =>
         portalTargets[id] ? createPortal(node, portalTargets[id], id) : null,
       )}
-      <ServiceGallery items={extraGalleries} />
+      <ServiceGallery items={galleryItems} />
       {currentLightboxItem
         ? createPortal(
             <div className="svc-lightbox" onClick={() => setLightbox(null)} role="dialog" aria-modal="true">

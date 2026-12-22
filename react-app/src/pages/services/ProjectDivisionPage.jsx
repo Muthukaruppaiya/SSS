@@ -4,9 +4,9 @@ const HTML = `<section class="subpage-hero">
       <div class="subpage-hero-bg"><img src="/images/project.jpg" alt="Project Division"></div>
       <div class="subpage-hero-blob"></div>
       <div class="container subpage-hero-content">
-        <div class="subpage-breadcrumb"><a href="/">Home</a><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg><a href="/#services">Services</a><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg><span>Project Division</span></div>
+        <div class="subpage-breadcrumb"><a href="/">Home</a><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg><a href="/#services">Services</a><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg><span>Project</span></div>
         <span class="subpage-badge">Education · Community Welfare · Sustainability</span>
-        <h1 class="subpage-title">SSS Project Division</h1>
+        <h1 class="subpage-title">SSS Project</h1>
       </div>
     </section>
     <section class="subpage-section">

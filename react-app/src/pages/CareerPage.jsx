@@ -65,12 +65,23 @@ export default function CareerPage() {
     setFormData((prev) => ({ ...prev, [name]: value }))
   }
 
+  const scrollToSection = (id, focusId) => {
+    const el = document.getElementById(id)
+    if (el) {
+      const top = Math.max(0, el.getBoundingClientRect().top + window.scrollY - 104)
+      window.scrollTo({ top, behavior: 'smooth' })
+    }
+    if (focusId) {
+      setTimeout(() => {
+        document.getElementById(focusId)?.focus({ preventScroll: true })
+      }, 450)
+    }
+  }
+
   // Pre-fill position & scroll to form
   const handleApplyClick = (jobTitle) => {
     setFormData((prev) => ({ ...prev, appliedfor: jobTitle }))
-    if (formRef.current) {
-      formRef.current.scrollIntoView({ behavior: 'smooth', block: 'start' })
-    }
+    scrollToSection('apply-form', 'fname')
   }
 
   const handleSubmit = async (e) => {
@@ -150,12 +161,16 @@ export default function CareerPage() {
           </p>
 
           <div className="career-hero-ctas" style={{ marginBottom: 0 }}>
-            <a href="#openings" className="btn btn-primary">
+            <button type="button" className="btn btn-primary" onClick={() => scrollToSection('openings')}>
               View Job Openings
-            </a>
-            <a href="#apply-form" className="btn btn-ghost light-ghost">
+            </button>
+            <button
+              type="button"
+              className="btn btn-ghost light-ghost"
+              onClick={() => scrollToSection('apply-form', 'appliedfor')}
+            >
               Apply Online
-            </a>
+            </button>
           </div>
         </div>
       </section>
@@ -168,9 +183,13 @@ export default function CareerPage() {
               <span className="subpage-badge">Career Opportunities</span>
               <h2>Current Open Positions</h2>
             </div>
-            <a href="#apply-form" className="btn btn-ghost download-pdf-btn">
+            <button
+              type="button"
+              className="btn btn-ghost download-pdf-btn"
+              onClick={() => scrollToSection('apply-form', 'appliedfor')}
+            >
               Apply Online
-            </a>
+            </button>
           </div>
 
           {/* Filter Tabs & Search */}
@@ -578,9 +597,14 @@ export default function CareerPage() {
                     </ul>
                   </>
                 )}
-                <a href="#openings" className="btn btn-primary btn-full" style={{ marginTop: '1rem' }}>
+                <button
+                  type="button"
+                  className="btn btn-primary btn-full"
+                  style={{ marginTop: '1rem' }}
+                  onClick={() => scrollToSection('openings')}
+                >
                   View all openings
-                </a>
+                </button>
               </div>
             </div>
 

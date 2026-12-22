@@ -3,9 +3,9 @@ import { createPortal } from 'react-dom'
 import { PETROL_AWARDS } from '../../data/petrolAwards'
 
 const STATS = [
-  { value: '19 Years', label: '2005–06 to 2023–24' },
+  { value: '21 Years', label: '2005–06 to 2025–26' },
   { value: String(PETROL_AWARDS.length), label: 'Annual Milestones' },
-  { value: 'Rank #1', label: 'All-India MS Offtake' },
+  { value: 'Rank #1', label: 'All-India MS & QLOC' },
   { value: 'RO-1 & RO-2', label: 'Honoured Outlets' },
 ]
 
@@ -247,7 +247,7 @@ export default function PetrolAwardsTimeline({ resolveImage }) {
           <p className="sjr-strap">
             <span>Divisional</span>
             <span>State &amp; National Honours</span>
-            <span className="sjr-years">2005–06 – 2023–24</span>
+            <span className="sjr-years">2005–06 – 2025–26</span>
           </p>
           <p className="sjr-script is-top">A Journey of Excellence Recognised by Indian Oil Corporation Limited</p>
         </header>

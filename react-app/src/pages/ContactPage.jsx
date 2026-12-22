@@ -36,7 +36,7 @@ const WhatsAppIcon = ({ className = '', style }) => (
 )
 
 const DIVISION_ICONS = {
-  'Project Division': (
+  Project: (
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
       <path d="M11 14h2a2 2 0 1 0 0-4h-3c-.6 0-1.1.2-1.4.6L3 16" />
       <path d="m7 20 1.6-1.4c.3-.4.8-.6 1.4-.6h4c1.1 0 2.1-.4 2.8-1.2l4.6-4.4a2 2 0 0 0-2.75-2.91l-4.2 3.9" />
@@ -85,7 +85,7 @@ const DIVISION_ICONS = {
       <path d="M12 22a7 7 0 0 0 7-7c0-4.3-7-13-7-13S5 10.7 5 15a7 7 0 0 0 7 7z" />
     </svg>
   ),
-  'Radiology Services': (
+  Radiology: (
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
       <circle cx="12" cy="12" r="10" />
       <path d="M12 12 7.5 4.2M12 12l8 2M12 12l-3.5 8" />
@@ -106,12 +106,12 @@ const DIVISION_ICONS = {
       <path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z" />
     </svg>
   ),
-  'Dialysis Services': (
+  Dialysis: (
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
       <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
     </svg>
   ),
-  'Opticare Division': (
+  Opticare: (
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
       <path d="M2.06 12.35a1 1 0 0 1 0-.7 10.75 10.75 0 0 1 19.88 0 1 1 0 0 1 0 .7 10.75 10.75 0 0 1-19.88 0" />
       <circle cx="12" cy="12" r="3" />
@@ -153,7 +153,7 @@ function parseNumbers(rawVal) {
 
 const divisions = [
   {
-    name: 'Project Division',
+    name: 'Project',
     rows: [
       ['Landline', '+91 422 2205500'],
       ['Mobile', '+91 8489933108'],
@@ -211,7 +211,7 @@ const divisions = [
     ],
   },
   {
-    name: 'Radiology Services',
+    name: 'Radiology',
     rows: [
       ['Landline', '+91 422 2205500'],
       ['Mobile', '+91 8489933125 / 8489933130'],
@@ -234,18 +234,19 @@ const divisions = [
     ],
   },
   {
-    name: 'Dialysis Services',
+    name: 'Dialysis',
     rows: [
       ['Landline', '+91 422 2205500'],
       ['Mobile', '+91 8489933135'],
     ],
   },
   {
-    name: 'Opticare Division',
+    name: 'Opticare',
     rows: [
       ['SNR Landline', '+91 422 2205500'],
       ['SNR Mobile', '+91 8489933136 / 8489933137'],
       ['SBC Mobile', '+91 8489911400 / 8489911401'],
+      ['Kuniamuthur Mobile', '+91 8489933192'],
       ['Mail ID', 'opticare@shanthisocialservices.org'],
     ],
   },
@@ -270,7 +271,7 @@ const MAP_EMBED =
 const MAP_LINK = 'https://www.google.com/maps/search/?api=1&query=11.003522,77.039272'
 
 const DIVISION_THEMES = {
-  'Project Division': {
+  Project: {
     badgeText: 'Infrastructure & Projects',
     gradient: 'linear-gradient(135deg, #475569 0%, #334155 100%)',
     accent: '#475569',
@@ -306,7 +307,7 @@ const DIVISION_THEMES = {
     accent: '#ef4444',
     lightBg: 'rgba(239, 68, 68, 0.08)',
   },
-  'Radiology Services': {
+  Radiology: {
     badgeText: 'CT / X-Ray / Ultrasound',
     gradient: 'linear-gradient(135deg, #8b5cf6 0%, #6d28d9 100%)',
     accent: '#8b5cf6',
@@ -324,13 +325,13 @@ const DIVISION_THEMES = {
     accent: '#f43f5e',
     lightBg: 'rgba(244, 63, 94, 0.08)',
   },
-  'Dialysis Services': {
+  Dialysis: {
     badgeText: 'Subsidized Dialysis Care',
     gradient: 'linear-gradient(135deg, #14b8a6 0%, #0d9488 100%)',
     accent: '#14b8a6',
     lightBg: 'rgba(20, 184, 166, 0.08)',
   },
-  'Opticare Division': {
+  Opticare: {
     badgeText: 'Optical & Eye Testing',
     gradient: 'linear-gradient(135deg, #6366f1 0%, #4338ca 100%)',
     accent: '#6366f1',
@@ -350,10 +351,10 @@ export default function ContactPage() {
   const categories = ['All', 'Medical & Healthcare', 'Diagnostics & Radiology', 'Community Services']
 
   const getCategoryForDivision = (name) => {
-    if (['Pharmacy', 'Medical Centre', 'Blood Bank', 'Dialysis Services', 'Opticare Division'].includes(name)) {
+    if (['Pharmacy', 'Medical Centre', 'Blood Bank', 'Dialysis', 'Opticare'].includes(name)) {
       return 'Medical & Healthcare'
     }
-    if (['Diagnostic Centre', 'Radiology Services'].includes(name)) {
+    if (['Diagnostic Centre', 'Radiology'].includes(name)) {
       return 'Diagnostics & Radiology'
     }
     return 'Community Services'

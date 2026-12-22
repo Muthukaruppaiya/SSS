@@ -6,7 +6,7 @@ const HTML = `<section class="subpage-hero">
       <div class="container subpage-hero-content">
         <div class="subpage-breadcrumb"><a href="/">Home</a><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg><a href="/#services">Services</a><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg><span>Radiology</span></div>
         <span class="subpage-badge">1.5T &amp; 3T MRI · 16-Slice CT · 4D Ultrasound</span>
-        <h1 class="subpage-title">SSS Radiology Services</h1>
+        <h1 class="subpage-title">SSS Radiology</h1>
       </div>
     </section>
     <section class="subpage-section">
