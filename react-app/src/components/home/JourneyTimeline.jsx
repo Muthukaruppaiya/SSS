@@ -8,8 +8,7 @@ import { JOURNEY_INTRO, JOURNEY_PHASES, JOURNEY_PILLARS } from '../../data/journ
 const STOPS = JOURNEY_PHASES.flatMap((phase) => phase.items.map((item) => ({ ...item, phase })))
 
 const STATS = [
-  { value: '30', label: 'Years of Service' },
-  { value: String(JOURNEY_PHASES.length), label: 'Phases of Growth' },
+  { value: '30+', label: 'Years of Service' },
   { value: String(STOPS.length), label: 'Milestones' },
   { value: '25,000+', label: 'People Served Daily' },
 ]

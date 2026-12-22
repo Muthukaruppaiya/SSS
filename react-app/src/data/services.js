@@ -21,7 +21,7 @@ export const OFFICIAL_DIVISIONS = [
     slug: 'pharmacy',
     path: '/services/pharmacy',
     title: 'Pharmacy',
-    desc: 'A 24×7 allopathy pharmacy at 20% off MRP, plus a Janaushadhi Kendra and an Ayurveda pharmacy at 10% off.',
+    desc: 'A 24×7 allopathy pharmacy at 20% off MRP, plus a Janaushadhi Kendra at 5% off and an Ayurveda pharmacy at 10% off.',
   },
   {
     slug: 'diagnostic-centre',
@@ -80,7 +80,7 @@ export const SERVICES = [
     path: '/services/pharmacy',
     tag: '24×7 · 20% Off MRP',
     image: '/images/imagepharmacy.jpg',
-    desc: 'A 24×7 allopathy pharmacy at 20% off MRP, plus a Janaushadhi Kendra and an Ayurveda pharmacy at 10% off.',
+    desc: 'A 24×7 allopathy pharmacy at 20% off MRP, plus a Janaushadhi Kendra at 5% off and an Ayurveda pharmacy at 10% off.',
   },
   {
     slug: 'radiology',

@@ -101,6 +101,24 @@ export const IMAGE_SLOTS = [
   { key: 'images/journey/petrol-bunk-kangeyampalayam.jpg', label: 'Journal — Petrol Bunk Kangeyampalayam (2020)', section: 'Journal' },
   { key: 'images/journey/kuniamuthur-snacks.jpg', label: 'Journal — Kuniamuthur Snacks (2021)', section: 'Journal' },
   { key: 'images/journey/kuniamuthur-optical.jpg', label: 'Journal — Kuniamuthur Optical (2026)', section: 'Journal' },
+
+  // Petrol Bunk IOCL Awards & Achievements timeline photos
+  { key: 'images/petrol-awards/2005-06.jpg', label: 'Award — 2005-06 Early Sales Leadership', section: 'Petrol Bunk Awards' },
+  { key: 'images/petrol-awards/2006-07.jpg', label: 'Award — 2006-07 Coimbatore Division Topper', section: 'Petrol Bunk Awards' },
+  { key: 'images/petrol-awards/2007-08.jpg', label: 'Award — 2007-08 Automated Retail Outlet', section: 'Petrol Bunk Awards' },
+  { key: 'images/petrol-awards/2008-09.jpg', label: 'Award — 2008-09 Tamil Nadu #1 in MS Sales', section: 'Petrol Bunk Awards' },
+  { key: 'images/petrol-awards/2009-10.jpg', label: 'Award — 2009-10 District Diesel Leader', section: 'Petrol Bunk Awards' },
+  { key: 'images/petrol-awards/2010-11.jpg', label: 'Award — 2010-11 Gold Circle Inductee', section: 'Petrol Bunk Awards' },
+  { key: 'images/petrol-awards/2011-12.jpg', label: 'Award — 2011-12 Gold Circle & Dubai Honour', section: 'Petrol Bunk Awards' },
+  { key: 'images/petrol-awards/2012-13.jpg', label: "Award — 2012-13 Chairman's Club Member", section: 'Petrol Bunk Awards' },
+  { key: 'images/petrol-awards/2014-15.jpg', label: 'Award — 2014-15 Best All-Rounder (Hong Kong)', section: 'Petrol Bunk Awards' },
+  { key: 'images/petrol-awards/2016-17.jpg', label: 'Award — 2016-17 Overall Best Performer (China)', section: 'Petrol Bunk Awards' },
+  { key: 'images/petrol-awards/2017-18.jpg', label: 'Award — 2017-18 All-Fuel & Lubes Champion', section: 'Petrol Bunk Awards' },
+  { key: 'images/petrol-awards/2018-19.jpg', label: 'Award — 2018-19 All-India Top 3 MS Offtake', section: 'Petrol Bunk Awards' },
+  { key: 'images/petrol-awards/2020-21.jpg', label: 'Award — 2020-21 India No. 1 & Elite Dhruva', section: 'Petrol Bunk Awards' },
+  { key: 'images/petrol-awards/2021-22.jpg', label: 'Award — 2021-22 India No. 1 in MS Offtake', section: 'Petrol Bunk Awards' },
+  { key: 'images/petrol-awards/2022-23.jpg', label: 'Award — 2022-23 India No. 1 MS & XP95', section: 'Petrol Bunk Awards' },
+  { key: 'images/petrol-awards/2023-24.jpg', label: "Award — 2023-24 5× India No. 1 & Chairman's Panel", section: 'Petrol Bunk Awards' },
 ]
 
 

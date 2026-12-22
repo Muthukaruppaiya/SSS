@@ -67,7 +67,7 @@ const HTML = `<section class="subpage-hero">
           </div>
           <div class="content-block">
             <h2>Janaushadhi Kendra</h2>
-            <p>The Janaushadhi Kendra was started on <em>June 16, 2017</em> and offers <strong>generic medicines</strong> at a <strong>10% discount</strong>. It is open <strong>7:00 AM – 10:00 PM</strong> on all days.</p>
+            <p>The Janaushadhi Kendra was started on <em>June 16, 2017</em> and offers <strong>generic medicines</strong> at a <strong>5% discount</strong>. It is open <strong>7:00 AM – 10:00 PM</strong> on all days.</p>
           </div>
           <div class="content-block">
             <h2>Ayurveda Pharmacy</h2>
@@ -80,7 +80,7 @@ const HTML = `<section class="subpage-hero">
                 <thead><tr><th>Pharmacy</th><th>Started</th><th>Discount</th><th>Timing</th></tr></thead>
                 <tbody>
                   <tr><td><strong>Allopathy Pharmacy</strong></td><td>Oct 4, 2006</td><td><strong>20%</strong> on MRP</td><td><span class="price-cell">24×7</span></td></tr>
-                  <tr><td><strong>Janaushadhi Kendra</strong> (generic medicines)</td><td>Jun 16, 2017</td><td><strong>10%</strong></td><td>7:00 AM – 10:00 PM<br>All days</td></tr>
+                  <tr><td><strong>Janaushadhi Kendra</strong> (generic medicines)</td><td>Jun 16, 2017</td><td><strong>5%</strong></td><td>7:00 AM – 10:00 PM<br>All days</td></tr>
                   <tr><td><strong>Ayurveda Pharmacy</strong></td><td>Nov 9, 2017</td><td><strong>10%</strong> on MRP (except Kottakkal)</td><td>7:00 AM – 10:00 PM<br>All days</td></tr>
                 </tbody>
               </table>
@@ -123,7 +123,7 @@ const HTML = `<section class="subpage-hero">
               <h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg> Discount Summary</h4>
               <div class="qs-grid">
                 <div class="qs-box"><span class="qs-num">20%</span><span class="qs-lbl">Allopathy (MRP)</span></div>
-                <div class="qs-box"><span class="qs-num">10%</span><span class="qs-lbl">Janaushadhi</span></div>
+                <div class="qs-box"><span class="qs-num">5%</span><span class="qs-lbl">Janaushadhi</span></div>
                 <div class="qs-box"><span class="qs-num">10%</span><span class="qs-lbl">Ayurveda (excl. Kottakkal)</span></div>
                 <div class="qs-box"><span class="qs-num">~3000</span><span class="qs-lbl">Customers Daily</span></div>
               </div>

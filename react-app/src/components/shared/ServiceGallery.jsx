@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { createPortal } from 'react-dom'
 
 function caption(item) {
   const raw = String(item?.title || item?.originalName || 'Service photo')
@@ -53,44 +54,47 @@ export default function ServiceGallery({ items = [] }) {
         </div>
       </div>
 
-      {current ? (
-        <div className="svc-lightbox" onClick={() => setActive(-1)} role="dialog" aria-modal="true">
-          <button type="button" className="svc-lightbox-close" onClick={() => setActive(-1)} aria-label="Close">
-            ×
-          </button>
-          <button
-            type="button"
-            className="svc-lightbox-nav prev"
-            onClick={(e) => {
-              e.stopPropagation()
-              setActive((i) => (i - 1 + photos.length) % photos.length)
-            }}
-            aria-label="Previous photo"
-          >
-            ‹
-          </button>
-          <figure className="svc-lightbox-figure" onClick={(e) => e.stopPropagation()}>
-            <img src={current.url} alt={caption(current)} />
-            <figcaption>
-              {caption(current)}
-              <span>
-                {active + 1} / {photos.length}
-              </span>
-            </figcaption>
-          </figure>
-          <button
-            type="button"
-            className="svc-lightbox-nav next"
-            onClick={(e) => {
-              e.stopPropagation()
-              setActive((i) => (i + 1) % photos.length)
-            }}
-            aria-label="Next photo"
-          >
-            ›
-          </button>
-        </div>
-      ) : null}
+      {current
+        ? createPortal(
+            <div className="svc-lightbox" onClick={() => setActive(-1)} role="dialog" aria-modal="true">
+              <button type="button" className="svc-lightbox-close" onClick={() => setActive(-1)} aria-label="Close">
+                ×
+              </button>
+              <button
+                type="button"
+                className="svc-lightbox-nav prev"
+                onClick={(e) => {
+                  e.stopPropagation()
+                  setActive((i) => (i - 1 + photos.length) % photos.length)
+                }}
+                aria-label="Previous photo"
+              >
+                ‹
+              </button>
+              <figure className="svc-lightbox-figure" onClick={(e) => e.stopPropagation()}>
+                <img src={current.url} alt={caption(current)} />
+                <figcaption>
+                  {caption(current)}
+                  <span>
+                    {active + 1} / {photos.length}
+                  </span>
+                </figcaption>
+              </figure>
+              <button
+                type="button"
+                className="svc-lightbox-nav next"
+                onClick={(e) => {
+                  e.stopPropagation()
+                  setActive((i) => (i + 1) % photos.length)
+                }}
+                aria-label="Next photo"
+              >
+                ›
+              </button>
+            </div>,
+            document.body,
+          )
+        : null}
     </section>
   )
 }

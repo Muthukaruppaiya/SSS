@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useLocation, useNavigate } from 'react-router-dom'
 
 const QUICK_ITEMS = [
   {
@@ -59,7 +59,7 @@ const QUICK_ITEMS = [
         <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z" />
       </svg>
     ),
-    to: '/services/blood-bank',
+    to: '/services/blood-bank/donate',
     external: false,
   },
   {
@@ -83,6 +83,7 @@ const QUICK_ITEMS = [
       </svg>
     ),
     to: '/contact',
+    scrollTo: 'feedback-form',
     external: false,
   },
 ]
@@ -92,6 +93,23 @@ const canHover = () =>
 
 export default function QuickAccess() {
   const [collapsed, setCollapsed] = useState(true)
+  const navigate = useNavigate()
+  const { pathname } = useLocation()
+
+  const handleInternalClick = (e, item) => {
+    setCollapsed(true)
+    if (!item.scrollTo) return
+    e.preventDefault()
+    if (pathname === item.to) {
+      const el = document.getElementById(item.scrollTo)
+      if (el) {
+        const top = Math.max(0, el.getBoundingClientRect().top + window.scrollY - 110)
+        window.scrollTo({ top, behavior: 'smooth' })
+        return
+      }
+    }
+    navigate(item.to, { state: { scrollTo: item.scrollTo, ts: Date.now() } })
+  }
 
   return (
     <aside
@@ -141,7 +159,12 @@ export default function QuickAccess() {
                     {inner}
                   </a>
                 ) : (
-                  <Link to={item.to} className="item-action-link">
+                  <Link
+                    to={item.to}
+                    state={item.scrollTo ? { scrollTo: item.scrollTo } : undefined}
+                    className="item-action-link"
+                    onClick={(e) => handleInternalClick(e, item)}
+                  >
                     {inner}
                   </Link>
                 )}

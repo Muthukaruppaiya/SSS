@@ -232,6 +232,25 @@ async function initDbInner() {
     ['current_ctc', 'VARCHAR(80) NULL'],
     ['notice_period', 'VARCHAR(80) NULL'],
   ])
+
+  await pool.query(`
+    CREATE TABLE IF NOT EXISTS blood_donors (
+      id INT AUTO_INCREMENT PRIMARY KEY,
+      name VARCHAR(120) NOT NULL,
+      gender VARCHAR(20) NOT NULL,
+      dob VARCHAR(20) NULL,
+      weight VARCHAR(20) NULL,
+      phone VARCHAR(20) NOT NULL,
+      email VARCHAR(160) NULL,
+      blood_group VARCHAR(20) NOT NULL,
+      last_donation VARCHAR(40) NULL,
+      frequency VARCHAR(60) NULL,
+      address VARCHAR(500) NULL,
+      zip_code VARCHAR(20) NULL,
+      status VARCHAR(20) NOT NULL DEFAULT 'new',
+      created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+    )
+  `)
 }
 
 async function ensureColumns(pool, table, columns) {

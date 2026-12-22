@@ -51,6 +51,9 @@ export default function AdminLayout() {
               <NavLink to="/admin/applications">
                 Applications
               </NavLink>
+              <NavLink to="/admin/donors">
+                Blood Donors
+              </NavLink>
             </nav>
           </div>
         </div>

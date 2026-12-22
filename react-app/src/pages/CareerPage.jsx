@@ -598,13 +598,24 @@ export default function CareerPage() {
                   <div className="hr-item">
                     <div>
                       <span className="hr-label">Helpline</span>
-                      <a href="tel:04222575555" className="hr-value">0422 2205500</a>
+                      <a href="tel:+914222205500" className="hr-value">0422 2205500</a>
+                    </div>
+                  </div>
+                  <div className="hr-item">
+                    <div>
+                      <span className="hr-label">Mobile</span>
+                      <div style={{ display: 'flex', flexDirection: 'column', gap: '0.2rem' }}>
+                        <a href="tel:+918489933115" className="hr-value">+91 8489933115</a>
+                        <a href="tel:+918489933116" className="hr-value">+91 8489933116</a>
+                      </div>
                     </div>
                   </div>
                   <div className="hr-item">
                     <div>
                       <span className="hr-label">Address</span>
-                      <span className="hr-value-text">Shanthi Social Services, Trichy Road, Singanallur, Coimbatore - 641005</span>
+                      <span className="hr-value-text">
+                        Shanthi Social Services, S.F.No. 128/2 (2249), Trichy Road, Singanallur, Coimbatore – 641 005, Tamil Nadu, India.
+                      </span>
                     </div>
                   </div>
                 </div>

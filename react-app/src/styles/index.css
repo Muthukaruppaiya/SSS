@@ -2,7 +2,7 @@
    SHANTHI SOCIAL SERVICES — SAKTHI GROUP DESIGN SYSTEM
    Reference: https://sakthigroup.com/
    ============================================================ */
-@import url("https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,400;0,600;0,700;1,400&family=Rajdhani:wght@300;400;500;600;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&display=swap");
 
 /* ── Design Tokens ─────────────────────────────────────────── */
 :root {
@@ -120,7 +120,7 @@ input, select, textarea { font-family: inherit; }
 
 /* ── Typography ─────────────────────────────────────────────── */
 h1,h2,h3,h4,h5,h6 {
-  font-family: 'Rajdhani', sans-serif;
+  font-family: 'Open Sans', sans-serif;
   font-weight: 700;
   color: var(--text-main);
   line-height: 1.15;
@@ -287,7 +287,7 @@ p { color: var(--text-body); }
 .nav-link {
   display: block;
   color: var(--secondary);
-  font-family: 'Rajdhani', sans-serif;
+  font-family: 'Open Sans', sans-serif;
   font-size: clamp(0.75rem, 0.7rem + 0.35vw, 1rem);
   font-weight: 700;
   text-transform: uppercase;
@@ -372,7 +372,7 @@ p { color: var(--text-body); }
   align-items: center;
   gap: clamp(0.55rem, 1.2vw, 0.9rem);
   color: #1d2122 !important;
-  font-family: 'Rajdhani', sans-serif;
+  font-family: 'Open Sans', sans-serif;
   line-height: 1;
   padding: 0 clamp(0.85rem, 1.6vw, 1.35rem);
   width: 100%;
@@ -568,7 +568,7 @@ p { color: var(--text-body); }
 .mobile-nav a {
   display: block;
   padding: 12px 25px;
-  font-family: 'Rajdhani', sans-serif;
+  font-family: 'Open Sans', sans-serif;
   font-size: 15px;
   font-weight: 600;
   text-transform: uppercase;
@@ -590,7 +590,7 @@ p { color: var(--text-body); }
   display: flex;
   align-items: center;
   gap: 12px;
-  font-family: 'Rajdhani', sans-serif;
+  font-family: 'Open Sans', sans-serif;
   font-size: 18px;
   font-weight: 700;
   text-transform: uppercase;
@@ -699,7 +699,7 @@ p { color: var(--text-body); }
 }
 
 .banner-brand {
-  font-family: 'Rajdhani', sans-serif;
+  font-family: 'Open Sans', sans-serif;
   font-size: clamp(0.95rem, 1.4vw, 1.15rem);
   font-weight: 700;
   letter-spacing: 0.28em;
@@ -795,7 +795,7 @@ p { color: var(--text-body); }
   height: clamp(48px, 7vw, 56px);
   line-height: 1;
   border-radius: 999px;
-  font-family: 'Rajdhani', sans-serif;
+  font-family: 'Open Sans', sans-serif;
   font-weight: 700;
   font-size: clamp(0.875rem, 1.2vw, 1rem);
   text-transform: uppercase;
@@ -990,7 +990,7 @@ p { color: var(--text-body); }
 }
 .stat-num {
   display: block;
-  font-family: 'Rajdhani', sans-serif;
+  font-family: 'Open Sans', sans-serif;
   font-size: clamp(2.1rem, 4vw, 3.35rem);
   font-weight: 700;
   background: var(--primary-gradient);
@@ -1001,7 +1001,7 @@ p { color: var(--text-body); }
   margin-bottom: 0.45rem;
 }
 .stat-lbl {
-  font-family: 'Rajdhani', sans-serif;
+  font-family: 'Open Sans', sans-serif;
   font-size: clamp(0.7rem, 1vw, 0.82rem);
   font-weight: 700;
   letter-spacing: 0.1em;
@@ -1018,7 +1018,7 @@ p { color: var(--text-body); }
   border: none;
   border-radius: 0;
   padding: 0;
-  font-family: 'Rajdhani', sans-serif;
+  font-family: 'Open Sans', sans-serif;
   font-size: clamp(1.05rem, 1.8vw, 1.45rem);
   font-weight: 700;
   letter-spacing: .1em;
@@ -1035,7 +1035,7 @@ p { color: var(--text-body); }
   -webkit-text-stroke: 1px var(--secondary);
   opacity: 0.45;
 }
-.s-desc  { color: var(--text-body); font-size: clamp(0.9rem, 1.5vw, 1.15rem); font-weight: 600; font-family: 'Rajdhani', sans-serif; line-height: 1.4; }
+.s-desc  { color: var(--text-body); font-size: clamp(0.9rem, 1.5vw, 1.15rem); font-weight: 600; font-family: 'Open Sans', sans-serif; line-height: 1.4; }
 .s-divider {
   width: 56px; height: 3px;
   background: var(--primary);
@@ -1101,7 +1101,7 @@ p { color: var(--text-body); }
   border-radius: 50%;
   border: clamp(6px, 1vw, 10px) solid #fff;
   box-shadow: var(--shadow-md);
-  font-family: 'Rajdhani', sans-serif;
+  font-family: 'Open Sans', sans-serif;
   font-weight: 700;
   z-index: 5;
   text-align: center;
@@ -1142,7 +1142,7 @@ p { color: var(--text-body); }
   border: 1px solid rgba(255,255,255,0.1);
 }
 .pb-label { font-size: .7rem; text-transform: uppercase; letter-spacing: .06em; font-weight: 700; opacity: .85; }
-.pb-value  { font-family: 'Outfit',sans-serif; font-weight: 800; font-size: 1.05rem; }
+.pb-value  { font-family: 'Open Sans', sans-serif; font-weight: 800; font-size: 1.05rem; }
 
 .founder-quote-float {
   position: absolute;
@@ -1169,7 +1169,7 @@ p { color: var(--text-body); }
 .founder-name-tag {
   display: inline-block;
   color: var(--primary);
-  font-family: 'Rajdhani', sans-serif;
+  font-family: 'Open Sans', sans-serif;
   font-size: clamp(1rem, 2vw, 1.55rem);
   font-weight: 700;
   text-transform: uppercase;
@@ -1178,7 +1178,7 @@ p { color: var(--text-body); }
 }
 
 .founder-h2 {
-  font-family: 'Rajdhani', sans-serif;
+  font-family: 'Open Sans', sans-serif;
   font-size: clamp(1.75rem, 3.5vw, 2.5rem);
   font-weight: 700;
   text-transform: uppercase;
@@ -1190,7 +1190,7 @@ p { color: var(--text-body); }
 
 .founder-subtitle-outline {
   display: block;
-  font-family: 'Rajdhani', sans-serif;
+  font-family: 'Open Sans', sans-serif;
   font-size: clamp(1.25rem, 2.8vw, 2rem);
   font-weight: 700;
   color: transparent;
@@ -1207,7 +1207,7 @@ p { color: var(--text-body); }
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  font-family: 'Rajdhani', sans-serif;
+  font-family: 'Open Sans', sans-serif;
   font-size: clamp(0.9rem, 1.2vw, 1rem);
   font-weight: 700;
   text-transform: uppercase;
@@ -1239,7 +1239,7 @@ p { color: var(--text-body); }
   gap: 1.25rem;
 }
 .founder-pillars li {
-  font-family: 'Rajdhani', sans-serif;
+  font-family: 'Open Sans', sans-serif;
   font-size: clamp(0.8rem, 1.2vw, 1.05rem);
   font-weight: 700;
   color: var(--text-main);
@@ -1392,7 +1392,7 @@ p { color: var(--text-body); }
   color: #d5d9da;
   font-size: clamp(1.25rem, 2vw, 1.5rem);
   line-height: 1;
-  font-family: 'Rajdhani', sans-serif;
+  font-family: 'Open Sans', sans-serif;
   font-weight: 700;
   transition: var(--t);
   align-self: flex-start;
@@ -1468,7 +1468,7 @@ p { color: var(--text-body); }
 }
 
 .vertical-op-item h5 {
-  font-family: 'Rajdhani', sans-serif;
+  font-family: 'Open Sans', sans-serif;
   font-size: clamp(0.75rem, 1.2vw, 0.95rem);
   font-weight: 700;
   text-transform: uppercase;
@@ -1714,7 +1714,7 @@ p { color: var(--text-body); }
 }
 
 .timeline-tab-btns li a {
-  font-family: 'Outfit', sans-serif;
+  font-family: 'Open Sans', sans-serif;
   font-weight: 800;
   font-size: 0.95rem;
   color: var(--text-main);
@@ -1829,7 +1829,7 @@ p { color: var(--text-body); }
 .timeline-tag {
   display: inline-block;
   color: var(--accent);
-  font-family: 'Outfit', sans-serif;
+  font-family: 'Open Sans', sans-serif;
   font-weight: 800;
   font-size: 1.8rem;
   line-height: 1;
@@ -1868,7 +1868,7 @@ p { color: var(--text-body); }
 .sw-mock-head { padding: 1rem; background: hsla(255,100%,100%,.05); display: flex; align-items: center; gap: .75rem; }
 .mock-dots { display: flex; gap: .5rem; }
 .mock-dots span { width: 10px; height: 10px; border-radius: 50%; }
-.mock-url { font-family: monospace; font-size: .75rem; color: hsla(255,100%,100%,.4); }
+.mock-url { font-family: 'Open Sans', sans-serif; font-size: .75rem; color: hsla(255,100%,100%,.4); }
 .sw-mock-body { display: flex; height: 300px; }
 .mock-sidebar { width: 60px; background: hsla(255,100%,100%,.03); border-right: 1px solid hsla(255,100%,100%,.05); padding: 1rem; display: flex; flex-direction: column; gap: 1rem; }
 .mock-nav-item { width: 100%; height: 8px; border-radius: var(--r-full); background: hsla(255,100%,100%,.1); }
@@ -1920,7 +1920,7 @@ p { color: var(--text-body); }
 }
 .slider-lbl { font-size: .88rem; font-weight: 600; color: var(--text-main); }
 .slider-val {
-  font-family: 'Outfit', sans-serif;
+  font-family: 'Open Sans', sans-serif;
   font-weight: 700;
   font-size: .9rem;
   color: var(--primary);
@@ -2014,7 +2014,7 @@ p { color: var(--text-body); }
 }
 .cost-val {
   display: block;
-  font-family: 'Outfit', sans-serif;
+  font-family: 'Open Sans', sans-serif;
   font-size: 1.5rem;
   font-weight: 800;
 }
@@ -2035,7 +2035,7 @@ p { color: var(--text-body); }
   margin-bottom: .4rem;
 }
 .sav-amount {
-  font-family: 'Outfit', sans-serif;
+  font-family: 'Open Sans', sans-serif;
   font-size: 2.5rem;
   font-weight: 900;
   color: #fff;
@@ -2112,12 +2112,15 @@ p { color: var(--text-body); }
   align-items: start;
 }
 
-.contact-items { display: flex; flex-direction: column; gap: 1.75rem; }
+.contact-items { display: flex; flex-direction: column; gap: 1.1rem; }
 
 .contact-item {
   display: flex;
   gap: 1rem;
   align-items: flex-start;
+  padding: 1.05rem 1.2rem;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
 }
 .contact-icon {
   width: 46px; height: 46px;
@@ -2131,7 +2134,22 @@ p { color: var(--text-body); }
 .ci-indigo { background: hsl(235,78%,58%); }
 
 .contact-text h4 { font-size: .95rem; margin-bottom: .3rem; color: #fff; }
-.contact-text p  { font-size: .87rem; color: hsla(255,100%,100%,.65); line-height: 1.65; }
+.contact-text p  { font-size: .87rem; color: hsla(255,100%,100%,.75); line-height: 1.65; }
+.contact-links-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+.contact-text a {
+  font-size: .9rem;
+  font-weight: 600;
+  color: hsla(0, 0%, 100%, 0.85);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+.contact-text a:hover {
+  color: var(--primary);
+}
 
 .map-wrap {
   height: 400px;
@@ -2432,7 +2450,7 @@ p { color: var(--text-body); }
 .data-table tr:last-child td { border-bottom: none; }
 .data-table tr:nth-child(even) td { background: var(--bg-light); }
 .price-cell {
-  font-family: 'Outfit', sans-serif;
+  font-family: 'Open Sans', sans-serif;
   font-weight: 700;
   color: var(--primary) !important;
   white-space: nowrap;
@@ -2441,7 +2459,7 @@ p { color: var(--text-body); }
 /* Service images grid */
 .service-imgs-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr));
   gap: 1rem;
   margin-top: 1.25rem;
 }
@@ -2605,7 +2623,7 @@ p { color: var(--text-body); }
   margin: 0 0 0.85rem;
   padding-bottom: .65rem;
   border-bottom: 1px solid var(--border);
-  font-family: 'Rajdhani', sans-serif;
+  font-family: 'Open Sans', sans-serif;
   font-weight: 700;
   color: var(--secondary);
   line-height: 1.3;
@@ -2658,7 +2676,7 @@ p { color: var(--text-body); }
 }
 .qs-num {
   display: block;
-  font-family: 'Outfit', sans-serif;
+  font-family: 'Open Sans', sans-serif;
   font-weight: 800;
   font-size: 1.3rem;
   color: var(--primary);
@@ -2753,7 +2771,7 @@ p { color: var(--text-body); }
 
 .career-hero-title.light-title {
   font-size: clamp(2.2rem, 3.8vw, 3.8rem);
-  font-family: 'Rajdhani', sans-serif;
+  font-family: 'Open Sans', sans-serif;
   font-weight: 700;
   line-height: 1.15;
   color: var(--text-main);
@@ -2827,7 +2845,7 @@ p { color: var(--text-body); }
 
 .career-hero-title {
   font-size: clamp(2.2rem, 3.8vw, 4rem);
-  font-family: 'Rajdhani', sans-serif;
+  font-family: 'Open Sans', sans-serif;
   font-weight: 700;
   line-height: 1.15;
   color: #ffffff;
@@ -2867,6 +2885,18 @@ p { color: var(--text-body); }
   border-color: #ffffff;
 }
 
+.career-hero-ctas .btn-ghost.light-ghost {
+  border-color: var(--border);
+  color: var(--text-main);
+  background: #ffffff;
+}
+
+.career-hero-ctas .btn-ghost.light-ghost:hover {
+  background: var(--primary-bg);
+  border-color: var(--primary);
+  color: var(--primary-dark);
+}
+
 /* Stats Counter Bar */
 .career-stats-bar {
   display: grid;
@@ -2887,7 +2917,7 @@ p { color: var(--text-body); }
 
 .stat-num {
   display: block;
-  font-family: 'Rajdhani', sans-serif;
+  font-family: 'Open Sans', sans-serif;
   font-size: clamp(1.8rem, 2.8vw, 2.75rem);
   font-weight: 700;
   color: var(--primary);
@@ -3381,7 +3411,7 @@ p { color: var(--text-body); }
   font-size: 0.9rem;
   font-weight: 700;
   color: var(--text-main);
-  font-family: 'Rajdhani', sans-serif;
+  font-family: 'Open Sans', sans-serif;
   letter-spacing: 0.02em;
 }
 
@@ -3781,7 +3811,7 @@ p { color: var(--text-body); }
   justify-content: space-between;
   align-items: center;
   text-align: left;
-  font-family: 'Rajdhani', sans-serif;
+  font-family: 'Open Sans', sans-serif;
   font-size: 1.15rem;
   font-weight: 700;
   color: var(--text-main);
@@ -4161,7 +4191,7 @@ p { color: var(--text-body); }
 }
 
 .cinfo-card h4 {
-  font-family: 'Rajdhani', sans-serif;
+  font-family: 'Open Sans', sans-serif;
   font-size: 1.05rem;
   font-weight: 700;
   margin-bottom: 0.75rem;
@@ -4727,7 +4757,7 @@ p { color: var(--text-body); }
   border-radius: 0;
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  font-family: 'Rajdhani', sans-serif;
+  font-family: 'Open Sans', sans-serif;
   font-weight: 700;
   font-size: 0.9rem;
 }
@@ -4967,7 +4997,7 @@ p { color: var(--text-body); }
 }
 .card-tag {
   color: var(--primary);
-  font-family: 'Rajdhani', sans-serif;
+  font-family: 'Open Sans', sans-serif;
   letter-spacing: 0.08em;
 }
 .card-link {
@@ -5073,7 +5103,7 @@ p { color: var(--text-body); }
   background: transparent;
   border: none;
   color: var(--primary);
-  font-family: 'Rajdhani', sans-serif;
+  font-family: 'Open Sans', sans-serif;
   font-size: clamp(0.95rem, 1.5vw, 1.15rem);
   padding: 0;
   letter-spacing: 0.1em;
@@ -5120,7 +5150,7 @@ p { color: var(--text-body); }
   transform: translateY(-2px);
 }
 .data-table th {
-  font-family: 'Rajdhani', sans-serif;
+  font-family: 'Open Sans', sans-serif;
   letter-spacing: 0.06em;
 }
 .form-input, .form-select, .form-textarea {
@@ -5301,7 +5331,7 @@ p { color: var(--text-body); }
 .section-title .title-tag {
   display: block;
   color: var(--primary);
-  font-family: 'Rajdhani', sans-serif;
+  font-family: 'Open Sans', sans-serif;
   font-size: clamp(1.05rem, 1.8vw, 1.45rem);
   font-weight: 700;
   letter-spacing: 0.1em;
@@ -5309,7 +5339,7 @@ p { color: var(--text-body); }
   margin-bottom: 0.65rem;
 }
 .section-title .title {
-  font-family: 'Rajdhani', sans-serif;
+  font-family: 'Open Sans', sans-serif;
   font-size: clamp(1.75rem, 3.5vw, 2.75rem);
   font-weight: 700;
   color: var(--secondary);
@@ -5337,7 +5367,7 @@ p { color: var(--text-body); }
   margin-right: auto;
 }
 .section-title .lead {
-  font-family: 'Rajdhani', sans-serif;
+  font-family: 'Open Sans', sans-serif;
   font-size: clamp(1.15rem, 2vw, 1.45rem);
   font-weight: 700;
   color: var(--secondary);
@@ -5385,7 +5415,7 @@ p { color: var(--text-body); }
   gap: 0.65rem 1.5rem;
 }
 .frameworks-list li {
-  font-family: 'Rajdhani', sans-serif;
+  font-family: 'Open Sans', sans-serif;
   font-size: clamp(0.95rem, 1.5vw, 1.15rem);
   font-weight: 700;
   color: var(--secondary);
@@ -5398,7 +5428,7 @@ p { color: var(--text-body); }
 }
 .learn-more-link {
   display: inline-block;
-  font-family: 'Rajdhani', sans-serif;
+  font-family: 'Open Sans', sans-serif;
   font-size: clamp(0.95rem, 1.4vw, 1.1rem);
   font-weight: 700;
   color: var(--secondary);
@@ -5423,7 +5453,7 @@ p { color: var(--text-body); }
   background: var(--primary);
   color: #fff;
   padding: 1rem 1.35rem;
-  font-family: 'Rajdhani', sans-serif;
+  font-family: 'Open Sans', sans-serif;
   font-weight: 700;
   text-transform: uppercase;
   line-height: 1.2;
@@ -5480,7 +5510,7 @@ p { color: var(--text-body); }
 }
 .sakthi-ops-grid .vertical-op-item h5 {
   color: inherit;
-  font-family: 'Rajdhani', sans-serif;
+  font-family: 'Open Sans', sans-serif;
   font-size: clamp(0.85rem, 1.3vw, 1rem);
   font-weight: 700;
   text-transform: uppercase;
@@ -5497,7 +5527,7 @@ p { color: var(--text-body); }
   gap: clamp(1.5rem, 3vw, 2.5rem);
 }
 .sakthi-footer .footer-col h4 {
-  font-family: 'Rajdhani', sans-serif;
+  font-family: 'Open Sans', sans-serif;
   font-size: clamp(1rem, 1.5vw, 1.15rem);
   font-weight: 700;
   text-transform: uppercase;
@@ -5519,7 +5549,7 @@ p { color: var(--text-body); }
   border-top: 1px solid hsla(255, 100%, 100%, 0.1);
 }
 .sakthi-footer .footer-copy {
-  font-family: 'Rajdhani', sans-serif;
+  font-family: 'Open Sans', sans-serif;
   letter-spacing: 0.03em;
 }
 
@@ -5563,7 +5593,7 @@ p { color: var(--text-body); }
 }
 .official-copy h3 {
   margin: 1.5rem 0 0.85rem;
-  font-family: 'Rajdhani', sans-serif;
+  font-family: 'Open Sans', sans-serif;
   font-size: 1.25rem;
   color: var(--secondary);
 }
@@ -5583,7 +5613,7 @@ p { color: var(--text-body); }
 .motto-quote-icon {
   font-size: 3.5rem;
   line-height: 1;
-  font-family: Georgia, serif;
+  font-family: 'Open Sans', sans-serif;
   color: var(--primary);
   opacity: 0.4;
   user-select: none;
@@ -5598,7 +5628,7 @@ p { color: var(--text-body); }
   font-weight: 800;
   color: var(--secondary);
   margin: 0 !important;
-  font-family: 'Rajdhani', sans-serif;
+  font-family: 'Open Sans', sans-serif;
   letter-spacing: 0.3px;
 }
 .motto-sub {
@@ -5669,7 +5699,7 @@ p { color: var(--text-body); }
 }
 .divisions-header h3 {
   margin: 0 !important;
-  font-family: 'Rajdhani', sans-serif;
+  font-family: 'Open Sans', sans-serif;
   font-size: 1.35rem;
   color: var(--secondary);
 }
@@ -5864,7 +5894,7 @@ p { color: var(--text-body); }
 }
 
 .journey-slide-year {
-  font-family: 'Rajdhani', sans-serif;
+  font-family: 'Open Sans', sans-serif;
   font-size: clamp(5.5rem, 12vw, 9.5rem);
   font-weight: 700;
   line-height: 0.85;
@@ -5874,7 +5904,7 @@ p { color: var(--text-body); }
 }
 
 .journey-slide-copy h3 {
-  font-family: 'Rajdhani', sans-serif;
+  font-family: 'Open Sans', sans-serif;
   font-size: clamp(2rem, 3.4vw, 2.85rem);
   font-weight: 800;
   color: var(--secondary);
@@ -6013,7 +6043,7 @@ p { color: var(--text-body); }
   border-left: 4px solid var(--primary);
   background: var(--primary-bg);
   border-radius: 0 12px 12px 0;
-  font-family: 'Rajdhani', sans-serif;
+  font-family: 'Open Sans', sans-serif;
   font-size: 1.35rem;
   font-weight: 700;
   color: var(--primary);
@@ -6104,7 +6134,7 @@ p { color: var(--text-body); }
 
 .sjr-title-main {
   margin: 0.6rem 0 0.55rem;
-  font-family: Georgia, 'Times New Roman', serif;
+  font-family: 'Open Sans', sans-serif;
   font-size: clamp(1.9rem, 3.6vw, 2.8rem);
   font-style: italic;
   font-weight: 700;
@@ -6118,7 +6148,7 @@ p { color: var(--text-body); }
   flex-wrap: wrap;
   justify-content: center;
   margin: 0;
-  font-family: Georgia, 'Times New Roman', serif;
+  font-family: 'Open Sans', sans-serif;
   font-size: 1.05rem;
   color: #4b5563;
 }
@@ -6137,7 +6167,7 @@ p { color: var(--text-body); }
 
 .sjr-script {
   margin: 0;
-  font-family: 'Dancing Script', cursive;
+  font-family: 'Open Sans', sans-serif; font-style: italic;
   font-weight: 700;
   color: var(--navy);
   line-height: 1.15;
@@ -6151,14 +6181,17 @@ p { color: var(--text-body); }
 
 /* Stats */
 .sjr-stats {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
   gap: 0.85rem;
   max-width: 880px;
   margin: 0 auto 2rem;
 }
 
 .sjr-stat {
+  flex: 1 1 190px;
+  max-width: 230px;
   padding: 0.95rem 0.75rem;
   text-align: center;
   background: #fff;
@@ -6169,7 +6202,7 @@ p { color: var(--text-body); }
 
 .sjr-stat strong {
   display: block;
-  font-family: 'Rajdhani', sans-serif;
+  font-family: 'Open Sans', sans-serif;
   font-size: 1.9rem;
   font-weight: 800;
   line-height: 1;
@@ -6202,7 +6235,7 @@ p { color: var(--text-body); }
 }
 
 .sjr-intro-mark {
-  font-family: Georgia, serif;
+  font-family: 'Open Sans', sans-serif;
   font-size: 4.5rem;
   line-height: 0.8;
   color: var(--primary);
@@ -6254,7 +6287,7 @@ p { color: var(--text-body); }
 }
 
 .sjr-legend-all strong {
-  font-family: 'Rajdhani', sans-serif;
+  font-family: 'Open Sans', sans-serif;
   font-size: 1.5rem;
   font-weight: 800;
   line-height: 1;
@@ -6299,7 +6332,7 @@ p { color: var(--text-body); }
   border-radius: 50%;
   background: color-mix(in srgb, var(--c) 12%, #fff);
   color: var(--c);
-  font-family: 'Rajdhani', sans-serif;
+  font-family: 'Open Sans', sans-serif;
   font-size: 1.1rem;
   font-weight: 800;
 }
@@ -6393,7 +6426,7 @@ p { color: var(--text-body); }
 }
 
 .sjr-phase-panel strong {
-  font-family: Georgia, serif;
+  font-family: 'Open Sans', sans-serif;
   font-size: 1.05rem;
   color: var(--navy);
 }
@@ -6463,6 +6496,7 @@ p { color: var(--text-body); }
   border-radius: 6px;
   background: var(--line);
   box-shadow: 0 3px 8px rgba(0, 0, 0, 0.08);
+  z-index: 0;
 }
 
 .sjr-row.is-reverse::before {
@@ -6477,21 +6511,22 @@ p { color: var(--text-body); }
 .sjr-turn {
   position: absolute;
   top: calc(var(--line-y) - 3px);
-  width: 50px;
-  height: calc(100% + var(--row-gap));
+  width: 56px;
+  height: calc(100% + var(--row-gap) + 6px);
   border: 6px solid var(--turn);
   pointer-events: none;
   filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.08));
+  z-index: 0;
 }
 
 .sjr-turn.is-right {
-  left: 100%;
+  left: calc(100% - 6px);
   border-left: 0;
   border-radius: 0 64px 64px 0;
 }
 
 .sjr-turn.is-left {
-  right: 100%;
+  right: calc(100% - 6px);
   border-right: 0;
   border-radius: 64px 0 0 64px;
 }
@@ -6512,6 +6547,7 @@ p { color: var(--text-body); }
 .sjr-stop {
   --c: var(--navy);
   position: relative;
+  z-index: 1;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -6538,7 +6574,7 @@ p { color: var(--text-body); }
   background: var(--c);
   border: 3px solid #fff;
   color: #fff;
-  font-family: 'Rajdhani', sans-serif;
+  font-family: 'Open Sans', sans-serif;
   font-size: 1.05rem;
   font-weight: 800;
   letter-spacing: 0.02em;
@@ -6634,7 +6670,7 @@ p { color: var(--text-body); }
   -webkit-box-orient: vertical;
   overflow: hidden;
   min-height: 2.5em;
-  font-family: Georgia, 'Times New Roman', serif;
+  font-family: 'Open Sans', sans-serif;
   font-size: 0.92rem;
   font-weight: 700;
   line-height: 1.25;
@@ -6726,7 +6762,7 @@ p { color: var(--text-body); }
 .sjr-continues {
   margin: 1.4rem 0 0;
   text-align: center;
-  font-family: 'Dancing Script', cursive;
+  font-family: 'Open Sans', sans-serif; font-style: italic;
   font-size: 1.45rem;
   font-weight: 700;
   color: #b4532a;
@@ -6883,7 +6919,7 @@ p { color: var(--text-body); }
 .sjr-principle-quote {
   color: #fff !important;
   margin: 0.6rem 0 0.75rem;
-  font-family: Georgia, 'Times New Roman', serif;
+  font-family: 'Open Sans', sans-serif;
   font-size: clamp(1.35rem, 2.8vw, 2rem);
   font-style: italic;
   font-weight: 700;
@@ -6963,7 +6999,7 @@ p { color: var(--text-body); }
   background: var(--c);
   border: 3px solid #fff;
   color: #fff;
-  font-family: 'Rajdhani', sans-serif;
+  font-family: 'Open Sans', sans-serif;
   font-size: 1.3rem;
   font-weight: 800;
 }
@@ -6986,7 +7022,7 @@ p { color: var(--text-body); }
 .sjr-modal-body h3 {
   margin: 0.35rem 0 0.4rem;
   padding-right: 2rem;
-  font-family: Georgia, 'Times New Roman', serif;
+  font-family: 'Open Sans', sans-serif;
   font-size: 1.5rem;
   font-weight: 700;
   line-height: 1.25;
@@ -7052,8 +7088,9 @@ p { color: var(--text-body); }
 }
 
 @media (max-width: 767px) {
-  .sjr-stats {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  .sjr-stat {
+    flex: 1 1 140px;
+    max-width: 220px;
   }
 
   .sjr-intro {
@@ -7201,7 +7238,7 @@ p { color: var(--text-body); }
   width: 100%;
   box-sizing: border-box;
   padding: 0.55rem 1.15rem;
-  font-family: 'Rajdhani', sans-serif;
+  font-family: 'Open Sans', sans-serif;
   font-size: 0.95rem;
   font-weight: 600;
   color: var(--secondary);
@@ -7262,7 +7299,7 @@ p { color: var(--text-body); }
   border-bottom: 1px solid #eef1f2;
 }
 .calc-inputs-head h3 {
-  font-family: 'Rajdhani', sans-serif;
+  font-family: 'Open Sans', sans-serif;
   font-size: 1.35rem;
   font-weight: 700;
   color: var(--secondary);
@@ -7301,7 +7338,7 @@ p { color: var(--text-body); }
 }
 .calc-field-value {
   flex-shrink: 0;
-  font-family: 'Rajdhani', sans-serif;
+  font-family: 'Open Sans', sans-serif;
   font-weight: 700;
   font-size: 1.05rem;
   color: var(--primary);
@@ -7381,7 +7418,7 @@ p { color: var(--text-body); }
 }
 
 .calc-shell .results-eyebrow {
-  font-family: 'Rajdhani', sans-serif;
+  font-family: 'Open Sans', sans-serif;
   font-size: 0.85rem;
   font-weight: 700;
   color: rgba(255, 255, 255, 0.55);
@@ -7412,7 +7449,7 @@ p { color: var(--text-body); }
   color: rgba(255, 255, 255, 0.55);
 }
 .calc-shell .cost-val {
-  font-family: 'Rajdhani', sans-serif;
+  font-family: 'Open Sans', sans-serif;
   font-size: 1.35rem;
   font-weight: 700;
   letter-spacing: 0.02em;
@@ -7452,7 +7489,7 @@ p { color: var(--text-body); }
   box-shadow: 0 12px 28px rgba(251, 110, 39, 0.35);
 }
 .calc-shell .sav-label {
-  font-family: 'Rajdhani', sans-serif;
+  font-family: 'Open Sans', sans-serif;
   font-size: 0.85rem;
   font-weight: 700;
   text-transform: uppercase;
@@ -7461,7 +7498,7 @@ p { color: var(--text-body); }
   margin-bottom: 0.35rem;
 }
 .calc-shell .sav-amount {
-  font-family: 'Rajdhani', sans-serif;
+  font-family: 'Open Sans', sans-serif;
   font-size: clamp(2.4rem, 6vw, 3.25rem);
   font-weight: 700;
   color: #fff;
@@ -8322,7 +8359,7 @@ body {
   color: #fff;
 }
 .contact-quick-card h4 {
-  font-family: 'Rajdhani', sans-serif;
+  font-family: 'Open Sans', sans-serif;
   font-size: 1.05rem;
   font-weight: 700;
   color: var(--secondary);
@@ -8390,7 +8427,7 @@ body {
 }
 .duo-eyebrow {
   display: block;
-  font-family: 'Rajdhani', sans-serif;
+  font-family: 'Open Sans', sans-serif;
   font-size: 0.8rem;
   font-weight: 700;
   letter-spacing: 0.12em;
@@ -8399,7 +8436,7 @@ body {
   margin-bottom: 0.25rem;
 }
 .contact-duo-head h3 {
-  font-family: 'Rajdhani', sans-serif;
+  font-family: 'Open Sans', sans-serif;
   font-size: clamp(1.35rem, 2.5vw, 1.65rem);
   font-weight: 700;
   color: var(--secondary);
@@ -8417,7 +8454,7 @@ body {
   background: #fff;
   border: 1px solid var(--border);
   color: var(--secondary);
-  font-family: 'Rajdhani', sans-serif;
+  font-family: 'Open Sans', sans-serif;
   font-size: 0.85rem;
   font-weight: 700;
   text-transform: uppercase;
@@ -8469,7 +8506,7 @@ body {
   margin: 0;
 }
 .contact-feedback-form .form-label {
-  font-family: 'Rajdhani', sans-serif;
+  font-family: 'Open Sans', sans-serif;
   font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -8575,7 +8612,7 @@ body {
   stroke-width: 2;
 }
 .dir-card-header h4 {
-  font-family: 'Rajdhani', sans-serif;
+  font-family: 'Open Sans', sans-serif;
   font-size: 1.15rem;
   font-weight: 700;
   color: var(--secondary, #1e293b);
@@ -8592,7 +8629,7 @@ body {
   letter-spacing: 0.02em;
 }
 .dir-link {
-  font-family: 'Rajdhani', sans-serif;
+  font-family: 'Open Sans', sans-serif;
   font-size: 0.85rem;
   font-weight: 700;
   color: var(--card-accent, var(--primary, #fb6e27));
@@ -8819,7 +8856,7 @@ body {
   height: 21px;
 }
 .list-title {
-  font-family: 'Rajdhani', sans-serif;
+  font-family: 'Open Sans', sans-serif;
   font-size: 1.1rem;
   font-weight: 700;
   color: #1e293b;
@@ -9111,7 +9148,7 @@ body {
   flex-direction: column;
   align-items: center;
   gap: 0.6rem;
-  font-family: 'Rajdhani', sans-serif;
+  font-family: 'Open Sans', sans-serif;
   font-weight: 800;
   font-size: 0.8rem;
   letter-spacing: 0.1em;
@@ -9183,7 +9220,7 @@ body {
 
 .quick-access-card-header h3 {
   margin: 0;
-  font-family: 'Rajdhani', sans-serif;
+  font-family: 'Open Sans', sans-serif;
   font-size: 1.2rem;
   font-weight: 800;
   color: #ffffff;
@@ -9231,7 +9268,7 @@ body {
   padding: 0.8rem 1.1rem;
   color: #1e293b;
   text-decoration: none;
-  font-family: 'Outfit', -apple-system, sans-serif;
+  font-family: 'Open Sans', sans-serif;
   font-size: 0.9rem;
   font-weight: 600;
   transition: all 0.2s ease;
@@ -9405,10 +9442,17 @@ body {
   transform: none;
 }
 
+.content-block img,
+.simg-item img,
+.petrol-awards-figure img,
+.sidebar-img {
+  cursor: zoom-in;
+}
+
 .svc-lightbox {
   position: fixed;
   inset: 0;
-  z-index: 80;
+  z-index: 10050;
   background: rgba(16, 18, 19, 0.88);
   display: flex;
   align-items: center;
@@ -9802,4 +9846,496 @@ body {
     order: 3;
     position: static;
   }
+}
+
+/* ── Petrol Bunk Serpentine Awards Timeline (mirrors .sjr snake road) ── */
+.petrol-awards-section {
+  border-top: 1px solid #f0e4d2;
+  border-bottom: 1px solid #f0e4d2;
+}
+
+.petrol-awards-filters {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.6rem;
+  margin: 0 auto 1.65rem;
+}
+
+.petrol-honours-ribbon {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  margin: 0 auto 0.9rem;
+  padding: 0.6rem 0.9rem;
+  max-width: fit-content;
+  border-radius: 14px;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.96), rgba(254, 249, 239, 0.96));
+  border: 1px solid #edd9b7;
+  box-shadow: 0 6px 18px rgba(180, 120, 40, 0.08);
+}
+
+.petrol-honours-label {
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #9a5b13;
+  margin-right: 0.25rem;
+}
+
+.petrol-honour-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.28rem 0.65rem;
+  border-radius: 999px;
+  background: #fff7ed;
+  border: 1px solid #fed7aa;
+  color: var(--navy);
+  font-size: 0.74rem;
+  font-weight: 700;
+  transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.petrol-honour-chip svg {
+  color: #d97706;
+}
+
+.petrol-honour-chip em {
+  font-style: normal;
+  font-size: 0.68rem;
+  font-weight: 800;
+  color: #c2410c;
+  background: rgba(251, 146, 60, 0.16);
+  padding: 0.05rem 0.38rem;
+  border-radius: 999px;
+}
+
+.petrol-honour-chip:hover {
+  transform: translateY(-2px);
+  background: #ffedd5;
+  border-color: #fb923c;
+  box-shadow: 0 4px 12px rgba(234, 88, 12, 0.16);
+}
+
+.petrol-filter-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.48rem 0.95rem;
+  border-radius: 999px;
+  background: #fff;
+  border: 1px solid #eadcc8;
+  color: var(--navy);
+  font-size: 0.82rem;
+  font-weight: 700;
+  box-shadow: 0 4px 12px rgba(120, 90, 40, 0.06);
+  transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.petrol-filter-pill strong {
+  display: inline-grid;
+  place-items: center;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 0.35rem;
+  border-radius: 999px;
+  background: #f5efe6;
+  color: var(--navy);
+  font-size: 0.72rem;
+  font-weight: 800;
+}
+
+.petrol-filter-pill:hover {
+  transform: translateY(-2px);
+  border-color: var(--primary);
+}
+
+.petrol-filter-pill.is-active {
+  background: var(--navy);
+  border-color: var(--navy);
+  color: #fff;
+  box-shadow: 0 8px 20px rgba(27, 47, 99, 0.24);
+}
+
+.petrol-filter-pill.is-active strong {
+  background: var(--primary);
+  color: #fff;
+}
+
+.petrol-awards-section .sjr-stop {
+  width: 100%;
+  height: 100%;
+}
+
+.petrol-awards-section .sjr-bubble {
+  min-width: 86px;
+  font-size: 1rem;
+  box-shadow: 0 0 0 3px #fbf6ec, 0 6px 16px color-mix(in srgb, var(--c) 42%, transparent);
+}
+
+.petrol-award-thumb {
+  position: relative;
+  height: 118px;
+}
+
+.petrol-thumb-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(15, 23, 42, 0.14) 0%, rgba(15, 23, 42, 0.04) 48%, rgba(15, 23, 42, 0.42) 100%);
+  pointer-events: none;
+}
+
+.petrol-award-tag {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  max-width: calc(100% - 16px);
+  padding: 0.22rem 0.6rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.96);
+  border: 1px solid color-mix(in srgb, var(--c) 24%, transparent);
+  color: var(--c);
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.16);
+}
+
+.petrol-awards-section .sjr-card {
+  border-radius: 16px;
+  box-shadow: 0 10px 26px rgba(120, 90, 40, 0.09);
+}
+
+.petrol-award-stop.is-marquee .sjr-card {
+  background: linear-gradient(180deg, #ffffff 0%, #fffdf8 100%);
+  border-color: #ecdcb9;
+}
+
+.petrol-award-stop:hover .sjr-card {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 36px color-mix(in srgb, var(--c) 24%, transparent);
+}
+
+.petrol-award-stop:hover .sjr-more {
+  transform: translateX(3px);
+}
+
+.petrol-awards-section .sjr-card-body {
+  padding: 0.9rem 1rem 0.85rem;
+}
+
+.petrol-awards-section .sjr-title {
+  min-height: 2.55em;
+  font-size: 1rem;
+  line-height: 1.28;
+  -webkit-line-clamp: 2;
+}
+
+.petrol-award-list {
+  margin: 0.5rem 0 0.8rem;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.42rem;
+  font-size: 0.8rem;
+  line-height: 1.42;
+  color: #374151;
+}
+
+.petrol-award-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.45rem;
+  padding-top: 0.35rem;
+  border-top: 1px dashed #efe7da;
+}
+
+.petrol-award-list li:first-child {
+  padding-top: 0;
+  border-top: none;
+}
+
+.petrol-check-dot {
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+  margin-top: 1px;
+  border-radius: 50%;
+  display: inline-grid;
+  place-items: center;
+  background: color-mix(in srgb, var(--c) 12%, transparent);
+  color: var(--c);
+}
+
+.petrol-turn-chevron {
+  position: absolute;
+  top: 50%;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: #fff;
+  border: 2px solid var(--turn);
+  color: var(--turn);
+  font-size: 0.72rem;
+  font-weight: 900;
+  line-height: 1;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.12);
+}
+
+.sjr-turn.is-right .petrol-turn-chevron {
+  right: -14px;
+  transform: translateY(-50%);
+}
+
+.sjr-turn.is-left .petrol-turn-chevron {
+  left: -14px;
+  transform: translateY(-50%);
+}
+
+.petrol-card-footer {
+  margin-top: auto;
+  padding-top: 0.6rem;
+  border-top: 1px solid #f2ebe0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  width: 100%;
+}
+
+.petrol-step-num {
+  font-family: 'Open Sans', sans-serif;
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  padding: 0.14rem 0.5rem;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--c) 11%, transparent);
+  color: var(--c);
+}
+
+.petrol-awards-section .sjr-more {
+  margin-top: 0;
+  padding-top: 0;
+  opacity: 0.85;
+  transform: none;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.petrol-awards-section .sjr-pillar-icon {
+  color: #fff;
+}
+
+.petrol-award-modal-list {
+  margin: 0.85rem 0 0;
+  padding-left: 1.2rem;
+  list-style: disc;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  font-size: 0.95rem;
+  line-height: 1.55;
+  color: var(--text-body);
+}
+
+.petrol-award-modal-list li::marker {
+  color: var(--c);
+}
+
+@media (max-width: 639px) {
+  .petrol-awards-section .sjr-road.is-vertical::before {
+    left: 40px;
+  }
+  .petrol-awards-section .sjr-road.is-vertical .sjr-stop {
+    grid-template-columns: 84px 1fr;
+  }
+  .petrol-awards-section .sjr-road.is-vertical .sjr-bubble {
+    min-width: 76px;
+    font-size: 0.9rem;
+  }
+  .petrol-awards-section .sjr-road.is-vertical .sjr-thumb {
+    height: 112px;
+  }
+}
+
+/* ── Global Mobile Responsiveness Across All Service, Contact, Career & Timeline Pages ── */
+.subpage-main,
+.subpage-sidebar,
+.sjr-card {
+  min-width: 0;
+}
+
+@media (max-width: 991px) {
+  .sjr-road {
+    padding: 0 46px;
+  }
+  .sjr-turn {
+    width: 48px;
+  }
+  .sjr-turn.is-right {
+    left: calc(100% - 6px);
+  }
+  .sjr-turn.is-left {
+    right: calc(100% - 6px);
+  }
+}
+
+@media (max-width: 767px) {
+  .sjr-modal-card {
+    max-height: 92vh;
+  }
+  .quick-access-tab-btn {
+    padding: 0.85rem 0.4rem;
+  }
+  .tab-vertical-label {
+    font-size: 0.72rem;
+  }
+}
+
+@media (max-width: 575px) {
+  .subpage-layout,
+  .container.subpage-layout.has-left-commitment {
+    gap: 1.5rem;
+  }
+  .btn {
+    max-width: 100%;
+    white-space: normal;
+    text-align: center;
+    line-height: 1.35;
+  }
+  .info-box {
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: 1rem 1.1rem;
+  }
+  .info-box-body {
+    width: 100%;
+    min-width: 0;
+  }
+  .sidebar-card-body {
+    padding: 1.15rem;
+  }
+  .info-list-item > div {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .contact-dir-card {
+    padding: 1.1rem;
+  }
+  .action-row {
+    flex-wrap: wrap;
+  }
+  .career-hero {
+    padding-top: 6rem;
+    padding-bottom: 3rem;
+  }
+  .career-hero-ctas {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .career-hero-ctas .btn {
+    width: 100%;
+    justify-content: center;
+  }
+  .sjr-strap {
+    gap: 0.35rem 0.75rem;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .sjr-road.is-vertical {
+    gap: 1rem;
+  }
+  .sjr-road.is-vertical .sjr-stop {
+    gap: 0.5rem;
+  }
+  .petrol-awards-section .sjr-road.is-vertical::before {
+    left: 36px;
+  }
+  .petrol-awards-section .sjr-road.is-vertical .sjr-stop {
+    grid-template-columns: 74px 1fr;
+  }
+  .petrol-awards-section .sjr-road.is-vertical .sjr-bubble {
+    min-width: 68px;
+    height: 36px;
+    padding: 0 0.45rem;
+    font-size: 0.84rem;
+  }
+}
+
+/* ── Unified Single Font ('Open Sans') & Justified Content Alignment ── */
+html,
+body,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+button,
+input,
+select,
+textarea {
+  font-family: 'Open Sans', sans-serif;
+}
+
+.content-block p,
+.content-block li,
+.subpage-main p,
+.subpage-main li,
+.info-box-body p,
+.commitment-card .sidebar-card-body p,
+.founder-story p,
+.founder-lead,
+.founder-highlight,
+.founder-closing,
+.official-copy p,
+.stance-desc,
+.objective-text,
+.official-divisions-list li,
+.service-card .card-body p,
+.sjr-intro p,
+.sjr-text,
+.sjr-modal-body p,
+.sjr-principle-text,
+.career-hero-desc,
+.career-section p,
+.perk-card p,
+.job-desc,
+.job-card p,
+.contact-duo-head p,
+.contact-quick-card p,
+.donor-form-block > p,
+.petrol-award-list li,
+.petrol-award-modal-list li {
+  text-align: justify;
+  text-justify: inter-word;
+}
+
+.text-center p,
+.section-title.text-center p,
+.s-header.text-center p,
+.sjr-head p,
+.svc-gallery-head p,
+.awards-highlight-head p,
+.submission-success-card p,
+.blood-placeholder,
+.form-mandatory {
+  text-align: center;
+}
+
+.form-mandatory,
+.contact-text p,
+.motto-text {
+  text-align: left;
 }

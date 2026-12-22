@@ -266,8 +266,8 @@ const feedbackDivisions = [
 ]
 
 const MAP_EMBED =
-  'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3916.634870425126!2d77.01777247583857!3d10.991054355201119!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3ba859f97d3f0a0d%3A0xe54e3d93b3b44b64!2sShanthi%20Social%20Services!5e0!3m2!1sen!2sin!4v1716200000000!5m2!1sen!2sin'
-const MAP_LINK = 'https://www.google.com/maps/search/?api=1&query=Shanthi+Social+Services+Singanallur+Coimbatore'
+  'https://maps.google.com/maps?q=11.003522,77.039272&hl=en&z=17&output=embed'
+const MAP_LINK = 'https://www.google.com/maps/search/?api=1&query=11.003522,77.039272'
 
 const DIVISION_THEMES = {
   'Project Division': {
@@ -838,7 +838,7 @@ export default function ContactPage() {
               </p>
             </div>
 
-            <div className="contact-duo-card form-card">
+            <div className="contact-duo-card form-card" id="feedback-form" style={{ scrollMarginTop: '110px' }}>
               <div className="contact-duo-head">
                 <div>
                   <span className="duo-eyebrow">Write to Us</span>
@@ -892,7 +892,7 @@ export default function ContactPage() {
               </div>
               <div>
                 <h4>Visit Us</h4>
-                <p>S.F.No. 128/2, Trichy Road, Singanallur, Coimbatore – 641 005</p>
+                <p>S.F.No. 128/2 (2249), Trichy Road, Singanallur, Coimbatore – 641 005, Tamil Nadu, India.</p>
               </div>
             </div>
             <div className="contact-quick-card">

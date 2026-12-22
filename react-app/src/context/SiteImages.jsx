@@ -1,6 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react'
 import { apiFetch } from '../api'
 import { JOURNEY_IMAGE_FALLBACKS } from '../data/journey'
+import { PETROL_AWARD_IMAGE_FALLBACKS } from '../data/petrolAwards'
 import { publicAsset } from '../publicAsset'
 
 const SiteImagesContext = createContext({
@@ -32,6 +33,7 @@ const IMAGE_FALLBACKS = {
   'images/banner14.jpg': '/images/donation.jpg',
   'images/banner15.jpg': '/images/petrolbunk.jpg',
   ...JOURNEY_IMAGE_FALLBACKS,
+  ...PETROL_AWARD_IMAGE_FALLBACKS,
 }
 
 const CACHE_KEY = 'sss-site-images-v1'

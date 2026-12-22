@@ -6,6 +6,7 @@ import AdminImages from './pages/admin/AdminImages'
 import AdminDocuments from './pages/admin/AdminDocuments'
 import AdminJobs from './pages/admin/AdminJobs'
 import AdminApplications from './pages/admin/AdminApplications'
+import AdminDonors from './pages/admin/AdminDonors'
 import HomePage from './pages/HomePage'
 import AboutPage from './pages/AboutPage'
 import ContactPage from './pages/ContactPage'
@@ -17,6 +18,7 @@ import OpticarePage from './pages/services/OpticarePage'
 import DialysisPage from './pages/services/DialysisPage'
 import RadiologyPage from './pages/services/RadiologyPage'
 import BloodBankPage from './pages/services/BloodBankPage'
+import BloodDonorPage from './pages/services/BloodDonorPage'
 import MedicalCentrePage from './pages/services/MedicalCentrePage'
 import DiagnosticCentrePage from './pages/services/DiagnosticCentrePage'
 import CrematoriumPage from './pages/services/CrematoriumPage'
@@ -34,6 +36,7 @@ export default function App() {
           <Route path="documents" element={<AdminDocuments />} />
           <Route path="jobs" element={<AdminJobs />} />
           <Route path="applications" element={<AdminApplications />} />
+          <Route path="donors" element={<AdminDonors />} />
         </Route>
         <Route element={<Layout />}>
           <Route index element={<HomePage />} />
@@ -49,6 +52,8 @@ export default function App() {
           <Route path="services/dialysis" element={<DialysisPage />} />
           <Route path="services/radiology" element={<RadiologyPage />} />
           <Route path="services/blood-bank" element={<BloodBankPage />} />
+          <Route path="services/blood-bank/donate" element={<BloodDonorPage />} />
+          <Route path="donate-blood" element={<BloodDonorPage />} />
           <Route path="services/medical-centre" element={<MedicalCentrePage />} />
           <Route path="services/diagnostic-centre" element={<DiagnosticCentrePage />} />
           <Route path="services/crematorium" element={<CrematoriumPage />} />

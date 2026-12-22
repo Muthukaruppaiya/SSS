@@ -14,7 +14,7 @@ const HTML = `<section class="subpage-hero">
         <div class="subpage-main">
           <div class="content-block">
             <h2>Comprehensive Eye Care</h2>
-            <p>Opticare was established on <em>May 9, 2017</em> to provide <strong>comprehensive, affordable and high-quality eye care</strong> to all sections of society, in three stages: eye examination, optical showrooms, and a digital freeform lens laboratory.</p>
+            <p>Opticare was established on <em>May 9, 2014</em> to provide <strong>comprehensive, affordable and high-quality eye care</strong> to all sections of society, in three stages: eye examination, optical showrooms, and a digital freeform lens laboratory.</p>
           </div>
           <div class="content-block">
             <h2>Stage 1 — Eye Examination</h2>

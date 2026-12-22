@@ -12,6 +12,7 @@ import healthRoutes from './routes/health.js'
 import imageRoutes from './routes/images.js'
 import jobRoutes from './routes/jobs.js'
 import applicationRoutes from './routes/applications.js'
+import donorRoutes from './routes/donors.js'
 
 const app = express()
 const port = process.env.PORT ?? 4000
@@ -44,6 +45,7 @@ app.use('/api/images', imageRoutes)
 app.use('/api/documents', documentRoutes)
 app.use('/api/jobs', jobRoutes)
 app.use('/api/applications', applicationRoutes)
+app.use('/api/donors', donorRoutes)
 
 
 app.use(express.static(frontendDist))

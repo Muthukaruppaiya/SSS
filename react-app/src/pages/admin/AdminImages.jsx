@@ -1,6 +1,7 @@
 import { useMemo, useRef, useState } from 'react'
 import { apiFetch } from '../../api'
 import { useSiteImage } from '../../context/SiteImages'
+import { PETROL_AWARD_IMAGE_FALLBACKS } from '../../data/petrolAwards'
 
 const MAX_BYTES = 15 * 1024 * 1024
 const ACCEPT = 'image/jpeg,image/png,image/gif,image/webp,image/svg+xml'
@@ -40,9 +41,10 @@ const FALLBACK_MAP = {
   'images/journey/petrol-bunk-kangeyampalayam.jpg': '/images/petrolbunk.jpg',
   'images/journey/kuniamuthur-snacks.jpg': '/images/canteen.jpg',
   'images/journey/kuniamuthur-optical.jpg': '/images/Opticare.jpg',
+  ...PETROL_AWARD_IMAGE_FALLBACKS,
 }
 
-const SECTION_ORDER = ['Brand', 'Home Banners', 'Journal', 'Pages & General']
+const SECTION_ORDER = ['Brand', 'Home Banners', 'Journal', 'Petrol Bunk Awards', 'Pages & General']
 
 function isHomeBanners(sec) {
   return sec === 'Home Banners' || sec === 'Home banners'

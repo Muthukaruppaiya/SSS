@@ -51,6 +51,7 @@ const HTML = `<section class="subpage-hero">
                   <tr><td><strong>Singanallur petrol bunk</strong></td><td>6:00 AM – 7:00 PM</td></tr>
                   <tr><td><strong>Kangeyampalayam</strong></td><td>6:00 AM – 7:00 PM</td></tr>
                   <tr><td><strong>Kuniamuthur</strong> (since 2021)</td><td>6:00 AM – 7:00 PM</td></tr>
+                  <tr><td><strong>Irugur Bypass Road</strong></td><td>6:00 AM – 7:00 PM</td></tr>
                 </tbody>
               </table>
             </div>

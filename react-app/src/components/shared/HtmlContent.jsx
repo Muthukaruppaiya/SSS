@@ -1,4 +1,5 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
 import { useNavigate } from 'react-router-dom'
 import { useToast } from './Toast'
 import { useSiteImage } from '../../context/SiteImages'
@@ -7,11 +8,14 @@ import ServiceGallery from './ServiceGallery'
 /**
  * Renders migrated HTML content and upgrades internal links + forms for SPA use.
  */
-export default function HtmlContent({ html, section: customSection }) {
+export default function HtmlContent({ html, section: customSection, portalSlots = {} }) {
   const ref = useRef(null)
   const navigate = useNavigate()
   const { showToast } = useToast()
   const { resolveImage, galleries } = useSiteImage()
+  const [lightbox, setLightbox] = useState(null) // { items: [{ src, alt }], index: number }
+  const [portalTargets, setPortalTargets] = useState({})
+  const portalSlotKeys = Object.keys(portalSlots).join(',')
 
   let section = customSection
   if (!section) {
@@ -77,7 +81,45 @@ export default function HtmlContent({ html, section: customSection }) {
     const root = ref.current
     if (!root) return undefined
 
+    const slotIds = portalSlotKeys ? portalSlotKeys.split(',') : []
+    if (slotIds.length) {
+      const found = {}
+      for (const id of slotIds) {
+        const el = root.querySelector(`#${id}`)
+        if (el) found[id] = el
+      }
+      setPortalTargets(found)
+    }
+
     const onClick = (e) => {
+      const clickedImg = e.target.closest('.content-block img, .simg-item img, .petrol-awards-figure img, .sidebar-img')
+      if (clickedImg && !clickedImg.closest('a')) {
+        const imgs = Array.from(
+          root.querySelectorAll('.content-block img, .simg-item img, .petrol-awards-figure img, .sidebar-img'),
+        )
+        const items = imgs.map((el) => ({
+          src: el.currentSrc || el.getAttribute('src') || '',
+          alt: el.getAttribute('alt') || 'Service image',
+        }))
+        const index = Math.max(0, imgs.indexOf(clickedImg))
+        if (items[index]?.src) {
+          setLightbox({ items, index })
+        }
+        return
+      }
+
+      const scrollTrigger = e.target.closest('[data-scroll-to]')
+      if (scrollTrigger) {
+        e.preventDefault()
+        const targetId = scrollTrigger.getAttribute('data-scroll-to')
+        const el = targetId ? document.getElementById(targetId) : null
+        if (el) {
+          const top = Math.max(0, el.getBoundingClientRect().top + window.scrollY - 110)
+          window.scrollTo({ top, behavior: 'smooth' })
+        }
+        return
+      }
+
       const a = e.target.closest('a')
       if (!a) return
       const href = a.getAttribute('href')
@@ -89,7 +131,10 @@ export default function HtmlContent({ html, section: customSection }) {
         e.preventDefault()
         if (href.startsWith('#')) {
           const el = document.getElementById(href.slice(1))
-          el?.scrollIntoView({ behavior: 'smooth' })
+          if (el) {
+            const top = Math.max(0, el.getBoundingClientRect().top + window.scrollY - 110)
+            window.scrollTo({ top, behavior: 'smooth' })
+          }
         } else {
           navigate(href)
         }
@@ -155,12 +200,89 @@ export default function HtmlContent({ html, section: customSection }) {
       root.removeEventListener('error', onImgError, true)
       checkBtn?.removeEventListener('click', onBlood)
     }
-  }, [resolvedHtml, navigate, showToast])
+  }, [resolvedHtml, navigate, showToast, portalSlotKeys])
+
+  useEffect(() => {
+    if (!lightbox) return undefined
+    const total = lightbox.items.length
+    const onKey = (e) => {
+      if (e.key === 'Escape') setLightbox(null)
+      if (e.key === 'ArrowRight' && total > 1) {
+        setLightbox((prev) => (prev ? { ...prev, index: (prev.index + 1) % total } : null))
+      }
+      if (e.key === 'ArrowLeft' && total > 1) {
+        setLightbox((prev) => (prev ? { ...prev, index: (prev.index - 1 + total) % total } : null))
+      }
+    }
+    const prevOverflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    window.addEventListener('keydown', onKey)
+    return () => {
+      document.body.style.overflow = prevOverflow
+      window.removeEventListener('keydown', onKey)
+    }
+  }, [lightbox])
+
+  const currentLightboxItem = lightbox ? lightbox.items[lightbox.index] : null
 
   return (
     <>
       <div ref={ref} dangerouslySetInnerHTML={{ __html: resolvedHtml }} />
+      {Object.entries(portalSlots).map(([id, node]) =>
+        portalTargets[id] ? createPortal(node, portalTargets[id], id) : null,
+      )}
       <ServiceGallery items={extraGalleries} />
+      {currentLightboxItem
+        ? createPortal(
+            <div className="svc-lightbox" onClick={() => setLightbox(null)} role="dialog" aria-modal="true">
+              <button type="button" className="svc-lightbox-close" onClick={() => setLightbox(null)} aria-label="Close">
+                ×
+              </button>
+              {lightbox.items.length > 1 ? (
+                <button
+                  type="button"
+                  className="svc-lightbox-nav prev"
+                  onClick={(e) => {
+                    e.stopPropagation()
+                    setLightbox((prev) =>
+                      prev ? { ...prev, index: (prev.index - 1 + prev.items.length) % prev.items.length } : null,
+                    )
+                  }}
+                  aria-label="Previous photo"
+                >
+                  ‹
+                </button>
+              ) : null}
+              <figure className="svc-lightbox-figure" onClick={(e) => e.stopPropagation()}>
+                <img src={currentLightboxItem.src} alt={currentLightboxItem.alt} />
+                <figcaption>
+                  {currentLightboxItem.alt}
+                  {lightbox.items.length > 1 ? (
+                    <span>
+                      {lightbox.index + 1} / {lightbox.items.length}
+                    </span>
+                  ) : null}
+                </figcaption>
+              </figure>
+              {lightbox.items.length > 1 ? (
+                <button
+                  type="button"
+                  className="svc-lightbox-nav next"
+                  onClick={(e) => {
+                    e.stopPropagation()
+                    setLightbox((prev) =>
+                      prev ? { ...prev, index: (prev.index + 1) % prev.items.length } : null,
+                    )
+                  }}
+                  aria-label="Next photo"
+                >
+                  ›
+                </button>
+              ) : null}
+            </div>,
+            document.body,
+          )
+        : null}
     </>
   )
 }
