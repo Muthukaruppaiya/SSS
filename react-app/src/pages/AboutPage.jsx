@@ -233,7 +233,7 @@ export default function AboutPage({ view = 'all' }) {
             ) : null}
           </div>
 
-          <aside className="subpage-sidebar">
+          <aside className="subpage-sidebar about-sidebar">
             <div className="sidebar-card">
               <div className="sidebar-card-body">
                 <h3>Photo Gallery</h3>
@@ -242,6 +242,22 @@ export default function AboutPage({ view = 'all' }) {
                   alt="Padma Shri P. Subramanian"
                   className="sidebar-padma-img"
                 />
+              </div>
+            </div>
+            <div className="sidebar-card padma-shri-card">
+              <div className="sidebar-card-body">
+                <div className="padma-emblem-wrap">
+                  <img
+                    src={resolveImage('/images/padma-shri-emblem.jpg')}
+                    alt="Padma Shri Award Emblem"
+                    className="padma-emblem-img"
+                  />
+                </div>
+                <p className="padma-emblem-text">
+                  In recognition of his impact on the Gear industry and for his philanthropic efforts, he was
+                  posthumously honoured with the &lsquo;<strong>Padma Shri</strong>&rsquo; award in January 2021 by the
+                  Government of India.
+                </p>
               </div>
             </div>
             <div className="sidebar-card">
@@ -254,9 +270,14 @@ export default function AboutPage({ view = 'all' }) {
               <div className="sidebar-card-body">
                 <h3>Get in Touch</h3>
                 <p>
-                  S.F.No. 128/2, (2249), Trichy Road,<br />
-                  Singanallur, Coimbatore – 641 005
+                  S.F.No. 128/2 (2249), Trichy Road, Singanallur, Coimbatore – 641 005, Tamil Nadu, India.
                 </p>
+                <div className="about-touch-links">
+                  <a href="tel:+914222205500">+91 422 2205500</a>
+                  <a href="tel:+918489933111">+91 8489933111</a>
+                  <a href="tel:+918489933133">+91 8489933133</a>
+                  <a href="mailto:info@shanthisocialservices.org">info@shanthisocialservices.org</a>
+                </div>
                 <Link to="/contact" className="btn btn-primary btn-full" style={{ marginTop: '1rem' }}>
                   Contact Us
                 </Link>
