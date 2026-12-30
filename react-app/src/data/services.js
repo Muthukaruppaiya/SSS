@@ -12,10 +12,10 @@ export const OFFICIAL_DIVISIONS = [
     desc: 'Four free preschools nurturing around 1,000 children aged 2–5 with values-based, play-based learning.',
   },
   {
-    slug: 'medical-centre',
-    path: '/services/medical-centre',
-    title: 'Medical Centre',
-    desc: 'Affordable outpatient care for just ₹30 per consultation with around 43 consultants across 14 specialities.',
+    slug: 'petrol-bunk',
+    path: '/services/petrol-bunk',
+    title: 'Petrol Bunk',
+    desc: 'Two IOCL outlets supplying the right quality and quantity of fuel, with 24×7 service and computerized billing.',
   },
   {
     slug: 'pharmacy',
@@ -24,10 +24,22 @@ export const OFFICIAL_DIVISIONS = [
     desc: 'A 24×7 allopathy pharmacy at 20% off MRP, plus a Janaushadhi Kendra at 5% off and an Ayurveda pharmacy at 10% off.',
   },
   {
+    slug: 'medical-centre',
+    path: '/services/medical-centre',
+    title: 'Medical Centre',
+    desc: 'Affordable outpatient care for just ₹30 per consultation with around 43 consultants across 14 specialities.',
+  },
+  {
     slug: 'diagnostic-centre',
     path: '/services/diagnostic-centre',
     title: 'Diagnostic Centre',
     desc: 'NABL-accredited laboratory testing at 50–60% lower cost than other labs, with over 100,000 tests every month.',
+  },
+  {
+    slug: 'blood-bank',
+    path: '/services/blood-bank',
+    title: 'Blood Bank',
+    desc: 'A 24×7 licensed blood bank issuing over 1,000 units a month of whole blood, red cells, platelets, plasma and cryoprecipitate.',
   },
   {
     slug: 'radiology',
@@ -42,10 +54,10 @@ export const OFFICIAL_DIVISIONS = [
     desc: 'Advanced haemodialysis at subsidised rates on Fresenius 4008S machines with ICU support and dietitian guidance.',
   },
   {
-    slug: 'blood-bank',
-    path: '/services/blood-bank',
-    title: 'Blood Bank',
-    desc: 'A 24×7 licensed blood bank issuing over 1,000 units a month of whole blood, red cells, platelets, plasma and cryoprecipitate.',
+    slug: 'canteen',
+    path: '/services/canteen',
+    title: 'Canteen',
+    desc: 'Hygienic, wholesome meals at about one-third of market prices for around 15,000 people a day, with a bakery.',
   },
   {
     slug: 'opticare',
@@ -54,22 +66,10 @@ export const OFFICIAL_DIVISIONS = [
     desc: 'Comprehensive eye care from eye examination and optical showrooms to a digital freeform lens laboratory.',
   },
   {
-    slug: 'canteen',
-    path: '/services/canteen',
-    title: 'Canteen',
-    desc: 'Hygienic, wholesome meals at about one-third of market prices for around 15,000 people a day, with a bakery.',
-  },
-  {
     slug: 'crematorium',
     path: '/services/crematorium',
     title: 'LPG Crematorium',
     desc: 'Free LPG cremation service, with ambulance and freezer facilities available at extra cost.',
-  },
-  {
-    slug: 'petrol-bunk',
-    path: '/services/petrol-bunk',
-    title: 'Petrol Bunk',
-    desc: 'Two IOCL outlets supplying the right quality and quantity of fuel, with 24×7 service and computerized billing.',
   },
 ]
 

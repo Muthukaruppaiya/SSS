@@ -1,5 +1,5 @@
 export const JOURNEY_INTRO = [
-  'Shanthi Social Services (SSS) is a Registered Public Charitable Trust founded by Shri P. Subramanian, Founder Promoter of Shanthi Gears Ltd., on 20 November 1996. The Trust was established in loving memory of his beloved wife, Mrs. Shanthi Subramanian, with a vision of serving society through education, healthcare, nutrition, community welfare and rural development.',
+  'Shanthi Social Services (SSS) is a Registered Public Charitable Trust founded by Shri\u00A0P.\u00A0Subramanian, Founder Promoter of Shanthi Gears Ltd., on 20 November 1996. The Trust was established in loving memory of his beloved wife, Mrs.\u00A0Shanthi\u00A0Subramanian, with a vision of serving society through education, healthcare, nutrition, community welfare and rural development.',
   'Guided by the principles of affordability, accessibility and compassionate service, SSS strives to serve people in need in a professional and organized manner, without distinction of caste, creed, race or religion.',
   'Over the years, the Trust has expanded its services to address the essential needs of the community, building a comprehensive network of facilities that combine quality with affordability.',
 ]
@@ -68,7 +68,7 @@ export const JOURNEY_PHASES = [
         title: 'Formation of the Trust',
         icon: 'project-division',
         image: '/images/journey/formation-of-the-trust.jpg',
-        summary: 'Founded by Shri P. Subramanian in memory of Mrs. Shanthi to serve society through education, healthcare, food and community welfare.',
+        summary: 'Founded by Shri\u00A0P.\u00A0Subramanian in memory of Mrs.\u00A0Shanthi to serve society through education, healthcare, food and community welfare.',
         detail: 'Shanthi Social Services was established to provide affordable education, medical care, food and community services. Its initial initiatives included supporting government schools, constructing classrooms, appointing teachers, providing educational assistance to meritorious students from economically weaker backgrounds, and improving local infrastructure through road development, minor bridge construction and roadside maintenance.',
       },
       {

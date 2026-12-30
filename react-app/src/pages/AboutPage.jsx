@@ -50,16 +50,16 @@ export default function AboutPage({ view = 'all' }) {
         <div className="container subpage-layout">
           <div className="subpage-main">
             <div className="content-block official-copy founder-story" id="founder">
-              <h2>About the Founder — Shri P. Subramanian</h2>
+              <h2>About the Founder — Shri&nbsp;P.&nbsp;Subramanian</h2>
               <p className="founder-lead">
-                One of the most well-known, admired and respected Industrialist in Coimbatore, Late Shri. P. Subramanian,
+                One of the most well-known, admired and respected Industrialist in Coimbatore, Late&nbsp;Shri.&nbsp;P.&nbsp;Subramanian,
                 the promoter &amp; ex-chairman of Shanthi Gears Limited, is fondly remembered as the{' '}
                 <strong>&ldquo;Gear-Man of Coimbatore&rdquo;</strong>. He rose from humble beginnings to create Shanthi
                 Gears Limited, one of the reputed Gear Manufacturing Company with a world-wide presence.
               </p>
               <p>
                 He was also the founder &amp; managing trustee of Shanthi Social Services, a registered charitable trust
-                which he founded in the year 1996 to commemorate the memory of his wife Ms Shanthi Subramanian in a
+                which he founded in the year 1996 to commemorate the memory of his wife Ms&nbsp;Shanthi&nbsp;Subramanian in a
                 befitting manner with a single motto -
               </p>
               <blockquote className="founder-quote">&lsquo;Service to Humanity is Service to God&rsquo;</blockquote>
@@ -70,10 +70,10 @@ export default function AboutPage({ view = 'all' }) {
 
               <figure className="founder-figure is-right is-portrait">
                 <img src={resolveImage('/images/founder/founder-young.jpg')} alt="Young Shri P. Subramanian" loading="lazy" />
-                <figcaption>Shri P. Subramanian in his early years</figcaption>
+                <figcaption>Shri&nbsp;P.&nbsp;Subramanian in his early years</figcaption>
               </figure>
               <p>
-                Born on November 11th, 1942 to an agricultural family, Shri P. Subramanian, a first-generation
+                Born on November 11th, 1942 to an agricultural family, Shri&nbsp;P.&nbsp;Subramanian, a first-generation
                 industrialist, hails from an agricultural family. He had a very humble beginning and as a young boy, his
                 sharp acumen for mathematics and passion for engineering, paved the way in choosing his career as a
                 mechanical engineer. He completed his Diploma in LME in Mechanical Engineering in 1963 and a Post Diploma
@@ -86,7 +86,7 @@ export default function AboutPage({ view = 'all' }) {
                 local textile mills and in 1969, Shanthi Engineering &amp; Trading Co. was established.
               </p>
               <p>
-                In the early stages of the company, Shri P. Subramanian, being a technocrat, designed &amp; built a Gear
+                In the early stages of the company, Shri&nbsp;P.&nbsp;Subramanian, being a technocrat, designed &amp; built a Gear
                 hobbing machine all by himself to meet his manufacturing expectations. In the year 1972, Shanthi Gear
                 Products Private Ltd was incorporated and the company mainly focussed on textile gears.
               </p>
@@ -125,7 +125,7 @@ export default function AboutPage({ view = 'all' }) {
               <p>
                 In fact, Shanthi Gears limited was one of the few companies in Coimbatore which was functioning without a
                 recognized trade union in this part of the country. There are opinions &lsquo;for&rsquo; and
-                &lsquo;against&rsquo; running a manufacturing company without a trade union; Mr. Subramanian felt that
+                &lsquo;against&rsquo; running a manufacturing company without a trade union; Mr.&nbsp;Subramanian felt that
                 having separate union functionaries [from outside] is irrelevant, when the head of the company can take
                 care of the welfare of each and every employee, personally. Therefore, he managed without trade unions all
                 through his tenure of 50 + years. He walked his talk by regularly taking care of the needs &amp;
@@ -135,7 +135,7 @@ export default function AboutPage({ view = 'all' }) {
               </p>
               <p className="founder-highlight">
                 In the 1970&rsquo;s, even before the concepts like Corporate Social Responsibility had assumed importance,
-                Shri.P. Subramanian had clearly realized its need. Hailing from a humble background, he always took the
+                Shri.&nbsp;P.&nbsp;Subramanian had clearly realized its need. Hailing from a humble background, he always took the
                 opportunity to help the poor in need. Even before the organisation grew big, in a parallel manner, he
                 always engaged in social service activities like constructing buildings and other facilities for
                 Government schools, providing scholarships for education, laying rural roads, etc., As the chairman of his
@@ -156,14 +156,14 @@ export default function AboutPage({ view = 'all' }) {
               </figure>
               <p>
                 Later on, he founded Shanthi Social Services, a Registered Public Charitable Trust in the year 1996, to
-                commemorate the memory of his beloved wife Mrs Shanthi, in the best and befitting manner by providing
+                commemorate the memory of his beloved wife Mrs&nbsp;Shanthi, in the best and befitting manner by providing
                 education, rural development, medical care, food, help &amp; assistance to the needy poor and deserving
                 public without any distinction to caste, creed, race or religion.
               </p>
 
               <figure className="founder-figure is-right is-portrait">
                 <img src={resolveImage('/images/founder/founder-portrait.jpg')} alt="Shri P. Subramanian" loading="lazy" />
-                <figcaption>Shri P. Subramanian</figcaption>
+                <figcaption>Shri&nbsp;P.&nbsp;Subramanian</figcaption>
               </figure>
               <p>
                 In 2012, as he turned 70, he decided to retire from the corporate world and shifted his complete focus

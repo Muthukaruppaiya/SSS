@@ -1,13 +1,31 @@
 import { useState, useEffect } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
-import { OFFICIAL_DIVISIONS } from '../../data/services'
+import { OFFICIAL_DIVISIONS, SERVICES } from '../../data/services'
 import { useSiteImage } from '../../context/SiteImages'
 import ServiceIcon from '../shared/ServiceIcon'
+
+const TAG_BY_SLUG = Object.fromEntries(SERVICES.map((s) => [s.slug, s.tag]))
+
+const ACCENT_BY_SLUG = {
+  'project-division': '#0f766e',
+  'cdp-school': '#2563eb',
+  'petrol-bunk': '#d97706',
+  pharmacy: '#059669',
+  'medical-centre': '#1d4ed8',
+  'diagnostic-centre': '#0284c7',
+  'blood-bank': '#dc2626',
+  radiology: '#7c3aed',
+  dialysis: '#0d9488',
+  canteen: '#ea580c',
+  opticare: '#4f46e5',
+  crematorium: '#be123c',
+}
 
 const ABOUT_LINKS = [
   {
     to: '/about/founder',
     label: 'The Founder',
+    sub: 'Life & legacy of Shri P. Subramanian',
     icon: (
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
         <circle cx="12" cy="8" r="4" />
@@ -18,6 +36,7 @@ const ABOUT_LINKS = [
   {
     to: '/about/journey',
     label: 'Our Journey',
+    sub: 'Milestones & service growth (1996 – 2026)',
     icon: (
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
         <circle cx="6" cy="19" r="2" />
@@ -100,16 +119,35 @@ export default function Header() {
                       <polyline points="6 9 12 15 18 9" />
                     </svg>
                   </Link>
-                  <ul className="nav-dropdown">
-                    {ABOUT_LINKS.map((item) => (
-                      <li key={item.to}>
-                        <Link to={item.to} className="dropdown-item-link" onClick={() => setAboutOpen(false)}>
-                          <span className="dropdown-item-icon">{item.icon}</span>
-                          <span className="dropdown-item-title">{item.label}</span>
-                        </Link>
-                      </li>
-                    ))}
-                  </ul>
+                  <div className="nav-dropdown nav-dropdown-about">
+                    <div className="nav-dd-about-banner">
+                      <span className="nav-dd-eyebrow">Shanthi Social Services</span>
+                      <Link to="/about" className="nav-dd-all" onClick={() => setAboutOpen(false)}>
+                        Trust Overview →
+                      </Link>
+                    </div>
+                    <ul className="nav-dd-list">
+                      {ABOUT_LINKS.map((item) => {
+                        const active = location.pathname === item.to
+                        return (
+                          <li key={item.to}>
+                            <Link
+                              to={item.to}
+                              className={`dropdown-item-link${active ? ' is-current' : ''}`}
+                              onClick={() => setAboutOpen(false)}
+                            >
+                              <span className="dropdown-item-icon">{item.icon}</span>
+                              <span className="dropdown-item-text">
+                                <span className="dropdown-item-title">{item.label}</span>
+                                <span className="dropdown-item-sub">{item.sub}</span>
+                              </span>
+                              <span className="dropdown-item-arrow" aria-hidden="true">›</span>
+                            </Link>
+                          </li>
+                        )
+                      })}
+                    </ul>
+                  </div>
                 </li>
                 <li
                   className={`has-dropdown${servicesOpen ? ' open' : ''}`}
@@ -126,18 +164,57 @@ export default function Header() {
                       <polyline points="6 9 12 15 18 9" />
                     </svg>
                   </Link>
-                  <ul className="nav-dropdown">
-                    {OFFICIAL_DIVISIONS.map((d) => (
-                      <li key={d.slug}>
-                        <Link to={d.path} className="dropdown-item-link">
-                          <span className="dropdown-item-icon">
-                            <ServiceIcon slug={d.slug} size={18} />
-                          </span>
-                          <span className="dropdown-item-title">{d.title}</span>
-                        </Link>
-                      </li>
-                    ))}
-                  </ul>
+                  <div className="nav-dropdown nav-dropdown-mega">
+                    <div className="nav-mega-shell">
+                      <div className="nav-mega-spotlight">
+                        <span className="nav-mega-kicker">Est. 1996 · Coimbatore</span>
+                        <h4>12 Service Divisions</h4>
+                        <p>
+                          Subsidized medical, diagnostic, nutrition, education &amp; fuel services serving 25,000+ people daily.
+                        </p>
+                        <div className="nav-mega-ctas">
+                          <Link to="/services" className="nav-mega-btn-primary" onClick={() => setServicesOpen(false)}>
+                            All Divisions →
+                          </Link>
+                          <Link
+                            to="/services/blood-bank/donate"
+                            className="nav-mega-btn-secondary"
+                            onClick={() => setServicesOpen(false)}
+                          >
+                            Donate Blood
+                          </Link>
+                        </div>
+                      </div>
+
+                      <ul className="nav-mega-bento">
+                        {OFFICIAL_DIVISIONS.map((d, idx) => {
+                          const active = location.pathname === d.path
+                          const accent = ACCENT_BY_SLUG[d.slug] || '#fb6e27'
+                          return (
+                            <li key={d.slug}>
+                              <Link
+                                to={d.path}
+                                className={`nav-bento-card${active ? ' is-current' : ''}`}
+                                style={{ '--wing': accent }}
+                                onClick={() => setServicesOpen(false)}
+                              >
+                                <div className="nav-bento-top">
+                                  <span className="nav-bento-icon">
+                                    <ServiceIcon slug={d.slug} size={17} />
+                                  </span>
+                                  <span className="nav-bento-num">{String(idx + 1).padStart(2, '0')}</span>
+                                </div>
+                                <span className="nav-bento-title">{d.title}</span>
+                                {TAG_BY_SLUG[d.slug] ? (
+                                  <span className="nav-bento-sub">{TAG_BY_SLUG[d.slug]}</span>
+                                ) : null}
+                              </Link>
+                            </li>
+                          )
+                        })}
+                      </ul>
+                    </div>
+                  </div>
                 </li>
                 <li>
                   <NavLink to="/career" className={linkClass}>Career</NavLink>
